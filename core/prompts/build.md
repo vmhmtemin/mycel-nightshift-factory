@@ -20,6 +20,9 @@ Kurallar:
 - `tools/{{slug}}/README.md` yaz: ne yapar, nasıl çalıştırılır (kısa).
 - `tools/{{slug}}/tests/test_*.py` altında pytest testleri yaz. Testler ağ kullanmasın.
 - Bitirmeden önce `python -m pytest tools/{{slug}}/tests -q` çalıştır, hepsi geçsin.
+- Araç her konsey veya yapım turundan sonra kendiliğinden çalışmalıysa
+  `tools/{{slug}}/hook.json` ekle: `{"after": ["council", "build"], "run": ["python", "tools/{{slug}}/<dosya>.py"]}`.
+  Hook 2 dakikada bitmeli, ağ kullanmamalı, sadece state/ okuyup state/ veya docs/ altına yazmalı.
 - Kapsamı büyütme. Küçük, çalışan ve test edilmiş bir araç, büyük ve yarım bir araçtan iyidir.
 
 {{track_rules}}

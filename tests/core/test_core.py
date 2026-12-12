@@ -174,3 +174,19 @@ def test_timing_next_runs_and_manual(monkeypatch):
     assert t["triggered_by"] == "Mehmet elle başlattı"
     assert t["next_scheduled_council_istanbul"] == "2026-12-13 03:43"
     assert t["next_build_check_istanbul"] == "2026-12-13 03:17"
+
+
+# --- hook'lar ------------------------------------------------------------
+
+def test_hooks_load_and_run(tmp_path, monkeypatch):
+    from core import hooks
+    good = tmp_path / "a"; good.mkdir()
+    (good / "hook.json").write_text('{"after": ["council"], "run": ["python", "-c", "pass"]}')
+    bad = tmp_path / "b"; bad.mkdir()
+    (bad / "hook.json").write_text('{"after": ["council"], "run": ["python", "-c", "raise SystemExit(3)"]}')
+    other = tmp_path / "c"; other.mkdir()
+    (other / "hook.json").write_text('{"after": ["build"], "run": ["python", "-c", "pass"]}')
+    monkeypatch.setattr(hooks, "TOOLS_DIR", tmp_path)
+    assert [t for t, _ in hooks.load_hooks("council")] == ["a", "b"]
+    assert hooks.run_hooks("council") == ["a"]
+    assert [e["event"] for e in log.tail(5)] == ["hook_failed"]

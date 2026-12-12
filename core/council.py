@@ -19,7 +19,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from core import claude, log, notify
+from core import claude, hooks, log, notify
 from core.backlog import Backlog
 from core.budget import Budget, BudgetExceeded
 from core.config import PROMPTS_DIR, STATE_DIR, TOOLS_DIR, load_config, load_json, save_json
@@ -333,6 +333,7 @@ def main(dry_run: bool = False) -> int:
     })
     log.write("council_done", round=round_id, added=added, by=decision["by"], model=nvidia._model)
 
+    hooks.run_hooks("council")
     if not dry_run:
         commit_state(f"state: konsey {round_id}")
     return 0

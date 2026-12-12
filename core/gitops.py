@@ -13,9 +13,9 @@ def git(*args: str) -> str:
 
 
 def commit_state(message: str) -> None:
-    """state/ değişikliklerini main'e yazar. Araya başka bir commit girdiyse önce rebase eder."""
-    git("add", "state")
-    if not git("status", "--porcelain", "state"):
+    """state/ ve docs/ (panel) değişikliklerini main'e yazar. Araya başka commit girdiyse rebase eder."""
+    git("add", "state", "docs")
+    if not git("status", "--porcelain", "state", "docs"):
         return
     git("commit", "-m", message)
     git("pull", "--rebase", "origin", "main")

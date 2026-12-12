@@ -14,6 +14,11 @@ Değiştirirsen guard döngüyü reddeder ve deneme başarısız sayılır.
 Her işin bir hattı var: `self` (Mycel'in kendi aracı), `gift` (Mehmet'e Mac arayüzü),
 `money` (MVP, yayın yok). Göreve özel kurallar build prompt'unda gelir.
 
+## Hook'lar
+Bir araç her turdan sonra kendiliğinden çalışmalıysa `tools/<slug>/hook.json` ekler:
+`{"after": ["council", "build"], "run": ["python", "tools/<slug>/x.py"]}`.
+Sadece merge edilmiş araçlar çalışır; hook 2 dakikada bitmeli, ağ kullanmamalı.
+
 ## Her araçta olması gerekenler
 - `README.md`: ne yapar, nasıl çalışır (kısa)
 - `tests/test_*.py`: pytest testleri, ağ kullanmadan

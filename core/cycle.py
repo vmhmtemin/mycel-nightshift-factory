@@ -20,7 +20,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-from core import builder, guard, log, notify
+from core import builder, guard, hooks, log, notify
 from core.backlog import Backlog
 from core.budget import Budget, BudgetExceeded
 from core.config import load_config
@@ -130,6 +130,7 @@ def main(dry_run: bool = False, force: bool = False) -> int:
         subject, text = f"Yapım başarısız: {item['slug']}", f"{reason}\nDurum: {item['status']}"
 
     backlog.save()
+    hooks.run_hooks("build")
     commit_state(f"state: yapım {item['slug']}")
     notify.send(subject, text)
     return 0
