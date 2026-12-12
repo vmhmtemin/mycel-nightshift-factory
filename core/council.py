@@ -185,7 +185,8 @@ def build_context(cfg: dict, backlog: Backlog, directives: list[dict],
         "system_status": system_status(cfg, budget, backlog) if budget else {},
         "log": log.tail(cfg["log_window"]),
         "backlog": [
-            {k: i[k] for k in ("slug", "title", "track", "status", "note") if i.get(k)}
+            {k: i[k] for k in ("slug", "title", "track", "status", "priority", "depends_on", "note")
+             if i.get(k)}
             for i in backlog.items
         ],
         "tools": list_tools(),

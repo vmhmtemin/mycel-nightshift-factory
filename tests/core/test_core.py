@@ -347,3 +347,15 @@ def test_speak_passes_role_temperature():
 
     council.speak(T(['{"text": "x"}']), "kasif", {}, [], 0.9)
     assert seen["t"] == 0.9
+
+
+def test_backlog_dependencies_block_until_done(tmp_path):
+    bl = Backlog(tmp_path / "b.json")
+    bl.add({"title": "Hata özeti", "priority": 2})
+    bl.add({"title": "Kota paneli", "priority": 5, "depends_on": ["hata-ozeti", "kota-paneli"]})
+    assert bl.get("kota-paneli")["depends_on"] == ["hata-ozeti"]   # kendine bağımlılık atıldı
+    assert bl.next_pending()["slug"] == "hata-ozeti"                # yüksek öncelik ama bekliyor
+    bl.get("hata-ozeti")["status"] = "in_review"                    # PR açık, henüz merge yok
+    assert bl.next_pending() is None
+    bl.get("hata-ozeti")["status"] = "done"
+    assert bl.next_pending()["slug"] == "kota-paneli"

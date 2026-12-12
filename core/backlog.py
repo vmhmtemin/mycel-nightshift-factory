@@ -20,6 +20,13 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")[:40] or "arac"
 
 
+def clean_deps(deps, own_slug: str) -> list[str]:
+    """Bağımlılık listesini slug'lara çevirir (kendine bağımlılık olmaz)."""
+    if not isinstance(deps, list):
+        return []
+    return [d for d in (slugify(str(x)) for x in deps) if d and d != own_slug][:3]
+
+
 class Backlog:
     def __init__(self, path: Path = BACKLOG_PATH):
         self.path = path
@@ -46,6 +53,7 @@ class Backlog:
             "status": "pending",
             "attempts": 0,
             "source": idea.get("source", "council"),
+            "depends_on": clean_deps(idea.get("depends_on"), slug),
         })
         return True
 
@@ -62,13 +70,21 @@ class Backlog:
             item["spec"] = idea["spec"]
             item.pop("plan", None)
             changed = True
+        if isinstance(idea.get("depends_on"), list):
+            deps = clean_deps(idea["depends_on"], item["slug"])
+            changed = changed or deps != item.get("depends_on", [])
+            item["depends_on"] = deps
         if idea.get("priority"):
             pr = max(1, min(5, int(idea["priority"])))
             changed = changed or pr != item["priority"]
             item["priority"] = pr
         return changed
 
+    def ready(self, item: dict) -> bool:
+        """Bağımlı olduğu bütün işler bitti (merge edildi) mi?"""
+        return all((self.get(d) or {}).get("status") == "done" for d in item.get("depends_on", []))
+
     def next_pending(self) -> dict | None:
-        """En yüksek öncelikli (5 en yüksek) bekleyen iş."""
-        pending = [i for i in self.items if i["status"] == "pending"]
+        """Bağımlılıkları bitmiş, en yüksek öncelikli (5 en yüksek) bekleyen iş."""
+        pending = [i for i in self.items if i["status"] == "pending" and self.ready(i)]
         return max(pending, key=lambda i: i["priority"], default=None)
