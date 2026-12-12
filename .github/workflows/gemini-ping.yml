@@ -22,7 +22,7 @@ jobs:
           curl -sS -o out.json -D headers.txt -w "HTTP %{http_code}\n" \
             https://generativelanguage.googleapis.com/v1beta/openai/chat/completions \
             -H "Authorization: Bearer $GEMINI_API_KEY" -H "Content-Type: application/json" \
-            -d '{"model":"gemini-3.8-flash","max_tokens":200,"messages":[{"role":"user","content":"Mycel konseyinde Kâşif rolündesin. Türkçe tek cümleyle kendini tanıt."}]}'
+            -d '{"model":"gemini-3.8-flash","max_tokens":400,"reasoning_effort":"low","messages":[{"role":"user","content":"Mycel konseyinde Kâşif rolündesin. Türkçe tek cümleyle kendini tanıt."}]}'
           echo "--- başlıklar (limit bilgisi varsa) ---"
           grep -i -E "ratelimit|retry|x-goog|quota" headers.txt || echo "(limit başlığı yok)"
           echo "--- cevap ---"
