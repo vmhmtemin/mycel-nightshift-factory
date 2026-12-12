@@ -1,8 +1,10 @@
-"""NVIDIA API istemcisi (OpenAI uyumlu uç nokta). Ucuz işler içindir: konsey konuşmaları.
+"""OpenAI uyumlu sohbet istemcisi. Ucuz işler içindir: konsey konuşmaları.
 
-Sadece standart kütüphane kullanır. Anahtar NVIDIA_API_KEY ortam değişkeninden gelir.
+Sadece standart kütüphane kullanır. Varsayılan sağlayıcı NVIDIA (anahtar NVIDIA_API_KEY).
+Aynı istemci config'deki "providers" bölümüyle başka ücretsiz sağlayıcılara da bağlanır
+(Gemini, Groq, Cerebras, OpenRouter); anahtarın adı her sağlayıcının "key_env" alanında.
 
-Model seçimi: NVIDIA'nın ücretsiz katalogu sık değişiyor. config'de "model": "auto" ise
+Model seçimi: ücretsiz kataloglar sık değişiyor. config'de "model": "auto" ise
 istemci /models listesine bakar ve "prefer" listesinden hesapta açık olan ilk modeli seçer.
 """
 
@@ -13,14 +15,21 @@ import os
 import urllib.error
 import urllib.request
 
-from core.budget import Budget
+from core import log
+from core.budget import Budget, BudgetExceeded
 
 
-class NvidiaClient:
-    def __init__(self, cfg: dict, budget: Budget):
+class ProviderLimit(Exception):
+    """Bir sağlayıcının bu çalıştırmadaki istek hakkı doldu."""
+
+
+class ChatClient:
+    def __init__(self, cfg: dict, budget: Budget, name: str = "nvidia"):
         self.cfg = cfg
         self.budget = budget
-        self.key = os.environ.get("NVIDIA_API_KEY", "")
+        self.name = name
+        self.key = os.environ.get(cfg.get("key_env", "NVIDIA_API_KEY"), "")
+        self.requests = 0
         self._model: str | None = None
         # JSON modu: model çıktıyı geçerli JSON olarak vermeye zorlanır (destekliyorsa).
         self.json_mode = cfg.get("json_mode", True)
@@ -54,12 +63,18 @@ class NvidiaClient:
                     print(f"[mycel] model listesi alınamadı: {e}")
                     ids = []
                 self._model = pick_model(ids, self.cfg.get("prefer", []))
-            print(f"[mycel] NVIDIA modeli: {self._model}")
+            print(f"[mycel] {self.name} modeli: {self._model}")
         return self._model
 
     def chat(self, system: str, user: str, temperature: float | None = None) -> str:
         """Tek bir sohbet isteği atar ve modelin cevabını metin olarak döndürür."""
-        self.budget.spend_nvidia()
+        if self.name == "nvidia":
+            self.budget.spend_nvidia()
+        else:
+            limit = self.cfg.get("max_requests_per_run", 4)
+            if self.requests >= limit:
+                raise ProviderLimit(f"{self.name}: bu çalıştırmadaki istek limiti doldu ({limit}).")
+            self.requests += 1
         body = {
             "model": self.model,
             "temperature": self.cfg["temperature"] if temperature is None else temperature,
@@ -69,6 +84,8 @@ class NvidiaClient:
                 {"role": "user", "content": user},
             ],
         }
+        if self.cfg.get("reasoning_effort"):
+            body["reasoning_effort"] = self.cfg["reasoning_effort"]
         if self.json_mode:
             body["response_format"] = {"type": "json_object"}
         try:
@@ -81,6 +98,72 @@ class NvidiaClient:
             body.pop("response_format")
             data = self._request("/chat/completions", body)
         return data["choices"][0]["message"]["content"] or ""
+
+
+# Eski ad: çekirdeğin geri kalanı ve testler NVIDIA istemcisini bu adla kullanıyor.
+NvidiaClient = ChatClient
+
+
+class FallbackClient:
+    """Önce rolün kendi sağlayıcısını dener; hata ya da limit olursa yedeğe (NVIDIA) geçer.
+
+    Hata veren sağlayıcı bu çalıştırma boyunca bir daha denenmez.
+    """
+
+    def __init__(self, primary: ChatClient, fallback):
+        self.primary = primary
+        self.fallback = fallback
+        self.dead = False
+        self.used = primary
+
+    @property
+    def available(self) -> bool:
+        return self.primary.available or getattr(self.fallback, "available", False)
+
+    @property
+    def model(self) -> str:
+        return self.used.model
+
+    @property
+    def provider(self) -> str:
+        return getattr(self.used, "name", "nvidia")
+
+    def chat(self, system: str, user: str, temperature: float | None = None) -> str:
+        if not self.dead:
+            try:
+                self.used = self.primary
+                return _call(self.primary, system, user, temperature)
+            except BudgetExceeded:
+                raise
+            except Exception as e:
+                self.dead = True
+                print(f"[mycel] {self.primary.name} başarısız, NVIDIA'ya geçiliyor: {e}")
+                log.write("provider_failed", provider=self.primary.name, reason=str(e)[:200])
+        self.used = self.fallback
+        return _call(self.fallback, system, user, temperature)
+
+
+def _call(client, system: str, user: str, temperature: float | None) -> str:
+    """Sıcaklık verilmediyse istemcinin kendi varsayılanını kullan."""
+    if temperature is None:
+        return client.chat(system, user)
+    return client.chat(system, user, temperature)
+
+
+def role_client(cfg: dict, role: str, default, budget: Budget):
+    """Rolün config'deki sağlayıcısı (council.role_providers) için istemci.
+
+    Sağlayıcı tanımlı değilse ya da anahtarı yoksa varsayılan (NVIDIA) istemci döner,
+    böylece anahtar eklenene kadar hiçbir şey değişmez.
+    """
+    name = cfg["council"].get("role_providers", {}).get(role)
+    pcfg = cfg.get("providers", {}).get(name or "")
+    if not pcfg:
+        return default
+    client = ChatClient(pcfg, budget, name=name)
+    if not client.available:
+        return default
+    return FallbackClient(client, default)
 
 
 def pick_model(available_ids: list[str], prefer: list[str]) -> str:
