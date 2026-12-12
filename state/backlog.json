@@ -43,5 +43,16 @@
     "attempts": 0,
     "source": "council:20261212-1950",
     "note": "Mehmet iptal etti: test kirliliğinden doğan sahte hatalara dayanıyordu; Kâşif sorunu çekirdekte çözüldü."
+  },
+  {
+    "slug": "tool-registry-audit",
+    "title": "Araç kayıt teşhisi",
+    "why": "Araç listesinin boş kalma nedenini teşhis etmek, mevcut self araçlarının uygulanmasını ve kullanımını doğrulamanın ön koşuludur.",
+    "spec": "Yalnızca self günlüğündeki council_done kayıtlarını ve backlog durumlarını okuyarak gerçek araç varlığını kayıtlı araç sayısıyla karşılaştırsın; reddedilen, pending ve uygulanmış araçları ayrı listeleyerek kök neden için somut bir test çalıştırsın. Test yalnızca mevcut kaynakları okuyup yeni veri topluyorsa ve çıktısı uygulanabilir tek bir sonraki adı gösteriyorsa kabul edilsin; aksi hâlde açıkça başarısız olsun ve hiçbir değişiklik yapmasın. Çıktı yalnızca teşhis metni üretsin; core/, config/ veya .github/ dosyalarını değiştirmesin.",
+    "priority": 3,
+    "track": "self",
+    "status": "pending",
+    "attempts": 0,
+    "source": "council:20261212-2011"
   }
 ]
