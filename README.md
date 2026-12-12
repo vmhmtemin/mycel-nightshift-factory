@@ -2,11 +2,11 @@
 
 Autonomous agents that write, test and ship their own tooling — one cycle a night.
 
-Kendi aletlerini yazarak büyüyen otonom agent sistemi. Agent'lar konsey olarak toplanır, tartışır, karar verir; Düşünür onaylanan işin teknik planını çıkarır; Usta bu plana göre yazar ve PR olarak açar.
+Kendi aletlerini yazarak büyüyen otonom agent sistemi. Agent'lar konsey olarak toplanır, tartışır, karar verir; Düşünür onaylanan işin teknik planını çıkarır; Çırak (NVIDIA) işi önce kendisi dener, başaramazsa Usta (Claude) devralır ve PR açar.
 
 ```
-Konsey (6 saatte bir, NVIDIA)          Yapım (2 günde bir, Claude Code)
-Kâşif → Tüccar → Kullanıcı → Şüpheci    backlog → build → test → guard → PR → mail
+Konsey (6 saatte bir + olaylar, NVIDIA)  Yapım (2 günde bir)
+Kâşif → Tüccar → Kullanıcı → Şüpheci     backlog → Çırak (NVIDIA) ─test geçmezse→ Usta (Claude) → guard → PR → mail
             ↓
         Yönetici ── çelişki / para / Duet talimatı ──→ Claude (üst kademe)
             ↓
@@ -40,7 +40,8 @@ Kâşif → Tüccar → Kullanıcı → Şüpheci    backlog → build → test 
 
 - Çekirdek kilitli. Bir agent `core/`, `config/` veya `.github/` altına dokunursa deneme reddedilir.
 - Her araç kendi testleriyle gelir, her araç bir PR'dır. İnsan merge etmeden sisteme girmez.
-- Günde en fazla 4 konsey ve 1 yapım, yapımlar arası 2 gün, araç başına 3 deneme.
+- Günde en fazla 8 konsey ve 1 yapım, yapımlar arası 2 gün, araç başına 3 deneme.
+- Konsey olaylarda da toplanır: yapım bir şey ürettiğinde, bir araç merge edildiğinde, Duet talimat verdiğinde.
 
 ## Kurulum
 

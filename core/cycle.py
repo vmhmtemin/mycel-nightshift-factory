@@ -20,7 +20,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-from core import builder, guard, hooks, log, notify, thinker
+from core import apprentice, builder, guard, hooks, log, notify, thinker
 from core.backlog import Backlog
 from core.budget import Budget, BudgetExceeded
 from core.config import load_config
@@ -42,16 +42,17 @@ def open_pr(item: dict, test_output: str) -> str:
     git("add", f"tools/{item['slug']}")
     if os.path.isdir("docs"):
         git("add", "docs")
-    git("commit", "-m", f"tool: {item['title']}")
+    who = "Çırak" if item.get("built_by") == "cirak" else "Usta"
+    git("commit", "-m", f"tool: {item['title']} ({who})")
     git("push", "-u", "origin", branch)
     body = (
-        f"**Hat:** {item.get('track', 'self')}\n\n**Neden:** {item.get('why', '')}\n\n"
+        f"**Yazan:** {who}\n\n**Hat:** {item.get('track', 'self')}\n\n**Neden:** {item.get('why', '')}\n\n"
         f"**Kapsam:**\n{item.get('spec', '')}\n\n"
         f"<details><summary>Test çıktısı</summary>\n\n```\n{test_output[-1500:]}\n```\n</details>\n\n"
         "Merge edersen araç Mycel'e katılır."
     )
     url = subprocess.run(
-        ["gh", "pr", "create", "--title", f"[Mycel] {item['title']}",
+        ["gh", "pr", "create", "--title", f"[Mycel · {who}] {item['title']}",
          "--body", body, "--base", "main", "--head", branch],
         capture_output=True, text=True, check=True,
     ).stdout.strip()
@@ -74,7 +75,8 @@ def success_mail(item: dict, url: str) -> tuple[str, str]:
         return ("Para denemesi hazır: " + item["title"],
                 f"{item.get('why', '')}\n\nBu bir MVP, hiçbir yere yayınlanmadı. "
                 f"Yayın kararı senin.\n{url}")
-    return ("Yeni araç: " + item["title"], f"{item.get('why', '')}\n\n{url}")
+    who = "Çırak (NVIDIA)" if item.get("built_by") == "cirak" else "Usta (Claude)"
+    return ("Yeni araç: " + item["title"], f"Yazan: {who}\n\n{item.get('why', '')}\n\n{url}")
 
 
 def main(dry_run: bool = False, force: bool = False) -> int:
@@ -112,8 +114,23 @@ def main(dry_run: bool = False, force: bool = False) -> int:
             log.write("plan_made", item=item["slug"], model=plan.get("model"))
     item["attempts"] += 1
     log.write("build_started", item=item["slug"], track=item.get("track"), attempt=item["attempts"])
-    ok, claude_out = builder.run_builder(item, cfg)
-    tests_ok, test_out = builder.run_tests(item["slug"]) if ok else (False, "")
+    ok, tests_ok, test_out, claude_out = False, False, "", ""
+
+    # 1) Çırak (NVIDIA) önce dener. Gift ve money hatları doğrudan Usta'ya gider.
+    if item.get("track", "self") in cfg["apprentice"]["tracks"]:
+        tests_ok, test_out = apprentice.run(item, cfg, budget)
+        ok = tests_ok
+        if tests_ok:
+            item["built_by"] = "cirak"
+        else:
+            item["apprentice_error"] = test_out[-1500:]
+            log.write("apprentice_handoff", item=item["slug"])
+
+    # 2) Çırak başaramadıysa (ya da hattı dışındaysa) Usta (Claude) devralır.
+    if not tests_ok:
+        ok, claude_out = builder.run_builder(item, cfg)
+        tests_ok, test_out = builder.run_tests(item["slug"]) if ok else (False, "")
+        item["built_by"] = "usta"
 
     files = guard.changed_files("HEAD")
     bad = guard.violations(files, cfg["protected_paths"]) + out_of_scope(files, item["slug"])
@@ -122,7 +139,7 @@ def main(dry_run: bool = False, force: bool = False) -> int:
         try:
             url = open_pr(item, test_out)
             item["status"], item["pr"] = "in_review", url
-            log.write("pr_opened", item=item["slug"], url=url)
+            log.write("pr_opened", item=item["slug"], url=url, built_by=item["built_by"])
             subject, text = success_mail(item, url)
         except subprocess.CalledProcessError as e:
             log.write("pr_failed", item=item["slug"], reason=(e.stderr or "")[-300:])

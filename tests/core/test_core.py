@@ -213,3 +213,51 @@ def test_build_prompt_includes_plan():
     from core import builder
     item = {"slug": "x", "title": "X", "plan": {"approach": "Tek dosya yaklaşımı"}}
     assert "Tek dosya yaklaşımı" in builder.build_prompt(item, CFG["tracks"])
+
+
+# --- olaylar ve Çırak ----------------------------------------------------
+
+def test_event_without_news(monkeypatch):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_run")
+    log.write("council_done")
+    log.write("build_skipped")
+    assert council.event_without_news(CFG) == "yapım turu bir şey üretmedi"
+    log.write("pr_opened")
+    assert council.event_without_news(CFG) is None
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    assert council.event_without_news(CFG) is None
+
+
+def test_trigger_labels(monkeypatch):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    assert "merge" in council.timing(CFG)["triggered_by"]
+
+
+def test_apprentice_writes_only_inside_tool(tmp_path, monkeypatch):
+    from core import apprentice
+    monkeypatch.setattr(apprentice, "ROOT", tmp_path)
+    monkeypatch.setattr(apprentice, "TOOLS_DIR", tmp_path / "tools")
+    written = apprentice.write_files("x", [
+        {"path": "tools/x/a.py", "content": "print(1)"},
+        {"path": "core/cycle.py", "content": "kötü"},
+        {"path": "tools/x/../../core/y.py", "content": "kötü"},
+        {"path": "tools/xyz/b.py", "content": "kötü"},
+    ])
+    assert written == ["tools/x/a.py"]
+    assert not (tmp_path / "core").exists()
+
+
+def test_apprentice_loop_fixes_on_second_round(tmp_path, monkeypatch):
+    from core import apprentice, builder
+    monkeypatch.setattr(apprentice, "ROOT", tmp_path)
+    monkeypatch.setattr(apprentice, "TOOLS_DIR", tmp_path / "tools")
+    results = iter([(False, "AssertionError"), (True, "1 passed")])
+    monkeypatch.setattr(builder, "run_tests", lambda slug: next(results))
+    fake = FakeNvidia([
+        '{"files": [{"path": "tools/x/a.py", "content": "v1"}]}',
+        '{"files": [{"path": "tools/x/a.py", "content": "v2"}]}',
+    ])
+    fake.key = "x"
+    monkeypatch.setattr(apprentice, "coder_client", lambda cfg, budget: fake)
+    ok, out = apprentice.run({"slug": "x", "title": "X"}, CFG, None)
+    assert ok and (tmp_path / "tools/x/a.py").read_text() == "v2"

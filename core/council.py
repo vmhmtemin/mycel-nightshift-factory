@@ -32,6 +32,14 @@ ROLE_NAMES = {
     "supheci": "Şüpheci", "yonetici": "Yönetici", "dusunur": "Düşünür",
 }
 PRIVATE_NOTE = "[Özel: Mehmet'e mail ile gönderildi]"
+# Turu ne başlattı? (GitHub olay adı -> konseyin anlayacağı açıklama)
+TRIGGERS = {
+    "workflow_dispatch": "Mehmet elle başlattı",
+    "schedule": "planlı tur",
+    "workflow_run": "olay: Usta/Çırak yapım turunu bitirdi, sonucu değerlendir",
+    "push": "olay: Mehmet bir aracı merge etti, araç artık sistemde",
+    "issues": "olay: Duet (yönetim kurulu) talimat verdi",
+}
 RETRY_NOTE = (
     "\n\nÖNEMLİ: Önceki cevabın okunamadı. Uzun düşünme yazma. "
     "Cevabın SADECE tek bir JSON nesnesi olsun, { ile başlayıp } ile bitsin."
@@ -106,7 +114,7 @@ def timing(cfg: dict, now: datetime | None = None) -> dict:
     sch = cfg["schedule"]
     tz = ZoneInfo(sch["timezone"])
     now = now or datetime.now(timezone.utc)
-    manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    trigger = TRIGGERS.get(os.environ.get("GITHUB_EVENT_NAME", ""), "planlı tur")
     prev = sorted(BOARD_DIR.glob("*.json"))
     minutes_since = None
     if prev:
@@ -115,7 +123,7 @@ def timing(cfg: dict, now: datetime | None = None) -> dict:
     fmt = "%Y-%m-%d %H:%M"
     return {
         "now_istanbul": now.astimezone(tz).strftime(fmt),
-        "triggered_by": "Mehmet elle başlattı" if manual else "planlı tur",
+        "triggered_by": trigger,
         "minutes_since_previous_council": minutes_since,
         "next_scheduled_council_istanbul": next_run(
             now, sch["council_utc_hours"], sch["council_minute"]).astimezone(tz).strftime(fmt),
@@ -272,10 +280,34 @@ def mail_body(messages: list[dict], decision: dict) -> str:
     return "\n".join(lines)
 
 
+def event_without_news(cfg: dict) -> str | None:
+    """Olayla tetiklenen bir tur gerçekten yeni bir şey getiriyor mu? Getirmiyorsa nedeni.
+
+    Yapım turu atlandıysa (iki günde bir) veya talimat zaten okunduysa bütçe harcanmaz.
+    """
+    event = os.environ.get("GITHUB_EVENT_NAME", "")
+    if event == "workflow_run":
+        since_council = []
+        for e in reversed(log.tail(200)):
+            if e.get("event") == "council_done":
+                break
+            since_council.append(e.get("event"))
+        if not {"pr_opened", "build_failed", "pr_failed"} & set(since_council):
+            return "yapım turu bir şey üretmedi"
+    if event == "issues" and not fetch_directives(cfg):
+        return "okunmamış Duet talimatı yok"
+    return None
+
+
 def main(dry_run: bool = False) -> int:
     cfg = load_config()
     budget = Budget(cfg["budget"])
     backlog = Backlog()
+
+    reason = event_without_news(cfg)
+    if reason:
+        print(f"[mycel] konsey toplanmadı: {reason}")
+        return 0
 
     try:
         budget.start("council")

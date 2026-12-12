@@ -13,6 +13,8 @@ Kapsam:
 Düşünür'ün planı (buna uy; sapman gerekirse nedenini README'de bir cümleyle yaz):
 {{plan}}
 
+{{apprentice}}
+
 Kurallar:
 - Önce `CLAUDE.md` dosyasını oku ve uy.
 - Sadece `tools/{{slug}}/` klasöründe dosya oluştur veya değiştir. `docs/` klasörüne

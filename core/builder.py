@@ -25,8 +25,19 @@ def build_prompt(item: dict, tracks: dict) -> str:
         .replace("{{spec}}", item.get("spec", ""))
         .replace("{{track}}", f"{track}: {tracks.get(track, '')}")
         .replace("{{plan}}", thinker.format_plan(item.get("plan")))
+        .replace("{{apprentice}}", apprentice_note(item))
         .replace("{{track_rules}}", extra.read_text(encoding="utf-8") if extra.exists() else "")
     )
+
+
+def apprentice_note(item: dict) -> str:
+    """Çırak denediyse Usta'ya devredilen taslak ve hata bilgisi."""
+    err = item.get("apprentice_error")
+    if not err:
+        return ""
+    return ("Çırak bu işi denedi ama testler geçmedi. Taslağı tools/" + item["slug"] +
+            "/ altında duruyor: önce onu oku, işe yarayanı koru, hatayı düzelt.\n"
+            "Son test çıktısı:\n" + err)
 
 
 def run_builder(item: dict, cfg: dict) -> tuple[bool, str]:

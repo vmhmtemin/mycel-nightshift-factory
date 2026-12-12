@@ -1,7 +1,7 @@
 {
   "_comment": "Mycel ayarları. Çekirdeğin parçasıdır: agent'lar okuyabilir, değiştiremez.",
   "budget": {
-    "max_councils_per_day": 4,
+    "max_councils_per_day": 8,
     "max_builds_per_day": 1,
     "build_every_n_days": 2,
     "max_build_attempts_per_item": 3,
@@ -81,5 +81,19 @@
     "council_minute": 43,
     "build_utc_hour": 0,
     "build_minute": 17
+  },
+  "apprentice": {
+    "_comment": "Çırak: işi önce NVIDIA kod modeliyle dener; testler geçmezse Usta (Claude) devralır.",
+    "tracks": [
+      "self"
+    ],
+    "max_rounds": 4,
+    "max_tokens": 8000,
+    "prefer": [
+      "kimi-k3.1",
+      "nemotron-3.5-super",
+      "glm-5-3",
+      "minimax-m3.1"
+    ]
   }
 }

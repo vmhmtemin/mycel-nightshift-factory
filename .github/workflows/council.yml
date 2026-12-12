@@ -4,6 +4,15 @@ name: Mycel council
 on:
   schedule:
     - cron: "43 */6 * * *"
+  # Olaylar: bir şey olduğu anda konsey toplanır.
+  workflow_run:              # Yapım turu bitti
+    workflows: ["Mycel build"]
+    types: [completed]
+  push:                      # Bir araç main'e girdi (PR merge)
+    branches: [main]
+    paths: ["tools/**"]
+  issues:                    # Duet talimatı
+    types: [opened, labeled]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -22,6 +31,9 @@ concurrency:
 
 jobs:
   council:
+    # Yapım hiçbir şey yapmadan bittiyse (atlandıysa) bile konsey toplanır; bütçe bekçisi sınırlar.
+    # Issue olayında sadece 'kurul' etiketli talimatlar için toplan.
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'kurul')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

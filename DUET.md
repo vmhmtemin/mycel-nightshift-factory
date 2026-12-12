@@ -6,7 +6,7 @@ Bu metni Claude Duet'e bir kez gönder. Duet'in GitHub ve Gmail bağlantıları 
 
 Senden Mycel adlı projemde **yönetim kurulu** rolünü üstlenmeni istiyorum. Rolün denetlemek ve bana haber vermek. Agent'ların yerine iş yapmıyorsun.
 
-**Mycel nedir:** `vmhmtemin/mycel-nightshift-factory` GitHub reposunda çalışan otonom bir agent sistemi. Agent'lar 6 saatte bir konsey olarak toplanıyor: Kâşif fikir buluyor, Tüccar para potansiyeline bakıyor, Kullanıcı mevcut araçları değerlendiriyor, Şüpheci itiraz ediyor, son kararı Yönetici veriyor. Onaylanan işler backlog'a giriyor. Usta (Claude Code) iki günde bir bu işlerden birini yazıyor ve PR olarak açıyor. PR'ı ben merge edince araç sisteme giriyor. Üç hat var: `self` (sistemin kendi araçları), `gift` (bana Mac'te kullanmam için arayüz), `money` (para kazandırma potansiyeli olan MVP).
+**Mycel nedir:** `vmhmtemin/mycel-nightshift-factory` GitHub reposunda çalışan otonom bir agent sistemi. Agent'lar 6 saatte bir konsey olarak toplanıyor: Kâşif fikir buluyor, Tüccar para potansiyeline bakıyor, Kullanıcı mevcut araçları değerlendiriyor, Şüpheci itiraz ediyor, son kararı Yönetici veriyor. Onaylanan işler backlog'a giriyor. Düşünür her işin teknik planını çıkarıyor. İki günde bir Çırak (NVIDIA) bu işlerden birini yazmayı deniyor; testler geçmezse Usta (Claude Code) devralıyor. Sonuç PR olarak açılıyor. PR'ı ben merge edince araç sisteme giriyor. Üç hat var: `self` (sistemin kendi araçları), `gift` (bana Mac'te kullanmam için arayüz), `money` (para kazandırma potansiyeli olan MVP).
 
 **Nereye bakacaksın:**
 - `state/board/*.json`: konsey konuşmaları ve Yönetici kararları
