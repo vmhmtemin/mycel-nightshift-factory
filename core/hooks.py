@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import subprocess
 
-from core import log
+from core import log, sandbox
 from core.config import ROOT, TOOLS_DIR
 
 HOOK_TIMEOUT_SECONDS = 120
@@ -38,8 +38,9 @@ def run_hooks(stage: str) -> list[str]:
     ok = []
     for tool, cmd in load_hooks(stage):
         try:
-            proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
-                                  timeout=HOOK_TIMEOUT_SECONDS)
+            with sandbox.protect_state(f"hook:{tool}"):
+                proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
+                                      timeout=HOOK_TIMEOUT_SECONDS, env=sandbox.safe_env())
         except (subprocess.TimeoutExpired, OSError) as e:
             log.write("hook_failed", tool=tool, stage=stage, reason=str(e)[:200])
             continue

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import subprocess
 
-from core import claude, thinker
+from core import claude, sandbox, thinker
 from core.config import PROMPTS_DIR, ROOT, TOOLS_DIR
 
 # Builder'ın kullanabileceği araçlar. Git, ağ ve rastgele komutlar yok.
@@ -42,13 +42,14 @@ def apprentice_note(item: dict) -> str:
 
 def run_builder(item: dict, cfg: dict) -> tuple[bool, str]:
     c = cfg["claude"]
-    return claude.run(
-        build_prompt(item, cfg["tracks"]),
-        model=c["builder_model"],
-        max_turns=c["builder_max_turns"],
-        allowed_tools=ALLOWED_TOOLS,
-        timeout_minutes=c["builder_timeout_minutes"],
-    )
+    with sandbox.protect_state(f"usta:{item['slug']}"):
+        return claude.run(
+            build_prompt(item, cfg["tracks"]),
+            model=c["builder_model"],
+            max_turns=c["builder_max_turns"],
+            allowed_tools=ALLOWED_TOOLS,
+            timeout_minutes=c["builder_timeout_minutes"],
+        )
 
 
 def run_tests(slug: str) -> tuple[bool, str]:
@@ -56,8 +57,12 @@ def run_tests(slug: str) -> tuple[bool, str]:
     tests = TOOLS_DIR / slug / "tests"
     if not tests.exists() or not any(tests.glob("test_*.py")):
         return False, f"tools/{slug}/tests altında test yok."
-    proc = subprocess.run(
-        ["python", "-m", "pytest", str(tests), "-q"],
-        cwd=ROOT, capture_output=True, text=True, timeout=600,
-    )
+    with sandbox.protect_state(f"tests:{slug}"):
+        try:
+            proc = subprocess.run(
+                ["python", "-m", "pytest", str(tests), "-q", "-p", "no:cacheprovider"],
+                cwd=ROOT, capture_output=True, text=True, timeout=600, env=sandbox.safe_env(),
+            )
+        except subprocess.TimeoutExpired:
+            return False, "Testler 10 dakikada bitmedi."
     return proc.returncode == 0, (proc.stdout + proc.stderr)[-3000:]

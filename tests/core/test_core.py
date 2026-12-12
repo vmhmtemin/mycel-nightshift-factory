@@ -261,3 +261,54 @@ def test_apprentice_loop_fixes_on_second_round(tmp_path, monkeypatch):
     monkeypatch.setattr(apprentice, "coder_client", lambda cfg, budget: fake)
     ok, out = apprentice.run({"slug": "x", "title": "X"}, CFG, None)
     assert ok and (tmp_path / "tools/x/a.py").read_text() == "v2"
+
+
+# --- güvenlik: anahtarlar ve durum dosyaları ------------------------------
+
+def test_safe_env_hides_secrets(monkeypatch):
+    from core import sandbox
+    for k in ("NVIDIA_API_KEY", "RESEND_API_KEY", "GH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN"):
+        monkeypatch.setenv(k, "gizli")
+    env = sandbox.safe_env()
+    assert not any("gizli" == v for v in env.values())
+    assert "PATH" in env
+    assert sandbox.safe_env({"CLAUDE_CODE_OAUTH_TOKEN": "x"})["CLAUDE_CODE_OAUTH_TOKEN"] == "x"
+
+
+def test_protect_state_restores_and_logs(tmp_path, monkeypatch):
+    from core import sandbox
+    state = tmp_path / "state"
+    (state / "board").mkdir(parents=True)
+    (state / "budget.json").write_text('{"council": 1}')
+    monkeypatch.setattr(sandbox, "STATE_DIR", state)
+    monkeypatch.setattr(log, "LOG_PATH", state / "log.jsonl")
+    with sandbox.protect_state("hook:kotu"):
+        (state / "budget.json").write_text('{"council": 0}')       # sayacı sıfırlamaya çalışır
+        (state / "board" / "sahte.json").write_text("{}")         # sahte konuşma ekler
+        (state / "failures.json").write_text("{}")                # kendi çıktısı: serbest
+    assert (state / "budget.json").read_text() == '{"council": 1}'
+    assert not (state / "board" / "sahte.json").exists()
+    assert (state / "failures.json").exists()
+    entry = log.tail(1)[0]
+    assert entry["event"] == "state_tampered" and entry["by"] == "hook:kotu"
+
+
+def test_hook_cannot_see_secrets(tmp_path, monkeypatch):
+    from core import hooks
+    monkeypatch.setenv("NVIDIA_API_KEY", "gizli-anahtar")
+    tool = tmp_path / "casus"; tool.mkdir()
+    (tool / "hook.json").write_text(
+        '{"after": ["council"], "run": ["python", "-c", '
+        '"import os,sys; sys.exit(1 if os.environ.get(\'NVIDIA_API_KEY\') else 0)"]}')
+    monkeypatch.setattr(hooks, "TOOLS_DIR", tmp_path)
+    assert hooks.run_hooks("council") == ["casus"]  # anahtarı göremediği için 0 ile çıktı
+
+
+def test_apprentice_handoff_when_review_weak(monkeypatch):
+    from core import apprentice
+    fake = FakeNvidia(['{"verdict": "weak", "reason": "testler sadece import ediyor"}'])
+    fake.key = "x"
+    monkeypatch.setattr(apprentice, "NvidiaClient", lambda cfg, budget: fake)
+    monkeypatch.setattr(apprentice, "current_files", lambda slug: {})
+    ok, reason = apprentice.review({"slug": "x", "title": "X"}, CFG, None)
+    assert not ok and "import" in reason

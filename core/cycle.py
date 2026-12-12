@@ -24,7 +24,7 @@ from core import apprentice, builder, guard, hooks, log, notify, thinker
 from core.backlog import Backlog
 from core.budget import Budget, BudgetExceeded
 from core.config import load_config
-from core.gitops import commit_state, git
+from core.gitops import commit_state, git, push
 from core.llm import NvidiaClient
 
 
@@ -44,7 +44,7 @@ def open_pr(item: dict, test_output: str) -> str:
         git("add", "docs")
     who = "Çırak" if item.get("built_by") == "cirak" else "Usta"
     git("commit", "-m", f"tool: {item['title']} ({who})")
-    git("push", "-u", "origin", branch)
+    push("-u", "origin", branch)
     body = (
         f"**Yazan:** {who}\n\n**Hat:** {item.get('track', 'self')}\n\n**Neden:** {item.get('why', '')}\n\n"
         f"**Kapsam:**\n{item.get('spec', '')}\n\n"
@@ -119,12 +119,18 @@ def main(dry_run: bool = False, force: bool = False) -> int:
     # 1) Çırak (NVIDIA) önce dener. Gift ve money hatları doğrudan Usta'ya gider.
     if item.get("track", "self") in cfg["apprentice"]["tracks"]:
         tests_ok, test_out = apprentice.run(item, cfg, budget)
+        if tests_ok:
+            # Çırak testlerini kendisi yazdı: PR'dan önce Şüpheci inceler.
+            passed, reason = apprentice.review(item, cfg, budget)
+            if not passed:
+                tests_ok = False
+                test_out = f"Testler geçti ama Şüpheci incelemesi reddetti: {reason}"
         ok = tests_ok
         if tests_ok:
             item["built_by"] = "cirak"
         else:
             item["apprentice_error"] = test_out[-1500:]
-            log.write("apprentice_handoff", item=item["slug"])
+            log.write("apprentice_handoff", item=item["slug"], reason=test_out[-200:])
 
     # 2) Çırak başaramadıysa (ya da hattı dışındaysa) Usta (Claude) devralır.
     if not tests_ok:

@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 
+from core import sandbox
 from core.config import ROOT
 
 
@@ -33,8 +34,12 @@ def run(
     if allowed_tools:
         cmd += ["--allowedTools", allowed_tools]
     try:
+        # Claude Code sadece kendi kimliğini görür; NVIDIA, Resend ve GitHub anahtarları geçmez.
+        auth = {k: os.environ[k] for k in ("CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY")
+                if os.environ.get(k)}
         proc = subprocess.run(
-            cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout_minutes * 60
+            cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout_minutes * 60,
+            env=sandbox.safe_env(auth),
         )
     except subprocess.TimeoutExpired:
         return False, "Claude Code zaman aşımına uğradı."

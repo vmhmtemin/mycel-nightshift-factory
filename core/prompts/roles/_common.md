@@ -23,4 +23,5 @@ Genel kurallar:
 Sadece tek bir JSON nesnesi döndür, başka metin yazma:
 {"text": "mesajın", "tags": [], "proposals": [{"slug": "kisa-ad", "title": "Başlık",
  "track": "self|gift|money", "why": "dayanak", "spec": "kapsam, 2-4 madde", "priority": 1-5}]}
+priority: 5 en yüksek ve en önce yapılır, 1 en düşük.
 Öneri yoksa "proposals": [] bırak.

@@ -90,3 +90,33 @@ def run(item: dict, cfg: dict, budget) -> tuple[bool, str]:
             return True, out
         last_error = out
     return False, last_error
+
+
+def review(item: dict, cfg: dict, budget) -> tuple[bool, str]:
+    """Şüpheci, Çırak'ın kodunu ve testlerini plana karşı inceler. (geçti_mi, gerekçe).
+
+    İnceleme yapılamazsa (anahtar yok, bütçe bitti, cevap okunamadı) güvenli tarafta kalıp
+    işi Usta'ya devreder.
+    """
+    nvidia = NvidiaClient(cfg["nvidia"], budget)
+    if not nvidia.available:
+        return False, "inceleme yapılamadı (NVIDIA_API_KEY yok)"
+    prompt = (PROMPTS_DIR / "roles" / "supheci_review.md").read_text(encoding="utf-8")
+    user = json.dumps({
+        "item": {k: item.get(k) for k in ("slug", "title", "track", "why", "spec")},
+        "plan": thinker.format_plan(item.get("plan")),
+        "files": current_files(item["slug"]),
+    }, ensure_ascii=False)
+    for _ in range(2):
+        try:
+            data = extract_json(nvidia.chat(prompt, user))
+        except BudgetExceeded:
+            break
+        except Exception:
+            continue
+        if isinstance(data, dict) and data.get("verdict") in ("ok", "weak"):
+            reason = str(data.get("reason", ""))[:400]
+            log.write("apprentice_review", item=item["slug"], verdict=data["verdict"],
+                      reason=reason, model=getattr(nvidia, "_model", None))
+            return data["verdict"] == "ok", reason
+    return False, "inceleme yapılamadı"

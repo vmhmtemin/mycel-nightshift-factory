@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import base64
 import json
+import os
 import subprocess
 
 
@@ -12,6 +14,19 @@ def git(*args: str) -> str:
     ).stdout.strip()
 
 
+def push(*args: str) -> str:
+    """Push'u token'ı diske yazmadan yapar (checkout persist-credentials: false).
+
+    Token sadece bu komutun argümanında yaşar; agent kodunun okuyabileceği .git/config'e girmez.
+    """
+    token = os.environ.get("GH_TOKEN", "")
+    if not token:
+        return git("push", *args)
+    basic = base64.b64encode(f"x-access-token:{token}".encode()).decode()
+    return git("-c", f"http.https://github.com/.extraheader=AUTHORIZATION: basic {basic}",
+               "push", *args)
+
+
 def commit_state(message: str) -> None:
     """state/ ve docs/ (panel) değişikliklerini main'e yazar. Araya başka commit girdiyse rebase eder."""
     git("add", "state", "docs")
@@ -19,7 +34,7 @@ def commit_state(message: str) -> None:
         return
     git("commit", "-m", message)
     git("pull", "--rebase", "origin", "main")
-    git("push", "origin", "main")
+    push("origin", "main")
 
 
 def gh_json(*args: str):
