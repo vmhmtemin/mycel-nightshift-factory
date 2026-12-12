@@ -154,3 +154,12 @@ def test_extract_json_skips_thinking():
 def test_speak_retries_once():
     nv = FakeNvidia(["uzun düşünce...", '{"text": "ikinci denemede oldu", "proposals": []}'])
     assert council.speak(nv, "kasif", {}, [])["text"] == "ikinci denemede oldu"
+
+
+def test_system_status_explains_empty_tools(tmp_path):
+    from core.backlog import Backlog as B
+    bl = B(tmp_path / "b.json")
+    bl.add({"title": "Panel", "priority": 5})
+    st = council.system_status(CFG, Budget(LIMITS, tmp_path / "bud.json"), bl)
+    assert st["last_build"] == "henüz hiç yapım olmadı"
+    assert st["next_in_queue"] == "panel" and st["backlog_status_counts"] == {"pending": 1}

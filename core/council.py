@@ -89,8 +89,28 @@ def sync_reviews(backlog: Backlog) -> list[str]:
     return changed
 
 
-def build_context(cfg: dict, backlog: Backlog, directives: list[dict]) -> dict:
+def system_status(cfg: dict, budget: Budget, backlog: Backlog) -> dict:
+    """Konseyin bilmesi gereken işleyiş bilgisi: araçlar ne zaman ve nasıl yazılıyor."""
+    counts: dict[str, int] = {}
+    for i in backlog.items:
+        counts[i["status"]] = counts.get(i["status"], 0) + 1
     return {
+        "how_tools_get_built": (
+            "Konsey sadece karar verir. Araçları Usta yazar: her gece 03:17'de, "
+            f"{cfg['budget']['build_every_n_days']} günde bir, tek seferde 1 iş. "
+            "Usta aracı PR olarak açar; Mehmet merge edince araç tools/ altına girer. "
+            "Araç listesinin boş olması bu yüzden normaldir, arıza değildir."
+        ),
+        "last_build": budget.state.get("last_build") or "henüz hiç yapım olmadı",
+        "backlog_status_counts": counts,
+        "next_in_queue": (backlog.next_pending() or {}).get("slug"),
+    }
+
+
+def build_context(cfg: dict, backlog: Backlog, directives: list[dict],
+                  budget: Budget | None = None) -> dict:
+    return {
+        "system_status": system_status(cfg, budget, backlog) if budget else {},
         "log": log.tail(cfg["log_window"]),
         "backlog": [{k: i.get(k) for k in ("slug", "title", "track", "status")} for i in backlog.items],
         "tools": list_tools(),
@@ -220,7 +240,7 @@ def main(dry_run: bool = False) -> int:
     if not dry_run:
         sync_reviews(backlog)
     directives = [] if dry_run else fetch_directives(cfg)
-    context = build_context(cfg, backlog, directives)
+    context = build_context(cfg, backlog, directives, budget)
     log.write("council_started", round=round_id, directives=[d["issue"] for d in directives])
 
     messages: list[dict] = []

@@ -9,6 +9,8 @@ turdaki önceki mesajlar JSON olarak verilecek.
 - money: para kazandırma potansiyeli olan küçük bir MVP (yayın ve para işleri Mehmet'in onayında)
 
 Genel kurallar:
+- Önce system_status'u oku: araçların nasıl ve ne zaman yazıldığını oradan öğren. Yapım
+  sırası bekleyen işleri arıza sanma.
 - Kısa konuş: mesaj metni en fazla 4 cümle.
 - Uydurma ihtiyaç yok. Fikirler günlükte, backlog'da veya araçlarda görülen bir şeye dayansın.
 - Backlog'da zaten olanı tekrar önerme.
