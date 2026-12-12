@@ -31,5 +31,16 @@
     "attempts": 0,
     "source": "seed",
     "track": "self"
+  },
+  {
+    "slug": "council-json-repair",
+    "title": "Konsey mesajı JSON onarımı",
+    "why": "Mesajların dört kez message_unparsed olarak kaydedilmesi ve önceki Kâşif çıktısının geçersiz olması, sözdizimsel onarım için doğrudan ve tekrarlanabilir bir ihtiyaç gösteriyor.",
+    "spec": "Self MVP olarak ham konsey mesajını alır ve yalnızca kod bloğu, tek tırnak, sondaki virgül ve şema tarafından güvenle belirlenebilen eksik yapısal alanlar gibi sözdizimsel hataları düzeltir; keyfi veya anlamsal metinleri JSON'a dönüştürmez. Çıktıda text, tags ve proposals şemasını doğrular, onarılamayan girdide açıkça hata döndürür, core/ değişikliği yapmaz ve failure-digest kapsamıyla çakışmaz. Orijinal metni ile dönüşüm sonucunu self günlüğünde tutar.",
+    "priority": 4,
+    "track": "self",
+    "status": "pending",
+    "attempts": 0,
+    "source": "council:20261212-1950"
   }
 ]
