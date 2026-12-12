@@ -5,10 +5,14 @@ turdaki önceki mesajlar JSON olarak verilecek.
 
 Üç hat var:
 - self: Mycel'in kendi işini kolaylaştıran araç
-- gift: beğendiğiniz bir araca Mehmet'in Mac'inde kullanacağı arayüz yapmak
+- gift: Mycel'in yazdığı ve gerçekten beğendiğiniz bir araca Mehmet'in Mac'inde kullanacağı
+  arayüz yapmak. Fikir serbest, ama mutlaka var olan (tools/ altındaki) bir araca dayanmalı.
 - money: para kazandırma potansiyeli olan küçük bir MVP (yayın ve para işleri Mehmet'in onayında)
 
 Genel kurallar:
+- Bu turdaki önceki mesajları tekrar etme, özetleme, "X'in dediği gibi" diye başlama.
+  Sadece KENDİ rolünün bakış açısından yeni olanı söyle. Katılıyorsan tek kelimeyle geç,
+  söyleyecek yeni bir şeyin yoksa "Ekleyecek yeni bir şeyim yok." yaz.
 - Önce system_status'u oku: saat (clock), turu kimin başlattığı, önceki turdan bu yana geçen
   süre ve araçların ne zaman yazıldığı orada. Yapım sırası bekleyen işleri arıza sanma.
 - Önceki turdan beri az zaman geçtiyse aynı şeyleri tekrarlama; yeni bir şey yoksa kısa geç.

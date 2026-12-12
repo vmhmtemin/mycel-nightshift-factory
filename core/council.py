@@ -137,6 +137,27 @@ def timing(cfg: dict, now: datetime | None = None) -> dict:
     }
 
 
+def next_build(cfg: dict, budget: Budget, backlog: Backlog, now: datetime | None = None) -> dict:
+    """Bir sonraki GERÇEK yapım: ne zaman, hangi iş, kim yazacak."""
+    sch = cfg["schedule"]
+    tz = ZoneInfo(sch["timezone"])
+    now = now or datetime.now(timezone.utc)
+    t = next_run(now, [sch["build_utc_hour"]], sch["build_minute"])
+    last = budget.state.get("last_build")
+    if last:
+        earliest = datetime.fromisoformat(last).replace(tzinfo=timezone.utc) + timedelta(
+            days=cfg["budget"]["build_every_n_days"])
+        while t.date() < earliest.date():
+            t += timedelta(days=1)
+    item = backlog.next_pending()
+    if not item:
+        return {"when_istanbul": None, "item": None, "who": "backlog boş, yapım olmayacak"}
+    who = ("Çırak (NVIDIA) dener, testleri ya da Şüpheci incelemesini geçemezse Usta (Claude) devralır"
+           if item.get("track", "self") in cfg["apprentice"]["tracks"] else "Usta (Claude)")
+    return {"when_istanbul": t.astimezone(tz).strftime("%Y-%m-%d %H:%M"),
+            "item": item["slug"], "who": who}
+
+
 def system_status(cfg: dict, budget: Budget, backlog: Backlog) -> dict:
     """Konseyin bilmesi gereken işleyiş bilgisi: araçlar ne zaman ve nasıl yazılıyor."""
     counts: dict[str, int] = {}
@@ -145,12 +166,14 @@ def system_status(cfg: dict, budget: Budget, backlog: Backlog) -> dict:
     return {
         "clock": timing(cfg),
         "how_tools_get_built": (
-            "Konsey sadece karar verir. Araçları Usta yazar: her gece 03:17'de, "
-            f"{cfg['budget']['build_every_n_days']} günde bir, tek seferde 1 iş. "
+            "Konsey sadece karar verir. Düşünür plan çıkarır; araçları Çırak (NVIDIA) ya da Usta "
+            f"(Claude) yazar: {cfg['budget']['build_every_n_days']} günde bir, gece, tek seferde 1 iş. "
+            "Kesin tarih next_build alanında. "
             "Usta aracı PR olarak açar; Mehmet merge edince araç tools/ altına girer. "
             "Araç listesinin boş olması bu yüzden normaldir, arıza değildir."
         ),
         "last_build": budget.state.get("last_build") or "henüz hiç yapım olmadı",
+        "next_build": next_build(cfg, budget, backlog),
         "backlog_status_counts": counts,
         "next_in_queue": (backlog.next_pending() or {}).get("slug"),
     }
@@ -171,14 +194,16 @@ def build_context(cfg: dict, backlog: Backlog, directives: list[dict],
     }
 
 
-def speak(nvidia: NvidiaClient, role: str, context: dict, so_far: list[dict]) -> dict:
+def speak(nvidia: NvidiaClient, role: str, context: dict, so_far: list[dict],
+          temperature: float | None = None) -> dict:
     """Bir rolün bu turdaki mesajını üretir."""
     user = json.dumps({**context, "this_round": so_far}, ensure_ascii=False)
     data, raw = None, ""
     for attempt in range(2):  # Çözülemezse bir kez daha, daha sert bir hatırlatmayla dene.
         prompt = role_prompt(role) + ("" if attempt == 0 else RETRY_NOTE)
         try:
-            raw = nvidia.chat(prompt, user)
+            raw = nvidia.chat(prompt, user, temperature) if temperature is not None \
+                else nvidia.chat(prompt, user)
             data = extract_json(raw)
             if isinstance(data, dict):
                 break
@@ -330,7 +355,8 @@ def main(dry_run: bool = False) -> int:
     messages: list[dict] = []
     try:
         for role in cfg["council"]["roles"]:
-            messages.append(speak(nvidia, role, context, messages))
+            temp = cfg["council"].get("temperatures", {}).get(role)
+            messages.append(speak(nvidia, role, context, messages, temp))
         decision = decide(nvidia, cfg, context, messages, use_claude=not dry_run)
     except BudgetExceeded as e:
         log.write("council_aborted", round=round_id, reason=str(e))

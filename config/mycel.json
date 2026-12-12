@@ -44,11 +44,20 @@
     "private_tags": [
       "mehmet-ozel",
       "para"
-    ]
+    ],
+    "temperatures": {
+      "_comment": "Her rolün kendi sesi: yüksek = daha yaratıcı, düşük = daha soğukkanlı.",
+      "kasif": 0.9,
+      "tuccar": 0.6,
+      "kullanici": 0.7,
+      "supheci": 0.3,
+      "yonetici": 0.3,
+      "dusunur": 0.3
+    }
   },
   "tracks": {
     "self": "Mycel'in kendi işini kolaylaştıran araç",
-    "gift": "Agent'ların beğendiği bir araca Mehmet'in Mac'inde kullanacağı arayüz",
+    "gift": "Mycel'in yazdığı ve agent'ların beğendiği bir araca Mehmet'in Mac'inde kullanacağı arayüz. Fikir serbest ama var olan bir araca dayanır.",
     "money": "Para kazandırma potansiyeli olan küçük ürün (MVP). Yayın ve para işleri Mehmet'in onayında."
   },
   "duet": {

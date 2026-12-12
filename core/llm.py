@@ -57,12 +57,12 @@ class NvidiaClient:
             print(f"[mycel] NVIDIA modeli: {self._model}")
         return self._model
 
-    def chat(self, system: str, user: str) -> str:
+    def chat(self, system: str, user: str, temperature: float | None = None) -> str:
         """Tek bir sohbet isteği atar ve modelin cevabını metin olarak döndürür."""
         self.budget.spend_nvidia()
         body = {
             "model": self.model,
-            "temperature": self.cfg["temperature"],
+            "temperature": self.cfg["temperature"] if temperature is None else temperature,
             "max_tokens": self.cfg.get("max_tokens", 1200),
             "messages": [
                 {"role": "system", "content": system},

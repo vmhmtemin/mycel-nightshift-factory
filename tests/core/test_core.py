@@ -323,3 +323,27 @@ def test_backlog_revise_pending_only(tmp_path):
     assert item["spec"] == "yeni kapsam" and item["priority"] == 5 and "plan" not in item
     item["status"] = "done"
     assert not bl.revise({"slug": "hata-ozeti", "spec": "daha yeni"})
+
+
+def test_next_build_respects_interval(tmp_path):
+    from datetime import datetime, timezone
+    bl = Backlog(tmp_path / "b.json")
+    bl.add({"title": "Hata özeti", "priority": 4})
+    b = Budget(LIMITS, tmp_path / "bud.json")
+    b.state["last_build"] = "2026-12-12"
+    now = datetime(2026, 12, 12, 22, 0, tzinfo=timezone.utc)  # İstanbul 13 Aralık 01:00
+    nb = council.next_build(CFG, b, bl, now)
+    assert nb["when_istanbul"] == "2026-12-14 03:17"            # bu gece değil, 2 gün sonra
+    assert nb["item"] == "hata-ozeti" and nb["who"].startswith("Çırak")
+
+
+def test_speak_passes_role_temperature():
+    seen = {}
+
+    class T(FakeNvidia):
+        def chat(self, system, user, temperature=None):
+            seen["t"] = temperature
+            return super().chat(system, user)
+
+    council.speak(T(['{"text": "x"}']), "kasif", {}, [], 0.9)
+    assert seen["t"] == 0.9
