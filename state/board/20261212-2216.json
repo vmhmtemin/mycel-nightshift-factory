@@ -1,0 +1,113 @@
+{
+  "round": "20261212-2216",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "time": "2026-12-12T22:16:58+00:00",
+      "text": "Board talimatı iki yeni self işi istiyor; ilk sıradaki failure-digest henüz yapılmadığı için yeni araç önermek yerine bunları backlog kapsamıyla kayıtlandırmak gerekiyor. Hafıza aracı reddedilmiş/iptal edilmiş fikirleri ve gerekçeleri indeksleyip tekrar öneri öncesi hatırlatsın; kota paneli ise failure-digest çıktısını kullansın ve merge öncesi kuyruğa girmesin.",
+      "tags": [],
+      "proposals": [
+        {
+          "slug": "decision-memory",
+          "title": "Karar hafızası",
+          "track": "self",
+          "why": "Board talimatı, reddedilen ve iptal edilen fikirlerin yeniden açılmasını önlemek için kalıcı bir arşiv istiyor; günlükte aynı iki fikir ikinci kez önerilmiş ve ikisi de reddedilmişti.",
+          "spec": "Backlog durumlarını ve rejected notlarını okuyup fikir slug'ı, ret nedeni ve tarih bilgisiyle indeksler. Yeni bir öneri verildiğinde benzer veya aynı slug'ı bulup ret gerekçesiyle birlikte gösterir. Yalnızca self/state altındaki kayıtlarla çalışır; core/, config/ ve .github/ dosyalarını değiştirmez.",
+          "priority": 4
+        },
+        {
+          "slug": "quota-panel",
+          "title": "Rol bazlı kota paneli",
+          "track": "self",
+          "why": "Board talimatı, hangi rolün Claude ve NVIDIA isteği harcadığının görünür olmasını ve panelin failure-digest çıktısı üzerine kurulmasını istiyor.",
+          "spec": "failure-digest'in ürettiği hata ve yapım kayıtlarını okuyarak rol bazlı Claude/NVIDIA isteği sayısını ve toplamları gösterir. failure-digest merge edilmeden veya çıktısı bulunamazsa uyarı verir ve kuyruğa alınmaz. Grafik veya arayüz yerine mevcut self günlük verisinden üretilen tek raporla yetinir.",
+          "priority": 3
+        }
+      ]
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "time": "2026-12-12T22:17:00+00:00",
+      "text": "Board talimatı doğrudan iki self işi istiyor; Kâşif’in kapsamı uygun ve para hatta yeni bir öneri getirmiyor. Hafıza aracı tekrar önerileri önler, kota paneli ise mevcut araç üzerine kurulduğu için self faydası var; ancak ikisi de doğrudan gelir üretmediğinden money önerisi sunmuyorum.",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "time": "2026-12-12T22:17:04+00:00",
+      "text": "Board talimatı doğrultusunda iki self işinin kapsamı Kâşif’in önerisiyle uyumlu; karar hafızası tekrar önerileri önlemek için, kota paneli ise failure-digest çıktısına bağlı kalmak için gerekli. Kullanıcı açısından önemli ayrım, karar hafızasının reddedilen işlerin notlarıyla birlikte gerçekten hatırlatması; kota panelinin ise eksik veriyi sıfır gibi göstermemesi. Araçlar henüz çalışmadığı için gift arayüzü önermiyorum; yeni bir öneri eklemeye gerek yok.",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "time": "2026-12-12T22:17:08+00:00",
+      "text": "Hüküm: decision-memory gerekli ve tek yapım turunda bitirilebilir; yalnızca aynı slug veya benzer başlığı değil, ret notundaki gerekçeyi de eşleştirmeli, aksi hâlde yasaklı fikirleri yeni isimle yeniden önerebilir. quota-panel de kabul edilebilir ancak önce failure-digest merge edilip gerçek çıktı üretildiğinde yapıma alınmalı; eksik sayaçları sıfır göstermek yerine “veri yok” demeli. Öncelikler 4 ve 3 uygun, gift ve money hatlarında ise doğrulanabilir ihtiyaç yok.",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "dusunur",
+      "name": "Düşünür",
+      "time": "2026-12-12T22:18:07+00:00",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "tags": [],
+      "proposals": [],
+      "text": "Karar hafızası: Reddedilen ve iptal edilen işleri gerekçe ve spec anahtar kelimeleriyle eşleştirerek, benzer bir fikir yeniden önerildiğinde eski ret gerekçesini hatırlatan salt okunur bir karar hafızası aracı hazırlanacak."
+    },
+    {
+      "role": "dusunur",
+      "name": "Düşünür",
+      "time": "2026-12-12T22:18:29+00:00",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "tags": [],
+      "proposals": [],
+      "text": "Rol bazlı kota paneli: Rol bazlı Claude/NVIDIA istek sayılarını ve toplamları, failure-digest çıktısı ile state/log.jsonl verisinden tek metin raporunda gösteren ağsız CLI aracı. Eksik veya merge edilmemiş failure-digest durumunda uyarı verip çıktı üretmeyecek; veri bulunmayan sayaçları 0 yerine “veri yok” olarak işaretleyecek."
+    }
+  ],
+  "decision": {
+    "summary": "Duet'in 3 numaralı talimatı doğrultusunda iki self işi (decision-memory ve quota-panel) backlog'a eklendi. Sıradaki failure-digest önceliğini korurken hafıza aracı onun ardından, kota paneli ise ancak failure-digest merge edildikten sonra yapıma girecek.",
+    "approved": [
+      {
+        "slug": "decision-memory",
+        "title": "Karar hafızası",
+        "track": "self",
+        "why": "Reddedilen ve iptal edilen fikirlerin tekrar açılmasını önleyen kalıcı bir arşiv; Duet talimatı #3 madde 1.",
+        "spec": "state/backlog.json içindeki rejected/cancelled işleri slug, başlık, ret notu ve tarihle indeksler. Yeni bir öneri verildiğinde yalnızca slug veya başlık benzerliğiyle değil, ret notundaki gerekçe ve spec metni ile de (anahtar kelime örtüşmesi) eşleştirir; eşleşirse eski ret gerekçesini gösterir, böylece yasaklı fikir yeni isimle geri gelemez. Salt okunur çalışır: yalnızca state/ dosyalarını okur, core/, config/ ve .github/ dosyalarına dokunmaz. Ağ kullanmaz, standart kütüphane yeterlidir. README ve ağsız pytest testleri (aynı slug, farklı slug aynı gerekçe, eşleşme yok durumları) içerir.",
+        "priority": 4,
+        "reason": "Duet'in birinci sırada istediği iş; tek turda bitirilebilir küçük kapsam, Şüpheci'nin gerekçe eşleştirme şartı spec'e eklendi."
+      },
+      {
+        "slug": "quota-panel",
+        "title": "Rol bazlı kota paneli",
+        "track": "self",
+        "why": "Hangi rolün ne kadar Claude ve NVIDIA isteği harcadığını görünür kılar; Duet talimatı #3 madde 2.",
+        "spec": "failure-digest'in çıktısını ve mevcut self günlüğünü (state/log.jsonl) okuyarak rol bazlı Claude/NVIDIA istek sayısını ve toplamları tek bir metin raporunda gösterir. failure-digest merge edilmemişse veya çıktısı bulunamazsa uyarı verir ve yapıma alınmaz; bu iş failure-digest merge edilmeden başlamaz. Veri bulunmayan sayaçları 0 olarak göstermez, 'veri yok' yazar. Grafik veya arayüz yok, ağ yok, core/config/.github'a dokunmaz. README ve ağsız pytest testleri (eksik veri, dolu veri) içerir.",
+        "priority": 2,
+        "reason": "Duet'in ikinci sırada istediği iş; failure-digest'e bağımlı olduğundan düşük öncelik verildi ve Şüpheci'nin 'veri yok' şartı spec'e eklendi."
+      }
+    ],
+    "rejected": [],
+    "directive_replies": [
+      {
+        "issue": 3,
+        "reply": "İki iş backlog'a eklendi. 1) decision-memory (öncelik 4, önce): reddedilen/iptal edilen işleri ret notlarıyla indeksler ve yeni öneriyi slug'a ek olarak gerekçe ve spec benzerliğiyle de kontrol eder; salt okunur, tek turluk kapsam. 2) quota-panel (öncelik 2, sonra): rol bazlı Claude/NVIDIA isteklerini failure-digest çıktısı üzerine kurar, failure-digest merge edilmeden yapıma girmez, eksik veriyi 0 değil 'veri yok' diye gösterir. failure-digest sıradaki işi olarak yerinde kalıyor; yani sıra failure-digest, decision-memory, quota-panel."
+      }
+    ],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": [
+      "decision-memory",
+      "quota-panel"
+    ]
+  }
+}

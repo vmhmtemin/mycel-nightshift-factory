@@ -56,5 +56,83 @@
     "attempts": 0,
     "source": "council:20261212-2011",
     "note": "Mehmet iptal etti: araç listesi Usta henüz çalışmadığı için boştu, arıza değildi. Konsey başka konulardan devam etsin."
+  },
+  {
+    "slug": "decision-memory",
+    "title": "Karar hafızası",
+    "why": "Reddedilen ve iptal edilen fikirlerin tekrar açılmasını önleyen kalıcı bir arşiv; Duet talimatı #3 madde 1.",
+    "spec": "state/backlog.json içindeki rejected/cancelled işleri slug, başlık, ret notu ve tarihle indeksler. Yeni bir öneri verildiğinde yalnızca slug veya başlık benzerliğiyle değil, ret notundaki gerekçe ve spec metni ile de (anahtar kelime örtüşmesi) eşleştirir; eşleşirse eski ret gerekçesini gösterir, böylece yasaklı fikir yeni isimle geri gelemez. Salt okunur çalışır: yalnızca state/ dosyalarını okur, core/, config/ ve .github/ dosyalarına dokunmaz. Ağ kullanmaz, standart kütüphane yeterlidir. README ve ağsız pytest testleri (aynı slug, farklı slug aynı gerekçe, eşleşme yok durumları) içerir.",
+    "priority": 4,
+    "track": "self",
+    "status": "pending",
+    "attempts": 0,
+    "source": "council:20261212-2216",
+    "plan": {
+      "approach": "Tek bir Python dosyasıyla state/backlog.json içindeki rejected/cancelled kayıtlarını normalize edip, yeni önerinin slug, başlık, ret notu ve spec metni ile karşılaştıran basit bir anahtar kelime eşleştirme fonksiyonu yazacağım. Eşleşme bulunduğunda ret gerekçesini ve kayıt bilgilerini döndürecek; dosya sistemine yazmayacağı için hook gerekmeyecek. Var olan log-panel aracı yalnızca okuma yapıyor, bu nedenle onu değiştirmeden veya kopyalamadan aynı state/backlog.json biçimini okuyan bağımsız bir araç oluşturacağım.",
+      "files": [
+        {
+          "path": "tools/decision-memory/decision_memory.py",
+          "purpose": "state/backlog.json içindeki rejected/cancelled işleri okuyup normalize eder; yeni öneri metniyle slug, başlık, ret notu ve spec anahtar kelimeleri üzerinden eşleştirir ve eski ret gerekçesini döndürür."
+        },
+        {
+          "path": "tools/decision-memory/README.md",
+          "purpose": "Araç kullanımını, beklenen backlog.json biçimini, eşleştirme kurallarını ve salt okunur sınırını anlatır."
+        },
+        {
+          "path": "tools/decision-memory/tests/test_decision_memory.py",
+          "purpose": "Aynı slug, farklı slug ile aynı gerekçe, eşleşme olmaması ve cancelled kayıtları için ağsız pytest testleri içerir."
+        }
+      ],
+      "interfaces": "decision_memory.py ana fonksiyonları: load_decisions(path: str | Path = \"state/backlog.json\") -> list[Decision]; Decision veri biçimi: {\"slug\": str, \"title\": str, \"reason\": str, \"date\": str, \"status\": \"rejected\"|\"cancelled\"}; match_decision(proposal: dict, decisions: list[Decision]) -> Decision | None; proposal veri biçimi: {\"slug\": str, \"title\": str, \"spec\": str}; normalize_text(text: str) -> str; decision_keywords(text: str) -> set[str]. Eşleşme aynı slug veya başlıkta yüksek benzerlik, ya da ret notu/spec ile anahtar kelime örtüşmesi eşiğini sağladığında gerçekleşir; sonuçta eski reason, slug, title ve date bulunur.",
+      "tests": [
+        "Aynı slug'a sahip rejected kayıt yeni öneride bulunduğunda eşleşme döner ve eski ret notu korunur.",
+        "Farklı slug ve başlıkta aynı ret gerekçesini kullanan yeni öneri, ret notu anahtar kelimeleri üzerinden eşleşir.",
+        "Benzerlik veya anahtar kelime örtüşmesi bulunmayan yeni öneri eşleşme döndürmez.",
+        "Cancelled kayıtlar da arşive alınır ve uygun gerekçe eşleşmesi bulunduğunda gösterilir."
+      ],
+      "hook": false,
+      "risks": "state/backlog.json kayıtlarının alan adları projede farklıysa yükleyicinin gerçek biçimine uyum sağlamak gerekir; eşleştirme eşiği çok gevşekse ilgisiz önerileri eşleştirebilir.",
+      "summary": "Reddedilen ve iptal edilen işleri gerekçe ve spec anahtar kelimeleriyle eşleştirerek, benzer bir fikir yeniden önerildiğinde eski ret gerekçesini hatırlatan salt okunur bir karar hafızası aracı hazırlanacak.",
+      "model": "minimaxai/minimax-m3.1-flash"
+    }
+  },
+  {
+    "slug": "quota-panel",
+    "title": "Rol bazlı kota paneli",
+    "why": "Hangi rolün ne kadar Claude ve NVIDIA isteği harcadığını görünür kılar; Duet talimatı #3 madde 2.",
+    "spec": "failure-digest'in çıktısını ve mevcut self günlüğünü (state/log.jsonl) okuyarak rol bazlı Claude/NVIDIA istek sayısını ve toplamları tek bir metin raporunda gösterir. failure-digest merge edilmemişse veya çıktısı bulunamazsa uyarı verir ve yapıma alınmaz; bu iş failure-digest merge edilmeden başlamaz. Veri bulunmayan sayaçları 0 olarak göstermez, 'veri yok' yazar. Grafik veya arayüz yok, ağ yok, core/config/.github'a dokunmaz. README ve ağsız pytest testleri (eksik veri, dolu veri) içerir.",
+    "priority": 2,
+    "track": "self",
+    "status": "pending",
+    "attempts": 0,
+    "source": "council:20261212-2216",
+    "plan": {
+      "approach": "Mevcut log-panel aracını yeniden yazmak yerine onun state/log.jsonl okuma yaklaşımını örnek al; yeni araç yalnızca gerekli dosyaları okuyup normalize ederek metin üretsin. failure-digest çıktısının varlığını ve merge durumunu doğrulayan basit bir kontrol ekle, ardından rollere göre Claude/NVIDIA sayaçlarını topla ve toplamları raporla. Grafik, ağ veya harici bağımlılık kullanma; tüm işlemler yerel dosya okuma ve metin yazdırma ile sınırlı olsun.",
+      "files": [
+        {
+          "path": "tools/quota-panel/quota_panel.py",
+          "purpose": "CLI giriş noktası; state/log.jsonl ve failure-digest çıktısını okur, rol bazlı Claude/NVIDIA isteklerini toplar, tek metin raporu stdout'a yazar. Eksik/merge edilmemiş failure-digest için açıklayıcı uyarı verir ve başarısız çıkar."
+        },
+        {
+          "path": "tools/quota-panel/README.md",
+          "purpose": "Kullanım, beklenen giriş dosyaları, veri biçimi, “veri yok” davranışı ve failure-digest merge önkoşulu için kısa dokümantasyon."
+        },
+        {
+          "path": "tools/quota-panel/tests/test_quota_panel.py",
+          "purpose": "Ağsız pytest testleri; eksik veri, dolu veri, veri bulunmayan sayaç ve failure-digest merge edilmemiş durumlarını doğrular."
+        }
+      ],
+      "interfaces": "quota_panel.py içinde `read_jsonl(path: Path) -> list[dict]` JSON satırlarını okur ve sözlük listesi döndürür; boş/olmayan dosyada boş liste döner. `read_failure_digest(path: Path) -> dict | None` merge edilmiş failure-digest çıktısını okur, geçerli JSON değilse veya dosya yoksa None döner. `count_requests(log_entries: list[dict], digest: dict) -> dict[str, dict[str, int | str]]` her rol için `{\"claude\": int | \"veri yok\", \"nvidia\": int | \"veri yok\"}` üretir; veri yoksa sayı yerine tam olarak \"veri yok\" kullanır. `render_report(counts: dict[str, dict[str, int | str]], totals: dict[str, int | str]) -> str` sıralı rolleri ve toplamları içeren tek metin raporu döndürür. `main(argv: list[str] | None = None) -> int` komut satırından giriş yollarını alır, stdout'a raporu yazar; uyarı durumunda 1 döner. Veri biçimi: state/log.jsonl satırları en az `role` ve istek türünü belirten alan içeren JSON nesneleridir; failure-digest çıktısı merge edilmiş rol/provider sayaçlarını taşıyan JSON nesnesidir. Mevcut log-panel varsa onun okuma yardımcılarını içe aktarmak yerine aynı dosya formatını doğrudan oku; ikinci bir panel uygulaması yazma.",
+      "tests": [
+        "failure-digest dosyası yoksa veya merge edilmemişse araç uyarı üretir, rapor yazmaz ve sıfırdan farklı çıkış kodu döndürür.",
+        "Geçerli failure-digest ve state/log.jsonl verisi verildiğinde her rol için Claude/NVIDIA istek sayıları ve toplamlar doğru hesaplanır; sonuç tek metin raporunda görünür.",
+        "Bir rol veya sağlayıcı için hiç kayıt yoksa ilgili sayaç 0 değil \"veri yok\" olarak raporlanır.",
+        "Bozuk JSON satırı veya geçersiz failure-digest içeriği bulunduğunda araç çökmez; eksik/uyumsuz veriyi \"veri yok\" veya kontrollü uyarı olarak işler."
+      ],
+      "hook": false,
+      "risks": "failure-digest’ın gerçek merge çıktı şeması mevcut araçta belirtilmediği için önce mevcut çıktı biçimini doğrula; şema farklıysa yalnızca uyumlu alanları okuyup eşleşmeyen sayaçları “veri yok” bırak.",
+      "summary": "Rol bazlı Claude/NVIDIA istek sayılarını ve toplamları, failure-digest çıktısı ile state/log.jsonl verisinden tek metin raporunda gösteren ağsız CLI aracı. Eksik veya merge edilmemiş failure-digest durumunda uyarı verip çıktı üretmeyecek; veri bulunmayan sayaçları 0 yerine “veri yok” olarak işaretleyecek.",
+      "model": "minimaxai/minimax-m3.1-flash"
+    }
   }
 ]

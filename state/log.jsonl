@@ -12,3 +12,5 @@
 {"time": "2026-12-12T21:48:18+00:00", "event": "council_started", "round": "20261212-2148", "directives": [2]}
 {"time": "2026-12-12T21:48:47+00:00", "event": "council_done", "round": "20261212-2148", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-12T21:49:19+00:00", "event": "backlog_revised", "round": "20261212-2148", "items": ["failure-digest"], "note": "karar o turda uygulanamamıştı; revise() eklendikten sonra uygulandı"}
+{"time": "2026-12-12T22:16:47+00:00", "event": "council_started", "round": "20261212-2216", "directives": [3]}
+{"time": "2026-12-12T22:18:32+00:00", "event": "council_done", "round": "20261212-2216", "added": ["decision-memory", "quota-panel"], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
