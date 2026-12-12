@@ -193,3 +193,23 @@ def test_hooks_load_and_run(tmp_path, monkeypatch):
     assert [t for t, _ in hooks.load_hooks("council")] == ["a", "b"]
     assert hooks.run_hooks("council") == ["a"]
     assert [e["event"] for e in log.tail(5)] == ["hook_failed"]
+
+
+# --- Düşünür -------------------------------------------------------------
+
+def test_thinker_plan_and_format():
+    from core import thinker
+    nv = FakeNvidia(['{"text": "Basit tut", "approach": "Tek dosya", '
+                     '"files": [{"path": "tools/x/x.py", "purpose": "ana"}], "tests": ["boş girdi"], '
+                     '"hook": true, "risks": "yok"}'])
+    plan = thinker.make_plan(nv, {"slug": "x", "title": "X"}, [])
+    assert plan["approach"] == "Tek dosya" and plan["model"] == "test/fake-model"
+    text = thinker.format_plan(plan)
+    assert "tools/x/x.py" in text and "hook.json" in text and "Test: boş girdi" in text
+    assert "plan çıkaramadı" in thinker.format_plan(None)
+
+
+def test_build_prompt_includes_plan():
+    from core import builder
+    item = {"slug": "x", "title": "X", "plan": {"approach": "Tek dosya yaklaşımı"}}
+    assert "Tek dosya yaklaşımı" in builder.build_prompt(item, CFG["tracks"])

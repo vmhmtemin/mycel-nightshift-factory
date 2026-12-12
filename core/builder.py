@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import subprocess
 
-from core import claude
+from core import claude, thinker
 from core.config import PROMPTS_DIR, ROOT, TOOLS_DIR
 
 # Builder'ın kullanabileceği araçlar. Git, ağ ve rastgele komutlar yok.
@@ -24,6 +24,7 @@ def build_prompt(item: dict, tracks: dict) -> str:
         .replace("{{why}}", item.get("why", ""))
         .replace("{{spec}}", item.get("spec", ""))
         .replace("{{track}}", f"{track}: {tracks.get(track, '')}")
+        .replace("{{plan}}", thinker.format_plan(item.get("plan")))
         .replace("{{track_rules}}", extra.read_text(encoding="utf-8") if extra.exists() else "")
     )
 

@@ -19,7 +19,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from core import claude, hooks, log, notify
+from core import claude, hooks, log, notify, thinker
 from core.backlog import Backlog
 from core.budget import Budget, BudgetExceeded
 from core.config import PROMPTS_DIR, STATE_DIR, TOOLS_DIR, load_config, load_json, save_json
@@ -29,7 +29,7 @@ from core.llm import NvidiaClient, extract_json
 BOARD_DIR = STATE_DIR / "board"
 ROLE_NAMES = {
     "kasif": "Kâşif", "tuccar": "Tüccar", "kullanici": "Kullanıcı",
-    "supheci": "Şüpheci", "yonetici": "Yönetici",
+    "supheci": "Şüpheci", "yonetici": "Yönetici", "dusunur": "Düşünür",
 }
 PRIVATE_NOTE = "[Özel: Mehmet'e mail ile gönderildi]"
 RETRY_NOTE = (
@@ -310,6 +310,21 @@ def main(dry_run: bool = False) -> int:
     for a in decision["approved"][: cfg["council"]["max_new_items_per_council"]]:
         if backlog.add({**a, "source": f"council:{round_id}"}):
             added.append(backlog.items[-1]["slug"])
+    # Düşünür: yeni onaylanan her işin teknik planını çıkarır.
+    tools = list_tools()
+    for slug in added:
+        item = backlog.get(slug)
+        try:
+            plan = thinker.make_plan(nvidia, item, tools)
+        except BudgetExceeded:
+            break
+        if plan:
+            item["plan"] = plan
+            messages.append({
+                "role": "dusunur", "name": ROLE_NAMES["dusunur"], "time": log.now_iso(),
+                "model": plan.get("model"), "tags": [], "proposals": [],
+                "text": f"{item['title']}: {plan.get('summary') or plan.get('approach', '')}",
+            })
     backlog.save()
 
     # Duet talimatlarına cevap yaz ve okundu olarak işaretle.

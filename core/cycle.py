@@ -20,11 +20,12 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-from core import builder, guard, hooks, log, notify
+from core import builder, guard, hooks, log, notify, thinker
 from core.backlog import Backlog
 from core.budget import Budget, BudgetExceeded
 from core.config import load_config
 from core.gitops import commit_state, git
+from core.llm import NvidiaClient
 
 
 def out_of_scope(files: list[str], slug: str) -> list[str]:
@@ -100,6 +101,15 @@ def main(dry_run: bool = False, force: bool = False) -> int:
         return 0
 
     budget.mark_build()
+    if not item.get("plan"):
+        try:
+            tools = [{"slug": p.name} for p in sorted(builder.TOOLS_DIR.iterdir()) if p.is_dir()]
+            plan = thinker.make_plan(NvidiaClient(cfg["nvidia"], budget), item, tools)
+        except BudgetExceeded:
+            plan = None
+        if plan:
+            item["plan"] = plan
+            log.write("plan_made", item=item["slug"], model=plan.get("model"))
     item["attempts"] += 1
     log.write("build_started", item=item["slug"], track=item.get("track"), attempt=item["attempts"])
     ok, claude_out = builder.run_builder(item, cfg)

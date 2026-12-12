@@ -13,6 +13,7 @@ ROLES = {
     "kullanici": "#90be6d",
     "supheci": "#f94144",
     "yonetici": "#c77dff",
+    "dusunur": "#f8961e",
 }
 STATUS_COLORS = {"pending": "#f9c74f", "done": "#90be6d", "rejected": "#8b8f98",
                  "failed": "#f94144", "building": "#4cc9f0"}

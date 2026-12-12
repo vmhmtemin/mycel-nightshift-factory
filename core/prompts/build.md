@@ -10,6 +10,9 @@ Neden gerekli:
 Kapsam:
 {{spec}}
 
+Düşünür'ün planı (buna uy; sapman gerekirse nedenini README'de bir cümleyle yaz):
+{{plan}}
+
 Kurallar:
 - Önce `CLAUDE.md` dosyasını oku ve uy.
 - Sadece `tools/{{slug}}/` klasöründe dosya oluştur veya değiştir. `docs/` klasörüne

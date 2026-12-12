@@ -2,13 +2,15 @@
 
 Autonomous agents that write, test and ship their own tooling — one cycle a night.
 
-Kendi aletlerini yazarak büyüyen otonom agent sistemi. Agent'lar konsey olarak toplanır, tartışır, karar verir; Usta onaylanan işi yazar ve PR olarak açar.
+Kendi aletlerini yazarak büyüyen otonom agent sistemi. Agent'lar konsey olarak toplanır, tartışır, karar verir; Düşünür onaylanan işin teknik planını çıkarır; Usta bu plana göre yazar ve PR olarak açar.
 
 ```
 Konsey (6 saatte bir, NVIDIA)          Yapım (2 günde bir, Claude Code)
 Kâşif → Tüccar → Kullanıcı → Şüpheci    backlog → build → test → guard → PR → mail
             ↓
         Yönetici ── çelişki / para / Duet talimatı ──→ Claude (üst kademe)
+            ↓
+        Düşünür (teknik plan) ─────────────────→ Usta bu plana göre yazar
             ↑
    Duet (yönetim kurulu): `kurul` etiketli issue'lar
 ```
