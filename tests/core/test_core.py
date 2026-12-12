@@ -127,3 +127,23 @@ def test_decide_escalates_money_without_claude():
     msgs = [{"proposals": [{"track": "money"}]}]
     d = council.decide(nv, CFG, {"board_directives": []}, msgs, use_claude=False)
     assert d["by"] == "nvidia" and d["approved"][0]["slug"] == "m"
+
+
+# --- model seçimi --------------------------------------------------------
+
+from core.llm import pick_model  # noqa: E402
+
+
+def test_pick_model_prefers_available():
+    ids = ["nvidia/nemotron-3.5-super-vl-120b-a12b", "z-ai/glm-5-3-flash"]
+    assert pick_model(ids, ["glm-5-3-flash", "nemotron-3.5-super"]) == "z-ai/glm-5-3-flash"
+    assert pick_model(ids, ["yok-model", "nemotron-3.5-super"]).startswith("nvidia/")
+
+
+def test_pick_model_without_list_uses_first_preference():
+    assert pick_model([], ["glm-5-3-flash"]) == "glm-5-3-flash"
+
+
+def test_extract_json_skips_thinking():
+    text = "<think>belki {şöyle} olur</think> Cevap: {\"text\": \"tamam\"}"
+    assert extract_json(text) == {"text": "tamam"}

@@ -16,9 +16,17 @@
     "manager_max_turns": 2
   },
   "nvidia": {
+    "_comment": "model 'auto': prefer listesinden hesapta açık olan ilk model seçilir. Sabit bir model için tam adını yaz.",
     "base_url": "https://integrate.api.nvidia.com/v1",
-    "model": "meta/llama-3.3-70b-instruct",
-    "temperature": 0.5
+    "model": "auto",
+    "prefer": [
+      "glm-5-3-flash",
+      "minimax-m3.1-flash",
+      "nemotron-3.5-super",
+      "kimi-k3.1"
+    ],
+    "temperature": 0.5,
+    "max_tokens": 1200
   },
   "council": {
     "_comment": "Sırayla konuşurlar; her biri öncekileri görür. Son sözü Yönetici söyler.",
