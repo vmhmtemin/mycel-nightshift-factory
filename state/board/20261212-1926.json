@@ -1,0 +1,72 @@
+{
+  "round": "20261212-1926",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "time": "2026-12-12T19:26:43+00:00",
+      "text": "(Mesaj çözülemedi: Cevapta geçerli JSON yok.)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "time": "2026-12-12T19:27:07+00:00",
+      "text": "[Özel: Mehmet'e mail ile gönderildi]",
+      "tags": [
+        "para"
+      ],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "time": "2026-12-12T19:27:21+00:00",
+      "text": "Mevcut araç listesi boş olduğu için gerçekten kullandığım veya beğendiğim bir araç yok; bu nedenle Mac arayüzü önerisi yapmıyorum. Backlog'daki self odaklı üç araç önce çalışır hâle gelmeli. Şimdilik yeni bir araç yerine, mevcut araçların günlük işlerde gerçekten işe yarayıp yaramadığını test etmek daha faydalı olur.",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "time": "2026-12-12T19:27:34+00:00",
+      "text": "Bu turda incelenecek somut öneri yok; bu nedenle her biri için gerekli, küçük kapsamlı ve gerçekçi mi hükmü verilemiyor. Tüccar ve Kullanıcı, araç listesinin boş olduğunu ve doğrulanabilir bir ihtiyaç bulunmadığını belirtiyor; yeni ürün önermek için kanıt eksik. Backlog’daki log-panel, failure-digest ve weekly-report zaten kayıtlı, Kâşif’in mesajı da çözülemediği için tekrarları önlemek adına yeni öneri üretmiyorum. Para açısından da doğrulanabilir bir fırsat sunulmadı.",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "Bu turda Kâşif'in mesajı çözülemedi; Tüccar, Kullanıcı ve Şüpheci somut bir öneri sunmadı. Backlog'da üç self aracı (log-panel, failure-digest, weekly-report) bekliyor, bu yüzden en küçük ve en faydalı ikisi onaylandı.",
+    "approved": [
+      {
+        "slug": "log-panel",
+        "title": "Mycel Log paneli",
+        "track": "self",
+        "why": "Mycel'in tur kayıtlarını görünür kılar; diğer araçların işe yarayıp yaramadığını izlemek için temel olur.",
+        "spec": "tools/log-panel/ altında standart kütüphane ile çalışan küçük bir Python aracı. state/log.jsonl dosyasını okur, son N kaydı (zaman, rol/olay, kısa metin) tek sayfalık statik bir HTML çıktısına dönüştürür. Ağ kullanmaz, sır yazmaz. docs/ altına yayın yapmaz; yalnızca çıktıyı bir fonksiyonla üretir ve CLI ile dosyaya yazar. README.md ve ağsız pytest testleri (boş log, bozuk satır, normal kayıt, HTML kaçışı) zorunlu.",
+        "priority": 1,
+        "reason": "Backlog'daki en temel iş; Kullanıcı'nın istediği 'araçlar gerçekten işe yarıyor mu' testini mümkün kılar ve bozuk/boş girdiye dayanıklı küçük bir kapsamı var."
+      },
+      {
+        "slug": "failure-digest",
+        "title": "Hata özeti",
+        "track": "self",
+        "why": "Başarısız denemeleri tek bakışta özetler; döngünün neden takıldığını anlamayı kolaylaştırır.",
+        "spec": "tools/failure-digest/ altında standart kütüphane ile küçük bir Python aracı. state/log.jsonl içindeki başarısız/reddedilen/çözülemeyen kayıtları (ör. 'Mesaj çözülemedi') bulur, nedenine göre gruplayıp sayar ve kısa bir metin/markdown özeti üretir. Ağ yok, yalnızca okuma yapar. README.md ve ağsız pytest testleri (boş log, bozuk satır, gruplama, sayım) zorunlu.",
+        "priority": 2,
+        "reason": "Bu turda Kâşif'in mesajının çözülememesi gibi sorunları görünür kılar; log-panel ile aynı veri kaynağını kullandığı için düşük riskli ve küçük."
+      }
+    ],
+    "rejected": [
+      {
+        "slug": "weekly-report",
+        "reason": "Önce log-panel ve failure-digest çalışmalı; haftalık rapor onların çıktısına dayanacağı için sonraki tura bırakıldı."
+      }
+    ],
+    "directive_replies": [],
+    "escalate": false,
+    "by": "claude",
+    "added": []
+  }
+}
