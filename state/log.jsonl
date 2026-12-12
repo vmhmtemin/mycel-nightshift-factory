@@ -1,2 +1,3 @@
 {"time": "2026-12-12T19:26:14+00:00", "event": "council_started", "round": "20261212-1926", "directives": []}
 {"time": "2026-12-12T19:28:13+00:00", "event": "council_done", "round": "20261212-1926", "added": [], "by": "claude"}
+{"time": "2026-12-12T19:29:05+00:00", "event": "message_unparsed", "role": "supheci", "raw": "saçma cevap"}

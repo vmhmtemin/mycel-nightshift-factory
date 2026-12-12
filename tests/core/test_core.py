@@ -147,3 +147,8 @@ def test_pick_model_without_list_uses_first_preference():
 def test_extract_json_skips_thinking():
     text = "<think>belki {şöyle} olur</think> Cevap: {\"text\": \"tamam\"}"
     assert extract_json(text) == {"text": "tamam"}
+
+
+def test_speak_retries_once():
+    nv = FakeNvidia(["uzun düşünce...", '{"text": "ikinci denemede oldu", "proposals": []}'])
+    assert council.speak(nv, "kasif", {}, [])["text"] == "ikinci denemede oldu"

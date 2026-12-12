@@ -29,6 +29,10 @@ ROLE_NAMES = {
     "supheci": "Şüpheci", "yonetici": "Yönetici",
 }
 PRIVATE_NOTE = "[Özel: Mehmet'e mail ile gönderildi]"
+RETRY_NOTE = (
+    "\n\nÖNEMLİ: Önceki cevabın okunamadı. Uzun düşünme yazma. "
+    "Cevabın SADECE tek bir JSON nesnesi olsun, { ile başlayıp } ile bitsin."
+)
 
 
 def role_prompt(role: str) -> str:
@@ -97,14 +101,22 @@ def build_context(cfg: dict, backlog: Backlog, directives: list[dict]) -> dict:
 def speak(nvidia: NvidiaClient, role: str, context: dict, so_far: list[dict]) -> dict:
     """Bir rolün bu turdaki mesajını üretir."""
     user = json.dumps({**context, "this_round": so_far}, ensure_ascii=False)
-    try:
-        data = extract_json(nvidia.chat(role_prompt(role), user))
-        if not isinstance(data, dict):
-            raise ValueError("nesne değil")
-    except BudgetExceeded:
-        raise
-    except Exception as e:
-        data = {"text": f"(Mesaj çözülemedi: {str(e)[:80]})", "tags": [], "proposals": []}
+    data, raw = None, ""
+    for attempt in range(2):  # Çözülemezse bir kez daha, daha sert bir hatırlatmayla dene.
+        prompt = role_prompt(role) + ("" if attempt == 0 else RETRY_NOTE)
+        try:
+            raw = nvidia.chat(prompt, user)
+            data = extract_json(raw)
+            if isinstance(data, dict):
+                break
+            data = None
+        except BudgetExceeded:
+            raise
+        except Exception:
+            data = None
+    if data is None:
+        log.write("message_unparsed", role=role, raw=raw[-300:])
+        data = {"text": "(Mesaj çözülemedi)", "tags": [], "proposals": []}
     return {
         "role": role,
         "name": ROLE_NAMES[role],
@@ -239,7 +251,7 @@ def main(dry_run: bool = False) -> int:
         "messages": public_copy(messages, private_tags),
         "decision": {**decision, "added": added},
     })
-    log.write("council_done", round=round_id, added=added, by=decision["by"])
+    log.write("council_done", round=round_id, added=added, by=decision["by"], model=nvidia._model)
 
     has_private = any(is_private(m, private_tags) for m in messages)
     gift_or_money = [a for a in decision["approved"] if a.get("track") in ("gift", "money")]

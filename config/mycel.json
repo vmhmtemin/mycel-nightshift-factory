@@ -5,7 +5,7 @@
     "max_builds_per_day": 1,
     "build_every_n_days": 2,
     "max_build_attempts_per_item": 3,
-    "nvidia_max_requests_per_run": 12
+    "nvidia_max_requests_per_run": 16
   },
   "claude": {
     "_comment": "Builder ve Yöneticinin üst kademesi. Model: haiku | sonnet | opus",
@@ -26,7 +26,7 @@
       "kimi-k3.1"
     ],
     "temperature": 0.5,
-    "max_tokens": 1200
+    "max_tokens": 3000
   },
   "council": {
     "_comment": "Sırayla konuşurlar; her biri öncekileri görür. Son sözü Yönetici söyler.",
