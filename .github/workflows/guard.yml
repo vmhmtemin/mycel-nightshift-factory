@@ -1,0 +1,34 @@
+# Her PR'da: çekirdek testleri, araç testleri ve çekirdek koruması.
+name: Guard
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pytest
+
+      - name: Core tests
+        run: python -m pytest tests -q
+
+      - name: Tool tests
+        run: |
+          if ls tools/*/tests >/dev/null 2>&1; then
+            python -m pytest tools -q
+          fi
+
+      - name: Protected paths
+        # mycel-bot'un PR'ları çekirdeğe dokunamaz. Senin elle açtığın PR'lar serbest.
+        if: startsWith(github.head_ref, 'mycel/')
+        run: python -m core.guard origin/main

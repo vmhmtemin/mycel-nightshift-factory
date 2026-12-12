@@ -1,0 +1,28 @@
+{
+  "_comment": "Mycel ayarları. Bu dosya çekirdeğin parçasıdır: agent'lar okuyabilir, değiştiremez.",
+  "budget": {
+    "max_cycles_per_day": 1,
+    "max_build_attempts_per_item": 3,
+    "claude_max_turns": 30,
+    "claude_timeout_minutes": 25,
+    "nvidia_max_requests_per_cycle": 10
+  },
+  "nvidia": {
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "model": "meta/llama-3.3-70b-instruct",
+    "temperature": 0.3
+  },
+  "review": {
+    "_comment": "false: her araç PR olarak açılır, sen merge edince sisteme girer.",
+    "auto_merge": false
+  },
+  "protected_paths": [
+    "core/",
+    "config/",
+    "tests/core/",
+    ".github/",
+    "CLAUDE.md",
+    "pytest.ini"
+  ],
+  "reflect_log_window": 20
+}

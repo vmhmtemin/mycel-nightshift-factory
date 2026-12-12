@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "log-panel",
+    "title": "Mycel Log paneli",
+    "why": "Günlük (state/log.jsonl) şu an sadece ham JSON. İnsanın haftada bir bakıp ne olduğunu anlaması için okunabilir bir sayfa lazım.",
+    "spec": "- tools/log-panel/build.py: state/log.jsonl ve state/backlog.json'u okuyup docs/index.html üretir\n- Tek dosya HTML, dış kaynak yok, koyu tema, sade\n- Bölümler: son döngüler, backlog durumu, başarısız denemeler\n- Testler: örnek log'dan HTML üretildiğini ve olayların sayfada göründüğünü doğrular",
+    "priority": 5,
+    "status": "pending",
+    "attempts": 0,
+    "source": "seed"
+  },
+  {
+    "slug": "failure-digest",
+    "title": "Hata özeti",
+    "why": "Başarısız build'lerin nedenleri günlükte dağınık duruyor. Aynı hatanın tekrarlanıp tekrarlanmadığı görülmüyor.",
+    "spec": "- tools/failure-digest/digest.py: log.jsonl'deki build_failed kayıtlarını gruplar\n- Çıktı: state/failures.json (araç, neden, kaç kez, son tarih)\n- Testler: örnek kayıtlardan doğru gruplama",
+    "priority": 4,
+    "status": "pending",
+    "attempts": 0,
+    "source": "seed"
+  },
+  {
+    "slug": "weekly-report",
+    "title": "Haftalık rapor",
+    "why": "Günlük döngü mailleri tek tek geliyor. Haftalık toplu bir özet, sistemin gidişatını görmeyi kolaylaştırır.",
+    "spec": "- tools/weekly-report/report.py: son 7 günün log kayıtlarından düz metin rapor üretir\n- İçerik: kaç döngü, açılan PR'lar, başarısızlar, eklenen fikirler\n- Mail göndermez, sadece metni üretir (stdout)\n- Testler: örnek log'dan rapor içeriği",
+    "priority": 3,
+    "status": "pending",
+    "attempts": 0,
+    "source": "seed"
+  }
+]

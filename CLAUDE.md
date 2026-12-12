@@ -1,0 +1,28 @@
+# Mycel — agent kuralları
+
+Mycel kendi aletlerini yazarak büyüyen bir agent sistemi. Bu dosya her agent için bağlayıcıdır.
+
+## Dokunulmaz alanlar (çekirdek)
+`core/`, `config/`, `.github/`, `tests/core/` ve bu dosya. Okuyabilirsin, değiştiremezsin.
+Değiştirirsen guard döngüyü reddeder ve deneme başarısız sayılır.
+
+## Nereye yazarsın
+- Kendi görevinin klasörü: `tools/<slug>/`
+- `docs/` sadece görev açıkça istiyorsa (Mycel Log paneli oraya yayınlanır)
+
+## Her araçta olması gerekenler
+- `README.md`: ne yapar, nasıl çalışır (kısa)
+- `tests/test_*.py`: pytest testleri, ağ kullanmadan
+- Mümkünse sadece standart kütüphane
+
+## Tarz
+- Küçük, modüler, okunabilir Python. Fonksiyonlara kısa docstring.
+- Kapsamı büyütme. Bitmiş küçük iş, yarım büyük işten iyidir.
+- Sır (API anahtarı, token) asla dosyaya yazılmaz.
+
+## Testlerde import
+Testler `--import-mode=importlib` ile çalışır. Aracın modülünü testte şöyle içe aktar:
+```python
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+```

@@ -1,0 +1,63 @@
+# Mycel'in gece vardiyası: her gün bir döngü çalıştırır.
+# Elle başlatmak için: Actions sekmesi -> Mycel cycle -> Run workflow
+name: Mycel cycle
+
+on:
+  schedule:
+    - cron: "17 0 * * *"   # Her gün 03:17 (İstanbul)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Claude Code ve PR adımlarını atla"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: mycel-cycle
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install
+        run: |
+          pip install pytest
+          npm install -g @anthropic-ai/claude-code
+
+      - name: Git identity
+        run: |
+          git config user.name "mycel-bot"
+          git config user.email "mycel-bot@users.noreply.github.com"
+
+      - name: Run cycle
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m core.cycle --dry-run
+          else
+            python -m core.cycle
+          fi
