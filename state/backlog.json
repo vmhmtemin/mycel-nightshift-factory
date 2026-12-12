@@ -133,6 +133,9 @@
       "risks": "failure-digest’ın gerçek merge çıktı şeması mevcut araçta belirtilmediği için önce mevcut çıktı biçimini doğrula; şema farklıysa yalnızca uyumlu alanları okuyup eşleşmeyen sayaçları “veri yok” bırak.",
       "summary": "Rol bazlı Claude/NVIDIA istek sayılarını ve toplamları, failure-digest çıktısı ile state/log.jsonl verisinden tek metin raporunda gösteren ağsız CLI aracı. Eksik veya merge edilmemiş failure-digest durumunda uyarı verip çıktı üretmeyecek; veri bulunmayan sayaçları 0 yerine “veri yok” olarak işaretleyecek.",
       "model": "minimaxai/minimax-m3.1-flash"
-    }
+    },
+    "depends_on": [
+      "failure-digest"
+    ]
   }
 ]
