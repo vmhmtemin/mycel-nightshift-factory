@@ -1,0 +1,29 @@
+# GEÇİCİ: Gemini anahtarını tek bir istekle dener. Deneme bitince silinir.
+name: Gemini ping (geçici)
+
+on:
+  push:
+    branches: [duet/free-models]
+    paths: [".github/workflows/gemini-ping.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Tek istek
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY secret'ı yok"; exit 1; fi
+          curl -sS -o out.json -D headers.txt -w "HTTP %{http_code}\n" \
+            https://generativelanguage.googleapis.com/v1beta/openai/chat/completions \
+            -H "Authorization: Bearer $GEMINI_API_KEY" -H "Content-Type: application/json" \
+            -d '{"model":"gemini-3.8-flash","max_tokens":200,"messages":[{"role":"user","content":"Mycel konseyinde Kâşif rolündesin. Türkçe tek cümleyle kendini tanıt."}]}'
+          echo "--- başlıklar (limit bilgisi varsa) ---"
+          grep -i -E "ratelimit|retry|x-goog|quota" headers.txt || echo "(limit başlığı yok)"
+          echo "--- cevap ---"
+          cat out.json
