@@ -20,7 +20,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from core import claude, hooks, log, notify, thinker
-from core.backlog import Backlog
+from core.backlog import Backlog, slugify
 from core.budget import Budget, BudgetExceeded
 from core.config import PROMPTS_DIR, STATE_DIR, TOOLS_DIR, load_config, load_json, save_json
 from core.gitops import commit_state, gh, gh_json
@@ -339,12 +339,17 @@ def main(dry_run: bool = False) -> int:
 
     # Onaylananları backlog'a ekle.
     added = []
+    revised = []
     for a in decision["approved"][: cfg["council"]["max_new_items_per_council"]]:
         if backlog.add({**a, "source": f"council:{round_id}"}):
             added.append(backlog.items[-1]["slug"])
+        elif backlog.revise(a):
+            revised.append(backlog.get(slugify(a.get("slug") or a.get("title", "")))["slug"])
+    if revised:
+        log.write("backlog_revised", round=round_id, items=revised)
     # Düşünür: yeni onaylanan her işin teknik planını çıkarır.
     tools = list_tools()
-    for slug in added:
+    for slug in added + revised:
         item = backlog.get(slug)
         try:
             plan = thinker.make_plan(nvidia, item, tools)

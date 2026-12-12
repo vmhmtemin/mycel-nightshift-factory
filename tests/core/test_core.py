@@ -312,3 +312,14 @@ def test_apprentice_handoff_when_review_weak(monkeypatch):
     monkeypatch.setattr(apprentice, "current_files", lambda slug: {})
     ok, reason = apprentice.review({"slug": "x", "title": "X"}, CFG, None)
     assert not ok and "import" in reason
+
+
+def test_backlog_revise_pending_only(tmp_path):
+    bl = Backlog(tmp_path / "b.json")
+    bl.add({"title": "Hata özeti", "spec": "eski", "priority": 3})
+    bl.get("hata-ozeti")["plan"] = {"approach": "eski plan"}
+    assert bl.revise({"slug": "hata-ozeti", "spec": "yeni kapsam", "priority": 5})
+    item = bl.get("hata-ozeti")
+    assert item["spec"] == "yeni kapsam" and item["priority"] == 5 and "plan" not in item
+    item["status"] = "done"
+    assert not bl.revise({"slug": "hata-ozeti", "spec": "daha yeni"})

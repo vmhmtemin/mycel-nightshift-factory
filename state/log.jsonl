@@ -11,3 +11,4 @@
 {"time": "2026-12-12T21:48:18+00:00", "event": "reviews_synced", "changes": ["log-panel=done"]}
 {"time": "2026-12-12T21:48:18+00:00", "event": "council_started", "round": "20261212-2148", "directives": [2]}
 {"time": "2026-12-12T21:48:47+00:00", "event": "council_done", "round": "20261212-2148", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-12T21:49:19+00:00", "event": "backlog_revised", "round": "20261212-2148", "items": ["failure-digest"], "note": "karar o turda uygulanamamıştı; revise() eklendikten sonra uygulandı"}

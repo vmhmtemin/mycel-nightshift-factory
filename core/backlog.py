@@ -49,6 +49,25 @@ class Backlog:
         })
         return True
 
+    def revise(self, idea: dict) -> bool:
+        """Bekleyen bir işin kapsamını/önceliğini Yönetici kararına göre günceller.
+
+        Sadece 'pending' işler güncellenir; kapsam değiştiyse eski plan silinir (Düşünür yeniden yazar).
+        """
+        item = self.get(slugify(idea.get("slug") or idea.get("title", "")))
+        if not item or item["status"] != "pending":
+            return False
+        changed = False
+        if idea.get("spec") and idea["spec"] != item.get("spec"):
+            item["spec"] = idea["spec"]
+            item.pop("plan", None)
+            changed = True
+        if idea.get("priority"):
+            pr = max(1, min(5, int(idea["priority"])))
+            changed = changed or pr != item["priority"]
+            item["priority"] = pr
+        return changed
+
     def next_pending(self) -> dict | None:
         """En yüksek öncelikli (5 en yüksek) bekleyen iş."""
         pending = [i for i in self.items if i["status"] == "pending"]
