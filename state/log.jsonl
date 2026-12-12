@@ -1,8 +1,4 @@
 {"time": "2026-12-12T19:26:14+00:00", "event": "council_started", "round": "20261212-1926", "directives": []}
 {"time": "2026-12-12T19:28:13+00:00", "event": "council_done", "round": "20261212-1926", "added": [], "by": "claude"}
-{"time": "2026-12-12T19:29:05+00:00", "event": "message_unparsed", "role": "supheci", "raw": "saçma cevap"}
-{"time": "2026-12-12T19:32:05+00:00", "event": "message_unparsed", "role": "supheci", "raw": "saçma cevap"}
-{"time": "2026-12-12T19:32:13+00:00", "event": "message_unparsed", "role": "supheci", "raw": "saçma cevap"}
-{"time": "2026-12-12T19:43:01+00:00", "event": "message_unparsed", "role": "supheci", "raw": "saçma cevap"}
 {"time": "2026-12-12T19:50:31+00:00", "event": "council_started", "round": "20261212-1950", "directives": []}
 {"time": "2026-12-12T19:54:11+00:00", "event": "council_done", "round": "20261212-1950", "added": ["council-json-repair"], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}

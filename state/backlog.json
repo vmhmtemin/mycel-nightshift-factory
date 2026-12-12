@@ -39,8 +39,9 @@
     "spec": "Self MVP olarak ham konsey mesajını alır ve yalnızca kod bloğu, tek tırnak, sondaki virgül ve şema tarafından güvenle belirlenebilen eksik yapısal alanlar gibi sözdizimsel hataları düzeltir; keyfi veya anlamsal metinleri JSON'a dönüştürmez. Çıktıda text, tags ve proposals şemasını doğrular, onarılamayan girdide açıkça hata döndürür, core/ değişikliği yapmaz ve failure-digest kapsamıyla çakışmaz. Orijinal metni ile dönüşüm sonucunu self günlüğünde tutar.",
     "priority": 4,
     "track": "self",
-    "status": "pending",
+    "status": "rejected",
     "attempts": 0,
-    "source": "council:20261212-1950"
+    "source": "council:20261212-1950",
+    "note": "Mehmet iptal etti: test kirliliğinden doğan sahte hatalara dayanıyordu; Kâşif sorunu çekirdekte çözüldü."
   }
 ]
