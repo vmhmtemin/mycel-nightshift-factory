@@ -112,7 +112,10 @@ def build_context(cfg: dict, backlog: Backlog, directives: list[dict],
     return {
         "system_status": system_status(cfg, budget, backlog) if budget else {},
         "log": log.tail(cfg["log_window"]),
-        "backlog": [{k: i.get(k) for k in ("slug", "title", "track", "status")} for i in backlog.items],
+        "backlog": [
+            {k: i[k] for k in ("slug", "title", "track", "status", "note") if i.get(k)}
+            for i in backlog.items
+        ],
         "tools": list_tools(),
         "previous_messages": recent_board(cfg["council"]["context_messages"]),
         "board_directives": directives,

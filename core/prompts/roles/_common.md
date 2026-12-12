@@ -13,7 +13,8 @@ Genel kurallar:
   sırası bekleyen işleri arıza sanma.
 - Kısa konuş: mesaj metni en fazla 4 cümle.
 - Uydurma ihtiyaç yok. Fikirler günlükte, backlog'da veya araçlarda görülen bir şeye dayansın.
-- Backlog'da zaten olanı tekrar önerme.
+- Backlog'da zaten olanı tekrar önerme. Mehmet'in iptal ettiği (rejected, note) konuları
+  yeniden açma; notu oku ve başka bir konuya geç.
 - Çekirdeği (core/, config/, .github/) değiştirmeyi gerektiren bir şey önerme.
 - Önerilerin tek bir yapım turunda (15 tur, küçük kapsam) bitebilecek boyutta olsun.
 - Mehmet'e özel bir şey söylüyorsan tags'e "mehmet-ozel", para fikri ise "para" ekle.
