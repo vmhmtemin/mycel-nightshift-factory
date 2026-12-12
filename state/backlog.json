@@ -17,7 +17,7 @@
     "why": "Başarısız build'lerin nedenleri günlükte dağınık duruyor. Aynı hatanın tekrarlanıp tekrarlanmadığı görülmüyor.",
     "spec": "state/log.jsonl dosyasını yalnızca okuyan, ağ kullanmayan bir özet aracı. Tek yapım turunda bitecek şekilde şunları raporlar: (1) build_failed kayıtlarını araç/iş ve nedene göre gruplar (sayı, son tarih). (2) hook_failed kayıtları: araç, aşama (council/build), neden, kaç kez, son tarih. (3) apprentice_handoff kayıtları: Çırak'ın hangi işi Usta'ya devrettiği, iş başına kaç kez. (4) Her yapım için işin kimde bittiği (Çırak mı Usta mı): pr_opened kaydındaki built_by alanı ve devretme kayıtlarından türetilir. Log'da built_by yoksa veya alan eksikse bu iş için 'bilinmiyor' yazılır; tahmin yürütülmez, sahte sonuç üretilmez. Bozuk JSON satırları atlanır ve sayılıp raporun sonunda belirtilir. Çıktı düz metin/markdown rapordur. Sadece okuma; core/, config/, .github/ değiştirilmez. Testler ağsız, sentetik log satırlarıyla yazılır (hook_failed, apprentice_handoff, built_by var/yok durumları dahil). README.md eklenir.",
     "priority": 5,
-    "status": "in_review",
+    "status": "done",
     "attempts": 1,
     "source": "seed",
     "track": "self",

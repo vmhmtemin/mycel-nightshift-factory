@@ -21,3 +21,6 @@
 {"time": "2026-12-12T22:39:38+00:00", "event": "pr_opened", "item": "failure-digest", "url": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/5", "built_by": "usta"}
 {"time": "2026-12-12T22:40:08+00:00", "event": "council_started", "round": "20261212-2240", "directives": []}
 {"time": "2026-12-12T22:40:21+00:00", "event": "council_done", "round": "20261212-2240", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-12T22:41:36+00:00", "event": "reviews_synced", "changes": ["failure-digest=done"]}
+{"time": "2026-12-12T22:41:38+00:00", "event": "council_started", "round": "20261212-2241", "directives": []}
+{"time": "2026-12-12T22:41:52+00:00", "event": "council_done", "round": "20261212-2241", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
