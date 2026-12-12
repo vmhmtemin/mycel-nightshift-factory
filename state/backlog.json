@@ -51,8 +51,9 @@
     "spec": "Yalnızca self günlüğündeki council_done kayıtlarını ve backlog durumlarını okuyarak gerçek araç varlığını kayıtlı araç sayısıyla karşılaştırsın; reddedilen, pending ve uygulanmış araçları ayrı listeleyerek kök neden için somut bir test çalıştırsın. Test yalnızca mevcut kaynakları okuyup yeni veri topluyorsa ve çıktısı uygulanabilir tek bir sonraki adı gösteriyorsa kabul edilsin; aksi hâlde açıkça başarısız olsun ve hiçbir değişiklik yapmasın. Çıktı yalnızca teşhis metni üretsin; core/, config/ veya .github/ dosyalarını değiştirmesin.",
     "priority": 3,
     "track": "self",
-    "status": "pending",
+    "status": "rejected",
     "attempts": 0,
-    "source": "council:20261212-2011"
+    "source": "council:20261212-2011",
+    "note": "Mehmet iptal etti: araç listesi Usta henüz çalışmadığı için boştu, arıza değildi. Konsey başka konulardan devam etsin."
   }
 ]
