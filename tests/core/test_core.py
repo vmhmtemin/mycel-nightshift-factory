@@ -1,10 +1,10 @@
-"""Çekirdek testleri: guard, bütçe, backlog ve log."""
+"""Çekirdek testleri: guard, bütçe, backlog, log ve konsey."""
 
 import json
 
 import pytest
 
-from core import log
+from core import council, log
 from core.backlog import Backlog, slugify
 from core.budget import Budget, BudgetExceeded
 from core.config import load_config
@@ -12,8 +12,12 @@ from core.cycle import out_of_scope
 from core.guard import violations
 from core.llm import extract_json
 
-PROTECTED = load_config()["protected_paths"]
+CFG = load_config()
+PROTECTED = CFG["protected_paths"]
+LIMITS = {**CFG["budget"], "max_councils_per_day": 2, "nvidia_max_requests_per_run": 2}
 
+
+# --- guard ---------------------------------------------------------------
 
 def test_guard_blocks_core_changes():
     files = ["tools/x/a.py", "core/cycle.py", ".github/workflows/cycle.yml", "CLAUDE.md"]
@@ -29,33 +33,50 @@ def test_scope_only_own_tool():
     assert out_of_scope(files, "a") == ["tools/b/y.py", "README.md"]
 
 
-def test_budget_daily_limit(tmp_path):
-    limits = {"max_cycles_per_day": 1, "nvidia_max_requests_per_cycle": 2}
-    b = Budget(limits, tmp_path / "budget.json")
-    b.start_cycle()
+# --- bütçe ---------------------------------------------------------------
+
+def test_budget_daily_limit_per_kind(tmp_path):
+    path = tmp_path / "budget.json"
+    Budget(LIMITS, path).start("council")
+    Budget(LIMITS, path).start("council")
     with pytest.raises(BudgetExceeded):
-        Budget(limits, tmp_path / "budget.json").start_cycle()
+        Budget(LIMITS, path).start("council")
+    Budget(LIMITS, path).start("build")  # diğer sayaç etkilenmez
+
+
+def test_budget_build_interval(tmp_path):
+    b = Budget(LIMITS, tmp_path / "b.json")
+    assert b.build_due()
+    b.mark_build()
+    assert not Budget(LIMITS, tmp_path / "b.json").build_due()
 
 
 def test_budget_nvidia_limit(tmp_path):
-    b = Budget({"max_cycles_per_day": 1, "nvidia_max_requests_per_cycle": 2}, tmp_path / "b.json")
+    b = Budget(LIMITS, tmp_path / "b.json")
     b.spend_nvidia()
     b.spend_nvidia()
     with pytest.raises(BudgetExceeded):
         b.spend_nvidia()
 
 
-def test_backlog_dedupe_and_priority(tmp_path):
+# --- backlog -------------------------------------------------------------
+
+def test_backlog_dedupe_priority_and_track(tmp_path):
     bl = Backlog(tmp_path / "backlog.json")
     assert bl.add({"title": "Hata Özeti", "priority": 2})
     assert not bl.add({"slug": "hata-ozeti"})
-    assert bl.add({"title": "Panel", "priority": 5})
-    assert bl.next_pending()["slug"] == "panel"
+    assert bl.add({"title": "Panel", "priority": 9, "track": "gift"})
+    top = bl.next_pending()
+    assert top["slug"] == "panel" and top["priority"] == 5 and top["track"] == "gift"
+    bl.add({"title": "Garip", "track": "uzay"})
+    assert bl.get("garip")["track"] == "self"
 
 
 def test_slugify_turkish():
     assert slugify("Çok Güzel Şey!") == "cok-guzel-sey"
 
+
+# --- log / json ----------------------------------------------------------
 
 def test_log_write_and_tail(tmp_path):
     path = tmp_path / "log.jsonl"
@@ -67,4 +88,42 @@ def test_log_write_and_tail(tmp_path):
 
 def test_extract_json_from_chatty_reply():
     assert extract_json('Tabii! [{"slug": "a"}] umarım işe yarar') == [{"slug": "a"}]
-    assert extract_json("[]") == []
+    assert extract_json('{"text": "x", "proposals": []}')["text"] == "x"
+
+
+# --- konsey --------------------------------------------------------------
+
+class FakeNvidia:
+    """Sırayla hazır cevaplar döndüren sahte NVIDIA istemcisi."""
+
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.available = True
+
+    def chat(self, system, user):
+        return self.replies.pop(0)
+
+
+def test_speak_parses_and_handles_garbage():
+    good = FakeNvidia(['{"text": "Panel lazım", "tags": [], "proposals": [{"slug": "p"}]}'])
+    msg = council.speak(good, "kasif", {}, [])
+    assert msg["name"] == "Kâşif" and msg["proposals"][0]["slug"] == "p"
+    bad = council.speak(FakeNvidia(["saçma cevap"]), "supheci", {}, [])
+    assert bad["text"].startswith("(Mesaj çözülemedi")
+
+
+def test_private_messages_are_redacted():
+    msgs = [
+        {"name": "Tüccar", "text": "Gizli fikir", "tags": ["para"], "proposals": [{"slug": "x"}]},
+        {"name": "Kâşif", "text": "Açık fikir", "tags": [], "proposals": []},
+    ]
+    pub = council.public_copy(msgs, CFG["council"]["private_tags"])
+    assert pub[0]["text"] == council.PRIVATE_NOTE and pub[0]["proposals"] == []
+    assert pub[1]["text"] == "Açık fikir"
+
+
+def test_decide_escalates_money_without_claude():
+    nv = FakeNvidia(['{"summary": "ok", "approved": [{"slug": "m", "track": "money"}], "escalate": false}'])
+    msgs = [{"proposals": [{"track": "money"}]}]
+    d = council.decide(nv, CFG, {"board_directives": []}, msgs, use_claude=False)
+    assert d["by"] == "nvidia" and d["approved"][0]["slug"] == "m"

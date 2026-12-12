@@ -1,6 +1,6 @@
-# Mycel'in gece vardiyası: her gün bir döngü çalıştırır.
-# Elle başlatmak için: Actions sekmesi -> Mycel cycle -> Run workflow
-name: Mycel cycle
+# Yapım turu (Usta): konseyin onayladığı işi Claude Code'a yazdırır.
+# Her gece kontrol eder; build_every_n_days dolmadıysa veya backlog boşsa Claude hiç uyanmaz.
+name: Mycel build
 
 on:
   schedule:
@@ -11,17 +11,21 @@ on:
         description: "Claude Code ve PR adımlarını atla"
         type: boolean
         default: false
+      force:
+        description: "Gün aralığı beklemesini atla"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   pull-requests: write
 
 concurrency:
-  group: mycel-cycle
+  group: mycel-state
   cancel-in-progress: false
 
 jobs:
-  cycle:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -47,17 +51,15 @@ jobs:
           git config user.name "mycel-bot"
           git config user.email "mycel-bot@users.noreply.github.com"
 
-      - name: Run cycle
+      - name: Run build
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python -m core.cycle --dry-run
-          else
-            python -m core.cycle
-          fi
+          ARGS=""
+          [ "${{ inputs.dry_run }}" = "true" ] && ARGS="$ARGS --dry-run"
+          [ "${{ inputs.force }}" = "true" ] && ARGS="$ARGS --force"
+          python -m core.cycle $ARGS

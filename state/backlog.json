@@ -3,11 +3,12 @@
     "slug": "log-panel",
     "title": "Mycel Log paneli",
     "why": "Günlük (state/log.jsonl) şu an sadece ham JSON. İnsanın haftada bir bakıp ne olduğunu anlaması için okunabilir bir sayfa lazım.",
-    "spec": "- tools/log-panel/build.py: state/log.jsonl ve state/backlog.json'u okuyup docs/index.html üretir\n- Tek dosya HTML, dış kaynak yok, koyu tema, sade\n- Bölümler: son döngüler, backlog durumu, başarısız denemeler\n- Testler: örnek log'dan HTML üretildiğini ve olayların sayfada göründüğünü doğrular",
+    "spec": "- tools/log-panel/build.py: state/log.jsonl, state/backlog.json ve state/board/*.json dosyalarını okuyup docs/index.html üretir\n- Konsey konuşmaları sohbet akışı olarak: her rol kendi renginde, mesajlaşma uygulaması gibi; Yönetici kararı turun sonunda vurgulu\n- Diğer bölümler: backlog durumu, son yapımlar, başarısız denemeler\n- Tek dosya HTML, dış kaynak yok, koyu tema, kısa metinler\n- Testler: örnek verilerden HTML üretildiğini ve mesajların sayfada göründüğünü doğrular",
     "priority": 5,
     "status": "pending",
     "attempts": 0,
-    "source": "seed"
+    "source": "seed",
+    "track": "self"
   },
   {
     "slug": "failure-digest",
@@ -17,7 +18,8 @@
     "priority": 4,
     "status": "pending",
     "attempts": 0,
-    "source": "seed"
+    "source": "seed",
+    "track": "self"
   },
   {
     "slug": "weekly-report",
@@ -27,6 +29,7 @@
     "priority": 3,
     "status": "pending",
     "attempts": 0,
-    "source": "seed"
+    "source": "seed",
+    "track": "self"
   }
 ]

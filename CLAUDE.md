@@ -3,12 +3,16 @@
 Mycel kendi aletlerini yazarak büyüyen bir agent sistemi. Bu dosya her agent için bağlayıcıdır.
 
 ## Dokunulmaz alanlar (çekirdek)
-`core/`, `config/`, `.github/`, `tests/core/` ve bu dosya. Okuyabilirsin, değiştiremezsin.
+`core/`, `config/`, `.github/`, `tests/core/`, `pytest.ini`, `DUET.md` ve bu dosya. Okuyabilirsin, değiştiremezsin.
 Değiştirirsen guard döngüyü reddeder ve deneme başarısız sayılır.
 
 ## Nereye yazarsın
 - Kendi görevinin klasörü: `tools/<slug>/`
 - `docs/` sadece görev açıkça istiyorsa (Mycel Log paneli oraya yayınlanır)
+
+## Hatlar
+Her işin bir hattı var: `self` (Mycel'in kendi aracı), `gift` (Mehmet'e Mac arayüzü),
+`money` (MVP, yayın yok). Göreve özel kurallar build prompt'unda gelir.
 
 ## Her araçta olması gerekenler
 - `README.md`: ne yapar, nasıl çalışır (kısa)

@@ -1,0 +1,258 @@
+"""Konsey: agent'ların birbiriyle konuşup ne yapılacağına karar verdiği tur.
+
+Akış:
+  1. Bağlamı topla: günlük, backlog, araçlar, önceki konuşmalar, Duet talimatları
+  2. Roller sırayla konuşur (NVIDIA): Kâşif, Tüccar, Kullanıcı, Şüpheci
+  3. Yönetici karar verir (NVIDIA). Gerekirse üst kademeye (Claude) çıkar.
+  4. Onaylanan işler backlog'a girer, talimatlara cevap yazılır
+  5. Tur state/board/<tur>.json olarak kaydedilir (özel mesajlar karartılır), mail atılır
+
+Kullanım: python -m core.council [--dry-run]
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from datetime import datetime, timezone
+
+from core import claude, log, notify
+from core.backlog import Backlog
+from core.budget import Budget, BudgetExceeded
+from core.config import PROMPTS_DIR, STATE_DIR, TOOLS_DIR, load_config, load_json, save_json
+from core.gitops import commit_state, gh, gh_json
+from core.llm import NvidiaClient, extract_json
+
+BOARD_DIR = STATE_DIR / "board"
+ROLE_NAMES = {
+    "kasif": "Kâşif", "tuccar": "Tüccar", "kullanici": "Kullanıcı",
+    "supheci": "Şüpheci", "yonetici": "Yönetici",
+}
+PRIVATE_NOTE = "[Özel: Mehmet'e mail ile gönderildi]"
+
+
+def role_prompt(role: str) -> str:
+    roles = PROMPTS_DIR / "roles"
+    return (roles / "_common.md").read_text(encoding="utf-8") + "\n\n" + (
+        roles / f"{role}.md"
+    ).read_text(encoding="utf-8")
+
+
+def list_tools() -> list[dict]:
+    """tools/ altındaki araçlar ve README'lerinin ilk satırı."""
+    out = []
+    for d in sorted(p for p in TOOLS_DIR.iterdir() if p.is_dir()):
+        readme = d / "README.md"
+        first = readme.read_text(encoding="utf-8").strip().splitlines()[:3] if readme.exists() else []
+        out.append({"slug": d.name, "readme": " ".join(first)[:200]})
+    return out
+
+
+def recent_board(n: int) -> list[dict]:
+    """Önceki turların son n mesajı (karartılmış halleriyle)."""
+    msgs: list[dict] = []
+    for f in sorted(BOARD_DIR.glob("*.json"))[-5:]:
+        msgs += load_json(f, {}).get("messages", [])
+    return msgs[-n:]
+
+
+def fetch_directives(cfg: dict) -> list[dict]:
+    """Duet'in (yönetim kurulu) açtığı, henüz okunmamış talimatlar."""
+    d = cfg["duet"]
+    issues = gh_json("issue", "list", "--label", d["directive_label"], "--state", "open",
+                     "--json", "number,title,body,labels") or []
+    return [
+        {"issue": i["number"], "title": i["title"], "body": (i.get("body") or "")[:1500]}
+        for i in issues
+        if d["done_label"] not in {lb["name"] for lb in i.get("labels", [])}
+    ]
+
+
+def sync_reviews(backlog: Backlog) -> list[str]:
+    """PR'ı merge edilen işleri 'done', kapatılanları 'rejected' yapar."""
+    changed = []
+    for item in backlog.items:
+        if item["status"] != "in_review" or not item.get("pr"):
+            continue
+        pr = gh_json("pr", "view", item["pr"], "--json", "state")
+        new = {"MERGED": "done", "CLOSED": "rejected"}.get((pr or {}).get("state"))
+        if new:
+            item["status"] = new
+            changed.append(f"{item['slug']}={new}")
+    if changed:
+        log.write("reviews_synced", changes=changed)
+    return changed
+
+
+def build_context(cfg: dict, backlog: Backlog, directives: list[dict]) -> dict:
+    return {
+        "log": log.tail(cfg["log_window"]),
+        "backlog": [{k: i.get(k) for k in ("slug", "title", "track", "status")} for i in backlog.items],
+        "tools": list_tools(),
+        "previous_messages": recent_board(cfg["council"]["context_messages"]),
+        "board_directives": directives,
+    }
+
+
+def speak(nvidia: NvidiaClient, role: str, context: dict, so_far: list[dict]) -> dict:
+    """Bir rolün bu turdaki mesajını üretir."""
+    user = json.dumps({**context, "this_round": so_far}, ensure_ascii=False)
+    try:
+        data = extract_json(nvidia.chat(role_prompt(role), user))
+        if not isinstance(data, dict):
+            raise ValueError("nesne değil")
+    except BudgetExceeded:
+        raise
+    except Exception as e:
+        data = {"text": f"(Mesaj çözülemedi: {str(e)[:80]})", "tags": [], "proposals": []}
+    return {
+        "role": role,
+        "name": ROLE_NAMES[role],
+        "time": log.now_iso(),
+        "text": str(data.get("text", ""))[:800],
+        "tags": [t for t in data.get("tags", []) if isinstance(t, str)],
+        "proposals": [p for p in data.get("proposals", []) if isinstance(p, dict)][:2],
+    }
+
+
+def manager_prompt(cfg: dict) -> str:
+    return (PROMPTS_DIR / "roles" / "yonetici.md").read_text(encoding="utf-8").replace(
+        "{{max_items}}", str(cfg["council"]["max_new_items_per_council"])
+    )
+
+
+def decide(nvidia: NvidiaClient, cfg: dict, context: dict, messages: list[dict],
+           use_claude: bool) -> dict:
+    """Yönetici kararı. Önce NVIDIA; gerekiyorsa Claude'a (üst kademe) çıkar."""
+    payload = json.dumps({**context, "this_round": messages}, ensure_ascii=False)
+    decision: dict = {}
+    try:
+        decision = extract_json(nvidia.chat(manager_prompt(cfg), payload))
+        decision["by"] = "nvidia"
+    except BudgetExceeded:
+        raise
+    except Exception as e:
+        decision = {"escalate": True, "summary": f"Yönetici kararı çözülemedi: {str(e)[:80]}"}
+
+    tracks = {p.get("track") for m in messages for p in m["proposals"]}
+    needs_top = (
+        decision.get("escalate")
+        or tracks & set(cfg["council"]["escalate_tracks"])
+        or context["board_directives"]
+    )
+    if needs_top and use_claude and claude.available():
+        c = cfg["claude"]
+        ok, out = claude.run(manager_prompt(cfg) + "\n\nVeri:\n" + payload,
+                             model=c["manager_model"], max_turns=c["manager_max_turns"])
+        if ok:
+            try:
+                decision = extract_json(out)
+                decision["by"] = "claude"
+            except Exception as e:
+                log.write("manager_escalation_unparsed", reason=str(e)[:200])
+    decision.setdefault("by", "nvidia")
+    for key in ("approved", "rejected", "directive_replies"):
+        decision[key] = [x for x in decision.get(key, []) if isinstance(x, dict)]
+    return decision
+
+
+def is_private(msg: dict, private_tags: list[str]) -> bool:
+    return bool(set(msg.get("tags", [])) & set(private_tags))
+
+
+def public_copy(messages: list[dict], private_tags: list[str]) -> list[dict]:
+    """Repoya (açık panele) gidecek kopya: özel mesajların içeriği karartılır."""
+    out = []
+    for m in messages:
+        if is_private(m, private_tags):
+            out.append({**m, "text": PRIVATE_NOTE, "proposals": []})
+        else:
+            out.append(m)
+    return out
+
+
+def mail_body(messages: list[dict], decision: dict) -> str:
+    lines = [decision.get("summary", ""), ""]
+    for m in messages:
+        lines.append(f"{m['name']}: {m['text']}")
+        for p in m["proposals"]:
+            lines.append(f"   → öneri [{p.get('track', 'self')}] {p.get('title', p.get('slug'))}")
+    lines += ["", f"Yönetici ({decision['by']}) kararı:"]
+    for a in decision["approved"]:
+        lines.append(f"  ✓ [{a.get('track', 'self')}] {a.get('title', a.get('slug'))}: {a.get('reason', '')}")
+    for r in decision["rejected"]:
+        lines.append(f"  ✗ {r.get('slug')}: {r.get('reason', '')}")
+    return "\n".join(lines)
+
+
+def main(dry_run: bool = False) -> int:
+    cfg = load_config()
+    budget = Budget(cfg["budget"])
+    backlog = Backlog()
+
+    try:
+        budget.start("council")
+    except BudgetExceeded as e:
+        log.write("council_skipped", reason=str(e))
+        return 0
+
+    nvidia = NvidiaClient(cfg["nvidia"], budget)
+    if not nvidia.available:
+        log.write("council_skipped", reason="NVIDIA_API_KEY yok")
+        return 0
+
+    round_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
+    if not dry_run:
+        sync_reviews(backlog)
+    directives = [] if dry_run else fetch_directives(cfg)
+    context = build_context(cfg, backlog, directives)
+    log.write("council_started", round=round_id, directives=[d["issue"] for d in directives])
+
+    messages: list[dict] = []
+    try:
+        for role in cfg["council"]["roles"]:
+            messages.append(speak(nvidia, role, context, messages))
+        decision = decide(nvidia, cfg, context, messages, use_claude=not dry_run)
+    except BudgetExceeded as e:
+        log.write("council_aborted", round=round_id, reason=str(e))
+        decision = {"summary": "Bütçe nedeniyle tur yarıda kesildi.", "approved": [],
+                    "rejected": [], "directive_replies": [], "by": "none"}
+
+    # Onaylananları backlog'a ekle.
+    added = []
+    for a in decision["approved"][: cfg["council"]["max_new_items_per_council"]]:
+        if backlog.add({**a, "source": f"council:{round_id}"}):
+            added.append(backlog.items[-1]["slug"])
+    backlog.save()
+
+    # Duet talimatlarına cevap yaz ve okundu olarak işaretle.
+    if not dry_run:
+        replies = {r.get("issue"): r.get("reply", "") for r in decision["directive_replies"]}
+        for d in directives:
+            text = replies.get(d["issue"]) or decision.get("summary", "Konsey talimatı okudu.")
+            gh("issue", "comment", str(d["issue"]), "--body", f"**Mycel konseyi ({round_id}):** {text}")
+            gh("issue", "edit", str(d["issue"]), "--add-label", cfg["duet"]["done_label"])
+
+    private_tags = cfg["council"]["private_tags"]
+    save_json(BOARD_DIR / f"{round_id}.json", {
+        "round": round_id,
+        "messages": public_copy(messages, private_tags),
+        "decision": {**decision, "added": added},
+    })
+    log.write("council_done", round=round_id, added=added, by=decision["by"])
+
+    has_private = any(is_private(m, private_tags) for m in messages)
+    gift_or_money = [a for a in decision["approved"] if a.get("track") in ("gift", "money")]
+    subject = "Konsey: " + (decision.get("summary", "")[:60] or round_id)
+    if gift_or_money:
+        subject = "Konsey senin için bir şey planladı"
+    notify.send(subject, mail_body(messages, decision) + (
+        "\n\n(Özel mesajlar sadece bu mailde var, panelde karartıldı.)" if has_private else ""))
+
+    if not dry_run:
+        commit_state(f"state: konsey {round_id}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(dry_run="--dry-run" in sys.argv))

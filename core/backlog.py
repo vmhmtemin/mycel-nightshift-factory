@@ -12,6 +12,7 @@ from pathlib import Path
 from core.config import STATE_DIR, load_json, save_json
 
 BACKLOG_PATH = STATE_DIR / "backlog.json"
+TRACKS = ("self", "gift", "money")
 
 
 def slugify(text: str) -> str:
@@ -40,10 +41,11 @@ class Backlog:
             "title": idea.get("title", slug),
             "why": idea.get("why", ""),
             "spec": idea.get("spec", ""),
-            "priority": int(idea.get("priority", 3)),
+            "priority": max(1, min(5, int(idea.get("priority", 3) or 3))),
+            "track": idea.get("track") if idea.get("track") in TRACKS else "self",
             "status": "pending",
             "attempts": 0,
-            "source": idea.get("source", "reflect"),
+            "source": idea.get("source", "council"),
         })
         return True
 

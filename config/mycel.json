@@ -1,19 +1,54 @@
 {
-  "_comment": "Mycel ayarları. Bu dosya çekirdeğin parçasıdır: agent'lar okuyabilir, değiştiremez.",
+  "_comment": "Mycel ayarları. Çekirdeğin parçasıdır: agent'lar okuyabilir, değiştiremez.",
   "budget": {
-    "max_cycles_per_day": 1,
+    "max_councils_per_day": 4,
+    "max_builds_per_day": 1,
+    "build_every_n_days": 2,
     "max_build_attempts_per_item": 3,
-    "claude_max_turns": 30,
-    "claude_timeout_minutes": 25,
-    "nvidia_max_requests_per_cycle": 10
+    "nvidia_max_requests_per_run": 12
+  },
+  "claude": {
+    "_comment": "Builder ve Yöneticinin üst kademesi. Model: haiku | sonnet | opus",
+    "builder_model": "sonnet",
+    "builder_max_turns": 15,
+    "builder_timeout_minutes": 25,
+    "manager_model": "sonnet",
+    "manager_max_turns": 2
   },
   "nvidia": {
     "base_url": "https://integrate.api.nvidia.com/v1",
     "model": "meta/llama-3.3-70b-instruct",
-    "temperature": 0.3
+    "temperature": 0.5
+  },
+  "council": {
+    "_comment": "Sırayla konuşurlar; her biri öncekileri görür. Son sözü Yönetici söyler.",
+    "roles": [
+      "kasif",
+      "tuccar",
+      "kullanici",
+      "supheci"
+    ],
+    "max_new_items_per_council": 2,
+    "context_messages": 30,
+    "escalate_tracks": [
+      "money"
+    ],
+    "private_tags": [
+      "mehmet-ozel",
+      "para"
+    ]
+  },
+  "tracks": {
+    "self": "Mycel'in kendi işini kolaylaştıran araç",
+    "gift": "Agent'ların beğendiği bir araca Mehmet'in Mac'inde kullanacağı arayüz",
+    "money": "Para kazandırma potansiyeli olan küçük ürün (MVP). Yayın ve para işleri Mehmet'in onayında."
+  },
+  "duet": {
+    "_comment": "Duet (yönetim kurulu) bu etiketle issue açar; konsey talimat olarak okur.",
+    "directive_label": "kurul",
+    "done_label": "kurul-okundu"
   },
   "review": {
-    "_comment": "false: her araç PR olarak açılır, sen merge edince sisteme girer.",
     "auto_merge": false
   },
   "protected_paths": [
@@ -22,7 +57,8 @@
     "tests/core/",
     ".github/",
     "CLAUDE.md",
-    "pytest.ini"
+    "pytest.ini",
+    "DUET.md"
   ],
-  "reflect_log_window": 20
+  "log_window": 20
 }

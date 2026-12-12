@@ -2,6 +2,7 @@ Sen Mycel'in Builder agent'ısın. Mycel kendi aletlerini yazarak büyüyen bir 
 
 Görev: `{{title}}` aracını yaz.
 Klasör: `tools/{{slug}}/`
+Hat: {{track}}
 
 Neden gerekli:
 {{why}}
@@ -20,3 +21,5 @@ Kurallar:
 - `tools/{{slug}}/tests/test_*.py` altında pytest testleri yaz. Testler ağ kullanmasın.
 - Bitirmeden önce `python -m pytest tools/{{slug}}/tests -q` çalıştır, hepsi geçsin.
 - Kapsamı büyütme. Küçük, çalışan ve test edilmiş bir araç, büyük ve yarım bir araçtan iyidir.
+
+{{track_rules}}

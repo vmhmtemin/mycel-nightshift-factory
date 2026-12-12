@@ -2,34 +2,47 @@
 
 Autonomous agents that write, test and ship their own tooling — one cycle a night.
 
-Kendi aletlerini yazarak büyüyen otonom agent sistemi.
-
-Her gece bir döngü çalışır: sistem günlüğüne bakar, nereye takıldığını bulur, bunu çözecek küçük bir araç yazar, test eder ve PR olarak açar. PR merge edilince araç Mycel'in parçası olur.
+Kendi aletlerini yazarak büyüyen otonom agent sistemi. Agent'lar konsey olarak toplanır, tartışır, karar verir; Usta onaylanan işi yazar ve PR olarak açar.
 
 ```
-reflect (NVIDIA) → seç → build (Claude Code) → test → guard → PR → mail
+Konsey (6 saatte bir, NVIDIA)          Yapım (2 günde bir, Claude Code)
+Kâşif → Tüccar → Kullanıcı → Şüpheci    backlog → build → test → guard → PR → mail
+            ↓
+        Yönetici ── çelişki / para / Duet talimatı ──→ Claude (üst kademe)
+            ↑
+   Duet (yönetim kurulu): `kurul` etiketli issue'lar
 ```
+
+## Hatlar
+
+| Hat | Ne |
+|---|---|
+| `self` | Mycel'in kendi işini kolaylaştıran araç |
+| `gift` | Agent'ların beğendiği bir araca Mehmet'in Mac'inde kullanacağı arayüz |
+| `money` | Para kazandırma potansiyeli olan MVP. Yayın, hesap ve para işleri insan onayında. |
 
 ## Yapı
 
 | Klasör | İçerik |
 |---|---|
-| `core/` | Çekirdek: döngü, bütçe bekçisi, guard, günlük, bildirim. Agent'lar değiştiremez. |
-| `config/` | Limitler ve ayarlar. |
-| `state/` | Günlük (`log.jsonl`), backlog, bütçe sayacı. |
-| `tools/` | Mycel'in kendi yazdığı araçlar. |
-| `docs/` | Mycel Log paneli (GitHub Pages). |
+| `core/` | Çekirdek: konsey, yapım, bütçe bekçisi, guard, günlük, bildirim. Agent'lar değiştiremez. |
+| `core/prompts/roles/` | Rollerin kişilikleri |
+| `config/` | Limitler, modeller, roller |
+| `state/board/` | Konsey konuşmaları (özel mesajlar karartılır, tam hali maile gider) |
+| `state/` | Günlük, backlog, bütçe sayacı |
+| `tools/` | Mycel'in kendi yazdığı araçlar |
+| `docs/` | Mycel Log paneli (GitHub Pages) |
+| `DUET.md` | Claude Duet'e verilecek yönetim kurulu talimatı |
 
 ## Kurallar
 
 - Çekirdek kilitli. Bir agent `core/`, `config/` veya `.github/` altına dokunursa deneme reddedilir.
-- Her araç kendi testleriyle gelir. Test geçmezse PR açılmaz.
-- Her araç bir PR'dır. Bir insan merge etmeden sisteme girmez.
-- Günde en fazla bir döngü, araç başına en fazla üç deneme.
+- Her araç kendi testleriyle gelir, her araç bir PR'dır. İnsan merge etmeden sisteme girmez.
+- Günde en fazla 4 konsey ve 1 yapım, yapımlar arası 2 gün, araç başına 3 deneme.
 
 ## Kurulum
 
-Repo → Settings → Secrets and variables → Actions:
+Settings → Secrets and variables → Actions:
 
 | Secret | Açıklama |
 |---|---|
@@ -39,6 +52,6 @@ Repo → Settings → Secrets and variables → Actions:
 | `MAIL_TO` | Bildirimlerin gideceği adres |
 | `MAIL_FROM` | İsteğe bağlı, varsayılan `onboarding@resend.dev` |
 
-Repo → Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" açık olmalı.
+Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests" açık olmalı.
 
-Yerel deneme: `python -m core.cycle --dry-run`
+Yerel deneme: `python -m core.council --dry-run` ve `python -m core.cycle --dry-run`
