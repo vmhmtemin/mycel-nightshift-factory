@@ -72,9 +72,15 @@ def render_message(m: dict) -> str:
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in m.get("tags") or [])
     props = "".join(f'<div class="prop">💡 {esc(p.get("title") or p.get("slug"))}</div>'
                     for p in m.get("proposals") or [] if isinstance(p, dict))
-    return (f'<div class="msg" style="--c:{color}"><div class="who">{esc(m.get("name") or role)}'
+    model = f'<span class="model">{esc(short_model(m.get("model")))}</span>' if m.get("model") else ""
+    return (f'<div class="msg" style="--c:{color}"><div class="who">{esc(m.get("name") or role)}{model}'
             f'<time>{esc(str(m.get("time", ""))[11:16])}</time></div>'
             f'<div class="bubble">{esc(m.get("text"))}{tags}{props}</div></div>')
+
+
+def short_model(model_id) -> str:
+    """'minimaxai/minimax-m3.1-flash' -> 'minimax-m3.1-flash'."""
+    return str(model_id).split("/")[-1]
 
 
 def render_decision(d: dict) -> str:
@@ -86,9 +92,8 @@ def render_decision(d: dict) -> str:
         lines.append(f'<div class="ok">✔ Onaylanan: {names("approved")}</div>')
     if names("rejected"):
         lines.append(f'<div class="no">✘ Reddedilen: {names("rejected")}</div>')
-    if d.get("escalate"):
-        lines.append('<div class="no">⚠ Mehmet’e iletildi</div>')
-    return f'<div class="decision"><b>Yönetici kararı</b>{"".join(lines)}</div>'
+    model = f'<span class="model">{esc(short_model(d.get("model")))}</span>' if d.get("model") else ""
+    return f'<div class="decision"><b>Yönetici kararı</b>{model}{"".join(lines)}</div>'
 
 
 def render_boards(boards: list[dict]) -> str:
@@ -135,7 +140,7 @@ CSS = """
 body{margin:0;background:#0f1115;color:#e6e6e6;font:15px/1.5 system-ui,sans-serif}
 main{max-width:760px;margin:0 auto;padding:16px}
 h1{font-size:22px}h2{font-size:17px;margin-top:32px;border-bottom:1px solid #2a2e37;padding-bottom:4px}
-.empty,small,time{color:#8b8f98}small{display:block;font-size:12px}time{font-size:12px;margin-left:8px}
+.empty,small,time{color:#8b8f98}small{display:block;font-size:12px}time{font-size:12px;margin-left:8px}.model{font-size:11px;font-weight:400;color:#8b8f98;border:1px solid #2c313a;border-radius:6px;padding:1px 6px;margin-left:8px}
 .round{background:#161a21;border-radius:10px;margin:12px 0;padding:8px 12px}summary{cursor:pointer;color:#aab}
 .chat{display:flex;flex-direction:column;gap:10px;padding:8px 0}
 .who{color:var(--c);font-weight:600;font-size:13px}

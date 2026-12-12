@@ -99,6 +99,7 @@ class FakeNvidia:
     def __init__(self, replies):
         self.replies = list(replies)
         self.available = True
+        self.model = "test/fake-model"
 
     def chat(self, system, user):
         return self.replies.pop(0)
@@ -108,6 +109,7 @@ def test_speak_parses_and_handles_garbage():
     good = FakeNvidia(['{"text": "Panel lazım", "tags": [], "proposals": [{"slug": "p"}]}'])
     msg = council.speak(good, "kasif", {}, [])
     assert msg["name"] == "Kâşif" and msg["proposals"][0]["slug"] == "p"
+    assert msg["model"] == "test/fake-model"
     plain = council.speak(FakeNvidia(["düz metin", "yine düz metin"]), "supheci", {}, [])
     assert plain["text"] == "yine düz metin" and plain["proposals"] == []
     empty = council.speak(FakeNvidia(["", ""]), "supheci", {}, [])
@@ -129,6 +131,7 @@ def test_decide_escalates_money_without_claude():
     msgs = [{"proposals": [{"track": "money"}]}]
     d = council.decide(nv, CFG, {"board_directives": []}, msgs, use_claude=False)
     assert d["by"] == "nvidia" and d["approved"][0]["slug"] == "m"
+    assert d["model"] == "test/fake-model"
 
 
 # --- model seçimi --------------------------------------------------------

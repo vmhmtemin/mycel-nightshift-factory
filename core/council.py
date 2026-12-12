@@ -187,6 +187,7 @@ def speak(nvidia: NvidiaClient, role: str, context: dict, so_far: list[dict]) ->
     return {
         "role": role,
         "name": ROLE_NAMES[role],
+        "model": getattr(nvidia, "model", None),
         "time": log.now_iso(),
         "text": str(data.get("text", ""))[:800],
         "tags": [t for t in data.get("tags", []) if isinstance(t, str)],
@@ -208,6 +209,7 @@ def decide(nvidia: NvidiaClient, cfg: dict, context: dict, messages: list[dict],
     try:
         decision = extract_json(nvidia.chat(manager_prompt(cfg), payload))
         decision["by"] = "nvidia"
+        decision["model"] = getattr(nvidia, "model", None)
     except BudgetExceeded:
         raise
     except Exception as e:
@@ -227,6 +229,7 @@ def decide(nvidia: NvidiaClient, cfg: dict, context: dict, messages: list[dict],
             try:
                 decision = extract_json(out)
                 decision["by"] = "claude"
+                decision["model"] = f"claude-{c['manager_model']}"
             except Exception as e:
                 log.write("manager_escalation_unparsed", reason=str(e)[:200])
     decision.setdefault("by", "nvidia")
@@ -250,13 +253,18 @@ def public_copy(messages: list[dict], private_tags: list[str]) -> list[dict]:
     return out
 
 
+def short_model(model_id: str | None) -> str:
+    """'minimaxai/minimax-m3.1-flash' -> 'minimax-m3.1-flash'."""
+    return (model_id or "?").split("/")[-1]
+
+
 def mail_body(messages: list[dict], decision: dict) -> str:
     lines = [decision.get("summary", ""), ""]
     for m in messages:
-        lines.append(f"{m['name']}: {m['text']}")
+        lines.append(f"{m['name']} ({short_model(m.get('model'))}): {m['text']}")
         for p in m["proposals"]:
             lines.append(f"   → öneri [{p.get('track', 'self')}] {p.get('title', p.get('slug'))}")
-    lines += ["", f"Yönetici ({decision['by']}) kararı:"]
+    lines += ["", f"Yönetici ({short_model(decision.get('model')) or decision['by']}) kararı:"]
     for a in decision["approved"]:
         lines.append(f"  ✓ [{a.get('track', 'self')}] {a.get('title', a.get('slug'))}: {a.get('reason', '')}")
     for r in decision["rejected"]:
