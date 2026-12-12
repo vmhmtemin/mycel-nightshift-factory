@@ -5,7 +5,8 @@ Akış:
   2. Roller sırayla konuşur (NVIDIA): Kâşif, Tüccar, Kullanıcı, Şüpheci
   3. Yönetici karar verir (NVIDIA). Gerekirse üst kademeye (Claude) çıkar.
   4. Onaylanan işler backlog'a girer, talimatlara cevap yazılır
-  5. Tur state/board/<tur>.json olarak kaydedilir (özel mesajlar karartılır), mail atılır
+  5. Mail atılır; tur state/board/<tur>.json olarak kaydedilir (özel mesajlar sadece
+     mail gittiyse karartılır, yoksa kaybolmasın diye açık yazılır)
 
 Kullanım: python -m core.council [--dry-run]
 """
@@ -245,21 +246,26 @@ def main(dry_run: bool = False) -> int:
             gh("issue", "comment", str(d["issue"]), "--body", f"**Mycel konseyi ({round_id}):** {text}")
             gh("issue", "edit", str(d["issue"]), "--add-label", cfg["duet"]["done_label"])
 
+    # Önce mail: özel mesajlar ancak mail gerçekten gittiyse panelde karartılır.
+    # Mail gitmezse karartılmadan yazılır, böylece hiçbir mesaj kaybolmaz.
     private_tags = cfg["council"]["private_tags"]
-    save_json(BOARD_DIR / f"{round_id}.json", {
-        "round": round_id,
-        "messages": public_copy(messages, private_tags),
-        "decision": {**decision, "added": added},
-    })
-    log.write("council_done", round=round_id, added=added, by=decision["by"], model=nvidia._model)
-
     has_private = any(is_private(m, private_tags) for m in messages)
     gift_or_money = [a for a in decision["approved"] if a.get("track") in ("gift", "money")]
     subject = "Konsey: " + (decision.get("summary", "")[:60] or round_id)
     if gift_or_money:
         subject = "Konsey senin için bir şey planladı"
-    notify.send(subject, mail_body(messages, decision) + (
+    mailed = notify.send(subject, mail_body(messages, decision) + (
         "\n\n(Özel mesajlar sadece bu mailde var, panelde karartıldı.)" if has_private else ""))
+
+    redact = mailed and has_private
+    if has_private and not mailed:
+        log.write("private_unredacted", round=round_id, reason="mail gönderilemedi")
+    save_json(BOARD_DIR / f"{round_id}.json", {
+        "round": round_id,
+        "messages": public_copy(messages, private_tags) if redact else messages,
+        "decision": {**decision, "added": added},
+    })
+    log.write("council_done", round=round_id, added=added, by=decision["by"], model=nvidia._model)
 
     if not dry_run:
         commit_state(f"state: konsey {round_id}")
