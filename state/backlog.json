@@ -17,10 +17,42 @@
     "why": "Başarısız build'lerin nedenleri günlükte dağınık duruyor. Aynı hatanın tekrarlanıp tekrarlanmadığı görülmüyor.",
     "spec": "state/log.jsonl dosyasını yalnızca okuyan, ağ kullanmayan bir özet aracı. Tek yapım turunda bitecek şekilde şunları raporlar: (1) build_failed kayıtlarını araç/iş ve nedene göre gruplar (sayı, son tarih). (2) hook_failed kayıtları: araç, aşama (council/build), neden, kaç kez, son tarih. (3) apprentice_handoff kayıtları: Çırak'ın hangi işi Usta'ya devrettiği, iş başına kaç kez. (4) Her yapım için işin kimde bittiği (Çırak mı Usta mı): pr_opened kaydındaki built_by alanı ve devretme kayıtlarından türetilir. Log'da built_by yoksa veya alan eksikse bu iş için 'bilinmiyor' yazılır; tahmin yürütülmez, sahte sonuç üretilmez. Bozuk JSON satırları atlanır ve sayılıp raporun sonunda belirtilir. Çıktı düz metin/markdown rapordur. Sadece okuma; core/, config/, .github/ değiştirilmez. Testler ağsız, sentetik log satırlarıyla yazılır (hook_failed, apprentice_handoff, built_by var/yok durumları dahil). README.md eklenir.",
     "priority": 5,
-    "status": "pending",
-    "attempts": 0,
+    "status": "in_review",
+    "attempts": 1,
     "source": "seed",
-    "track": "self"
+    "track": "self",
+    "plan": {
+      "approach": "Tek dosyalık, standart kütüphaneli bir Python aracı oluşturulur; JSONL satırları akış halinde okunur ve her kayıt türü için ayrı sözlüklerde sayaç/toplama bilgisi tutulur. Mevcut log-panel aracı rapor sunumundan sorumlu olduğu için tekrar uygulanmaz; bu araç yalnızca ham log kayıtlarından özet metni üretir. Çıktı doğrudan stdout'a yazılır, hiçbir dosya değiştirilmez ve ağ kullanılmaz.",
+      "files": [
+        {
+          "path": "tools/failure-digest/failure_digest.py",
+          "purpose": "state/log.jsonl dosyasını okuyup build_failed, hook_failed, apprentice_handoff ve pr_opened kayıtlarını gruplayan tek dosyalık CLI; markdown raporu stdout'a yazar."
+        },
+        {
+          "path": "tools/failure-digest/README.md",
+          "purpose": "Kullanım, beklenen log alanları, çıktı biçimi ve salt okunur/ağsız davranışın açıklaması."
+        },
+        {
+          "path": "tools/failure-digest/tests/test_failure_digest.py",
+          "purpose": "Sentetik JSONL girdileriyle gruplama, hook aşamaları, handoff sayıları, built_by/bilinmiyor ve bozuk satır davranışını doğrulayan ağsız pytest testleri."
+        }
+      ],
+      "interfaces": "Ana fonksiyon: summarize(log_path: str | Path = \"state/log.jsonl\") -> str; istenirse CLI: python tools/failure-digest/failure_digest.py [log_path]. Girdi JSONL satırı: {\"event\": \"build_failed\"|\"hook_failed\"|\"apprentice_handoff\"|\"pr_opened\", \"tool\": str, \"job\": str, \"reason\": str, \"stage\": \"council\"|\"build\", \"built_by\": \"apprentice\"|\"master\", \"timestamp\": str}. Alan adları kayıt türüne göre opsiyoneldir; eksik alanlar 'bilinmiyor' olarak işlenir. Çıktı düz markdown metnidir: bölüm başlıkları, grup anahtarı, sayı, son tarih; hook_failed için araç/aşama/neden, handoff için iş ve sayı, iş sahipliği için iş ve 'Çırak'/'Usta'/'bilinmiyor'. Bozuk JSON satırları atlanır ve sonunda 'Bozuk satır: N' bildirilir.",
+      "tests": [
+        "İki build_failed kaydı aynı araç/iş/neden grubunda birleşir, sayı 2 ve en son tarih raporlanır.",
+        "hook_failed kayıtları araç, aşama ve neden kombinasyonuna göre gruplanır; aşama council/build korunur.",
+        "apprentice_handoff aynı iş için birden fazla kayıtta sayılır ve iş adıyla raporlanır.",
+        "pr_opened built_by değerine göre Çırak/Usta gösterilir; built_by eksikse veya log'da yoksa ilgili iş 'bilinmiyor' olur.",
+        "Bozuk JSON satırı atlanır, diğer kayıtlar işlenir ve rapor sonunda bozuk satır sayısı bulunur."
+      ],
+      "hook": false,
+      "risks": "Log kayıtlarının alan adları farklı olabilir; alan adları belirtilen şekilde standardize edilmezse özet 'bilinmiyor' gösterecek, mevcut kayıt şeması önce README'de belgelenmeli.",
+      "summary": "state/log.jsonl dosyasını salt okunur tarayan, build_failed ve hook_failed kayıtlarını neden bazında gruplayan; apprentice_handoff ile built_by alanından iş sahipliğini çıkaran özet aracı. Bozuk satırları atlanıp sayılır, eksik built_by durumunda 'bilinmiyor' raporlanır.",
+      "model": "minimaxai/minimax-m3.1-flash"
+    },
+    "apprentice_error": "Cevap okunamadı: HTTP Error 503: Service Unavailable",
+    "built_by": "usta",
+    "pr": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/5"
   },
   {
     "slug": "weekly-report",

@@ -15,3 +15,7 @@
 {"time": "2026-12-12T22:16:47+00:00", "event": "council_started", "round": "20261212-2216", "directives": [3]}
 {"time": "2026-12-12T22:18:32+00:00", "event": "council_done", "round": "20261212-2216", "added": ["decision-memory", "quota-panel"], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-12T22:21:49+00:00", "event": "backlog_revised", "items": ["quota-panel"], "note": "kapsamdaki 'failure-digest çıktısını okur' şartı depends_on olarak eklendi (Mehmet onayıyla)"}
+{"time": "2026-12-12T22:36:03+00:00", "event": "plan_made", "item": "failure-digest", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-12T22:36:03+00:00", "event": "build_started", "item": "failure-digest", "track": "self", "attempt": 1}
+{"time": "2026-12-12T22:38:48+00:00", "event": "apprentice_handoff", "item": "failure-digest", "reason": "Cevap okunamadı: HTTP Error 503: Service Unavailable"}
+{"time": "2026-12-12T22:39:38+00:00", "event": "pr_opened", "item": "failure-digest", "url": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/5", "built_by": "usta"}
