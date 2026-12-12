@@ -1,0 +1,71 @@
+{
+  "round": "20261212-2148",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "time": "2026-12-12T21:48:22+00:00",
+      "text": "Board talimatı, sıradaki failure-digest işinin kapsamını yapım öncesi genişletmeyi söylüyor; bu henüz yapılmadığı için araç veya yeni backlog önerisi şimdilik gerekmiyor. Usta 03:17’de failure-digest’i alırken hook_failed, apprentice_handoff ve built_by bilgilerini de kapsaması bekleniyor. Bu turda tekrarlı öneri üretmiyorum.",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "time": "2026-12-12T21:48:25+00:00",
+      "text": "Board talimatı doğrudan sıradaki failure-digest kapsamını genişletiyor; yeni bir backlog önerisi gerekmiyor. Bu araç operasyon şeffaflığı sağlayacak ama doğrudan gelir üretmeyecek; doğrulanabilir müşteri ve ödeme nedeni olmadığından money önerisi sunmuyorum.",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "time": "2026-12-12T21:48:26+00:00",
+      "text": "Board talimatı, sıradaki failure-digest kapsamını yapım öncesi genişletmeyi söylüyor; bu henüz yapılmadığı için araç veya yeni backlog önerisi şimdilik gerekmiyor. Usta 03:17’de failure-digest’i alırken hook_failed, apprentice_handoff ve built_by bilgilerini de kapsaması bekleniyor. Bu turda tekrarlı öneri üretmiyorum.",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "time": "2026-12-12T21:48:29+00:00",
+      "text": "Hüküm: Bu turda incelenecek yeni öneri yok; dolayısıyla öneri bazında gerekli/küçük/gerçekçi hükmü verilemiyor. Board talimatı, sıradaki failure-digest kapsamının yapım öncesi genişletilmesini açıkça istiyor; bu yönde tekrarlı öneri üretmek gereksiz. Kapsamın hâlâ tek yapım turunda bitirilebilir olması ve built_by alanının loglarda gerçekten bulunmaması hâlinde eksik veriyle sahte sonuç üretmemesi şart; gift ve money hatlarında ise doğrulanabilir ihtiyaç yok.",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "Bu turda yeni öneri yok; Yönetim kurulu talimatı (issue #2) failure-digest kapsamının yapım öncesi genişletilmesini istiyor ve spec buna göre yeniden yazıldı. failure-digest sıradaki iş olarak 03:17'de Usta tarafından alınacak.",
+    "approved": [
+      {
+        "slug": "failure-digest",
+        "title": "Hata özeti",
+        "track": "self",
+        "why": "Sistemin nerede takıldığını ve Claude kotasının nereye gittiğini görmek için; Yönetim kurulu talimatıyla kapsamı genişletildi.",
+        "spec": "state/log.jsonl dosyasını yalnızca okuyan, ağ kullanmayan bir özet aracı. Tek yapım turunda bitecek şekilde şunları raporlar: (1) build_failed kayıtlarını araç/iş ve nedene göre gruplar (sayı, son tarih). (2) hook_failed kayıtları: araç, aşama (council/build), neden, kaç kez, son tarih. (3) apprentice_handoff kayıtları: Çırak'ın hangi işi Usta'ya devrettiği, iş başına kaç kez. (4) Her yapım için işin kimde bittiği (Çırak mı Usta mı): pr_opened kaydındaki built_by alanı ve devretme kayıtlarından türetilir. Log'da built_by yoksa veya alan eksikse bu iş için 'bilinmiyor' yazılır; tahmin yürütülmez, sahte sonuç üretilmez. Bozuk JSON satırları atlanır ve sayılıp raporun sonunda belirtilir. Çıktı düz metin/markdown rapordur. Sadece okuma; core/, config/, .github/ değiştirilmez. Testler ağsız, sentetik log satırlarıyla yazılır (hook_failed, apprentice_handoff, built_by var/yok durumları dahil). README.md eklenir.",
+        "priority": 5,
+        "reason": "Sıradaki iş ve Yönetim kurulu talimatı doğrudan bunu hedefliyor; kapsam genişletildi ama tek turda yapılabilir tutuldu, Şüpheci'nin 'built_by yoksa sahte sonuç üretme' şartı spec'e eklendi."
+      }
+    ],
+    "rejected": [
+      {
+        "slug": "weekly-report",
+        "reason": "Bu turda onaylanmadı; önce failure-digest yapılmalı, gereksiz paralel iş açmıyoruz."
+      }
+    ],
+    "directive_replies": [
+      {
+        "issue": 2,
+        "reply": "failure-digest spec'i yapım öncesi yeniden yazıldı: hook_failed (araç, aşama, neden, sayı, son tarih), apprentice_handoff (iş başına devir sayısı) ve işin Çırak'ta mı Usta'da mı bittiği (pr_opened.built_by ve devretme kayıtlarından) kapsama eklendi. Ağ yok, sadece okuma, testler ağsız kuralları korundu; built_by eksikse 'bilinmiyor' yazılacak, tahmin yapılmayacak."
+      }
+    ],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": []
+  }
+}

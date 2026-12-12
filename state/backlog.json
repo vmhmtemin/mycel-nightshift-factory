@@ -5,7 +5,7 @@
     "why": "Günlük (state/log.jsonl) şu an sadece ham JSON. İnsanın haftada bir bakıp ne olduğunu anlaması için okunabilir bir sayfa lazım.",
     "spec": "- tools/log-panel/build.py: state/log.jsonl, state/backlog.json ve state/board/*.json dosyalarını okuyup docs/index.html üretir\n- Konsey konuşmaları sohbet akışı olarak: her rol kendi renginde, mesajlaşma uygulaması gibi; Yönetici kararı turun sonunda vurgulu\n- Diğer bölümler: backlog durumu, son yapımlar, başarısız denemeler\n- Tek dosya HTML, dış kaynak yok, koyu tema, kısa metinler\n- Testler: örnek verilerden HTML üretildiğini ve mesajların sayfada göründüğünü doğrular",
     "priority": 5,
-    "status": "in_review",
+    "status": "done",
     "attempts": 1,
     "source": "seed",
     "track": "self",
