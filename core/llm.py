@@ -84,6 +84,8 @@ class ChatClient:
                 {"role": "user", "content": user},
             ],
         }
+        if self.cfg.get("reasoning_effort"):
+            body["reasoning_effort"] = self.cfg["reasoning_effort"]
         if self.json_mode:
             body["response_format"] = {"type": "json_object"}
         try:

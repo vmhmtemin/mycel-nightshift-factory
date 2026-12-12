@@ -120,7 +120,9 @@
       "key_env": "GEMINI_API_KEY",
       "model": "gemini-3.8-flash",
       "max_tokens": 3000,
-      "max_requests_per_run": 3
+      "max_requests_per_run": 2,
+      "_comment": "Ücretsiz limit (AI Studio, 12 Ara): 5 istek/dk, 20 istek/gün. Kâşif turda en çok 2 istek atar (8 tur x 2 = 16/gün). Düşünme düşük tutulur, yoksa token'lar düşünmeye gider.",
+      "reasoning_effort": "low"
     },
     "groq": {
       "base_url": "https://api.groq.com/openai/v1",

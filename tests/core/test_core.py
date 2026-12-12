@@ -445,3 +445,10 @@ def test_speak_records_provider():
 def test_openrouter_auto_picks_free_model():
     ids = ["openai/gpt-x", "meta/llama-free-lookalike", "qwen/qwen3:free"]
     assert pick_model(ids, [":free"]) == "qwen/qwen3:free"
+
+
+def test_gemini_stays_under_free_daily_limit():
+    g = CFG["providers"]["gemini"]
+    roles = [r for r, p in CFG["council"]["role_providers"].items() if p == "gemini"]
+    assert roles == ["kasif"]                                   # Gemini'yi tek başına Kâşif kullanır
+    assert g["max_requests_per_run"] * CFG["budget"]["max_councils_per_day"] <= 20
