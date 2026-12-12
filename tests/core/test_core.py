@@ -108,8 +108,10 @@ def test_speak_parses_and_handles_garbage():
     good = FakeNvidia(['{"text": "Panel lazım", "tags": [], "proposals": [{"slug": "p"}]}'])
     msg = council.speak(good, "kasif", {}, [])
     assert msg["name"] == "Kâşif" and msg["proposals"][0]["slug"] == "p"
-    bad = council.speak(FakeNvidia(["saçma cevap"]), "supheci", {}, [])
-    assert bad["text"].startswith("(Mesaj çözülemedi")
+    plain = council.speak(FakeNvidia(["düz metin", "yine düz metin"]), "supheci", {}, [])
+    assert plain["text"] == "yine düz metin" and plain["proposals"] == []
+    empty = council.speak(FakeNvidia(["", ""]), "supheci", {}, [])
+    assert empty["text"] == "(Mesaj çözülemedi)"
 
 
 def test_private_messages_are_redacted():

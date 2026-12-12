@@ -116,8 +116,10 @@ def speak(nvidia: NvidiaClient, role: str, context: dict, so_far: list[dict]) ->
         except Exception:
             data = None
     if data is None:
+        # JSON çıkmadıysa bile söylediğini kaybetme: düz metni mesaj olarak al.
         log.write("message_unparsed", role=role, raw=raw[-300:])
-        data = {"text": "(Mesaj çözülemedi)", "tags": [], "proposals": []}
+        plain = raw.split("</think>")[-1].strip()
+        data = {"text": plain or "(Mesaj çözülemedi)", "tags": [], "proposals": []}
     return {
         "role": role,
         "name": ROLE_NAMES[role],

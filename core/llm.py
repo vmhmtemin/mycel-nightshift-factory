@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 import urllib.request
 
 from core.budget import Budget
@@ -21,6 +22,8 @@ class NvidiaClient:
         self.budget = budget
         self.key = os.environ.get("NVIDIA_API_KEY", "")
         self._model: str | None = None
+        # JSON modu: model çıktıyı geçerli JSON olarak vermeye zorlanır (destekliyorsa).
+        self.json_mode = cfg.get("json_mode", True)
 
     @property
     def available(self) -> bool:
@@ -57,7 +60,7 @@ class NvidiaClient:
     def chat(self, system: str, user: str) -> str:
         """Tek bir sohbet isteği atar ve modelin cevabını metin olarak döndürür."""
         self.budget.spend_nvidia()
-        data = self._request("/chat/completions", {
+        body = {
             "model": self.model,
             "temperature": self.cfg["temperature"],
             "max_tokens": self.cfg.get("max_tokens", 1200),
@@ -65,7 +68,18 @@ class NvidiaClient:
                 {"role": "system", "content": system},
                 {"role": "user", "content": user},
             ],
-        })
+        }
+        if self.json_mode:
+            body["response_format"] = {"type": "json_object"}
+        try:
+            data = self._request("/chat/completions", body)
+        except urllib.error.HTTPError as e:
+            # Model JSON modunu desteklemiyorsa bir daha denemeden kapat.
+            if e.code != 400 or not self.json_mode:
+                raise
+            self.json_mode = False
+            body.pop("response_format")
+            data = self._request("/chat/completions", body)
         return data["choices"][0]["message"]["content"] or ""
 
 
