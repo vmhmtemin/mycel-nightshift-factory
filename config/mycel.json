@@ -68,5 +68,18 @@
     "pytest.ini",
     "DUET.md"
   ],
-  "log_window": 20
+  "log_window": 20,
+  "schedule": {
+    "_comment": "Workflow cron'larıyla aynı olmalı (.github/workflows). Saatler UTC.",
+    "timezone": "Europe/Istanbul",
+    "council_utc_hours": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "council_minute": 43,
+    "build_utc_hour": 0,
+    "build_minute": 17
+  }
 }

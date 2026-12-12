@@ -163,3 +163,14 @@ def test_system_status_explains_empty_tools(tmp_path):
     st = council.system_status(CFG, Budget(LIMITS, tmp_path / "bud.json"), bl)
     assert st["last_build"] == "henüz hiç yapım olmadı"
     assert st["next_in_queue"] == "panel" and st["backlog_status_counts"] == {"pending": 1}
+
+
+def test_timing_next_runs_and_manual(monkeypatch):
+    from datetime import datetime, timezone
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    now = datetime(2026, 12, 12, 20, 11, tzinfo=timezone.utc)  # İstanbul 23:11
+    t = council.timing(CFG, now)
+    assert t["now_istanbul"] == "2026-12-12 23:11"
+    assert t["triggered_by"] == "Mehmet elle başlattı"
+    assert t["next_scheduled_council_istanbul"] == "2026-12-13 03:43"
+    assert t["next_build_check_istanbul"] == "2026-12-13 03:17"

@@ -14,8 +14,10 @@ Kullanım: python -m core.council [--dry-run]
 from __future__ import annotations
 
 import json
+import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 from core import claude, log, notify
 from core.backlog import Backlog
@@ -89,12 +91,51 @@ def sync_reviews(backlog: Backlog) -> list[str]:
     return changed
 
 
+def next_run(now: datetime, hours: list[int], minute: int) -> datetime:
+    """Verilen UTC saat/dakika listesine göre bir sonraki çalışma zamanı."""
+    for day in (0, 1):
+        for h in sorted(hours):
+            t = (now + timedelta(days=day)).replace(hour=h, minute=minute, second=0, microsecond=0)
+            if t > now:
+                return t
+    raise ValueError("saat listesi boş")
+
+
+def timing(cfg: dict, now: datetime | None = None) -> dict:
+    """Saat bilgisi: şimdi, turu kim başlattı, önceki tur ne zamandı, sıradaki işler ne zaman."""
+    sch = cfg["schedule"]
+    tz = ZoneInfo(sch["timezone"])
+    now = now or datetime.now(timezone.utc)
+    manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    prev = sorted(BOARD_DIR.glob("*.json"))
+    minutes_since = None
+    if prev:
+        last = datetime.strptime(prev[-1].stem, "%Y%m%d-%H%M").replace(tzinfo=timezone.utc)
+        minutes_since = int((now - last).total_seconds() // 60)
+    fmt = "%Y-%m-%d %H:%M"
+    return {
+        "now_istanbul": now.astimezone(tz).strftime(fmt),
+        "triggered_by": "Mehmet elle başlattı" if manual else "planlı tur",
+        "minutes_since_previous_council": minutes_since,
+        "next_scheduled_council_istanbul": next_run(
+            now, sch["council_utc_hours"], sch["council_minute"]).astimezone(tz).strftime(fmt),
+        "next_build_check_istanbul": next_run(
+            now, [sch["build_utc_hour"]], sch["build_minute"]).astimezone(tz).strftime(fmt),
+        "note": (
+            "Önceki turdan bu yana az zaman geçtiyse (özellikle elle başlatılan turlarda) yeni "
+            "gelişme olmaması normaldir; bunu arıza sanma. Aynı konuyu tekrar tartışma. "
+            "Söyleyecek yeni bir şey yoksa kısa bir not yaz ve öneri yapma."
+        ),
+    }
+
+
 def system_status(cfg: dict, budget: Budget, backlog: Backlog) -> dict:
     """Konseyin bilmesi gereken işleyiş bilgisi: araçlar ne zaman ve nasıl yazılıyor."""
     counts: dict[str, int] = {}
     for i in backlog.items:
         counts[i["status"]] = counts.get(i["status"], 0) + 1
     return {
+        "clock": timing(cfg),
         "how_tools_get_built": (
             "Konsey sadece karar verir. Araçları Usta yazar: her gece 03:17'de, "
             f"{cfg['budget']['build_every_n_days']} günde bir, tek seferde 1 iş. "

@@ -9,8 +9,9 @@ turdaki önceki mesajlar JSON olarak verilecek.
 - money: para kazandırma potansiyeli olan küçük bir MVP (yayın ve para işleri Mehmet'in onayında)
 
 Genel kurallar:
-- Önce system_status'u oku: araçların nasıl ve ne zaman yazıldığını oradan öğren. Yapım
-  sırası bekleyen işleri arıza sanma.
+- Önce system_status'u oku: saat (clock), turu kimin başlattığı, önceki turdan bu yana geçen
+  süre ve araçların ne zaman yazıldığı orada. Yapım sırası bekleyen işleri arıza sanma.
+- Önceki turdan beri az zaman geçtiyse aynı şeyleri tekrarlama; yeni bir şey yoksa kısa geç.
 - Kısa konuş: mesaj metni en fazla 4 cümle.
 - Uydurma ihtiyaç yok. Fikirler günlükte, backlog'da veya araçlarda görülen bir şeye dayansın.
 - Backlog'da zaten olanı tekrar önerme. Mehmet'in iptal ettiği (rejected, note) konuları
