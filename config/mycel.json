@@ -37,6 +37,13 @@
       "kullanici",
       "supheci"
     ],
+    "role_providers": {
+      "_comment": "Rol -> providers'daki sağlayıcı. Listede olmayan rol NVIDIA kullanır.",
+      "kasif": "gemini",
+      "tuccar": "groq",
+      "kullanici": "openrouter",
+      "supheci": "cerebras"
+    },
     "max_new_items_per_council": 2,
     "context_messages": 30,
     "escalate_tracks": [
@@ -105,5 +112,39 @@
       "glm-5-3",
       "minimax-m3.1"
     ]
+  },
+  "providers": {
+    "_comment": "NVIDIA dışındaki ücretsiz sağlayıcılar (OpenAI uyumlu). Anahtar key_env'deki secret'tan gelir; yoksa rol NVIDIA'da kalır. Limit dolar ya da hata olursa o tur NVIDIA'ya geçilir.",
+    "gemini": {
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "key_env": "GEMINI_API_KEY",
+      "model": "gemini-3.8-flash",
+      "max_tokens": 3000,
+      "max_requests_per_run": 3
+    },
+    "groq": {
+      "base_url": "https://api.groq.com/openai/v1",
+      "key_env": "GROQ_API_KEY",
+      "model": "openai/gpt-oss-120b",
+      "max_tokens": 3000,
+      "max_requests_per_run": 4
+    },
+    "cerebras": {
+      "base_url": "https://api.cerebras.ai/v1",
+      "key_env": "CEREBRAS_API_KEY",
+      "model": "qwen-3.8-27b",
+      "max_tokens": 3000,
+      "max_requests_per_run": 4
+    },
+    "openrouter": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_env": "OPENROUTER_API_KEY",
+      "model": "auto",
+      "prefer": [
+        ":free"
+      ],
+      "max_tokens": 3000,
+      "max_requests_per_run": 3
+    }
   }
 }

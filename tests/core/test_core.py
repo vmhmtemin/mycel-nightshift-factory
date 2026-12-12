@@ -393,3 +393,55 @@ def test_backlog_dependencies_block_until_done(tmp_path):
     assert bl.next_pending() is None
     bl.get("hata-ozeti")["status"] = "done"
     assert bl.next_pending()["slug"] == "kota-paneli"
+
+
+# --- rol başına sağlayıcı ----------------------------------------------------
+
+from core.llm import ChatClient, FallbackClient, ProviderLimit, role_client  # noqa: E402
+
+
+def test_role_client_stays_on_nvidia_without_key(monkeypatch, tmp_path):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    default = FakeNvidia([])
+    assert role_client(CFG, "kasif", default, Budget(LIMITS, tmp_path / "b.json")) is default
+    assert role_client(CFG, "yonetici", default, Budget(LIMITS, tmp_path / "b.json")) is default
+
+
+def test_role_client_uses_provider_when_key_set(monkeypatch, tmp_path):
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    c = role_client(CFG, "kasif", FakeNvidia([]), Budget(LIMITS, tmp_path / "b.json"))
+    assert isinstance(c, FallbackClient)
+    assert c.primary.name == "gemini" and c.primary.cfg["model"] == "gemini-3.8-flash"
+
+
+def test_fallback_switches_to_nvidia_on_error():
+    class Broken:
+        name, available, model = "gemini", True, "gemini-x"
+
+        def chat(self, system, user, temperature=None):
+            raise RuntimeError("429")
+
+    fb = FallbackClient(Broken(), FakeNvidia(['{"text": "yedek"}', '{"text": "yine yedek"}']))
+    msg = council.speak(fb, "kasif", {}, [])
+    assert msg["text"] == "yedek" and msg["provider"] == "nvidia"
+    assert fb.dead                                      # bir daha denenmez
+    assert fb.chat("s", "u") == '{"text": "yine yedek"}'
+
+
+def test_provider_request_limit(monkeypatch, tmp_path):
+    monkeypatch.setenv("X_KEY", "k")
+    c = ChatClient({"key_env": "X_KEY", "model": "m", "max_requests_per_run": 0,
+                    "base_url": "http://yok"}, Budget(LIMITS, tmp_path / "b.json"), name="x")
+    import pytest
+    with pytest.raises(ProviderLimit):
+        c.chat("s", "u")
+
+
+def test_speak_records_provider():
+    msg = council.speak(FakeNvidia(['{"text": "x"}']), "kasif", {}, [])
+    assert msg["provider"] == "nvidia"
+
+
+def test_openrouter_auto_picks_free_model():
+    ids = ["openai/gpt-x", "meta/llama-free-lookalike", "qwen/qwen3:free"]
+    assert pick_model(ids, [":free"]) == "qwen/qwen3:free"

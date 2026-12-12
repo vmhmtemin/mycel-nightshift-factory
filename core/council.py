@@ -2,7 +2,8 @@
 
 Akış:
   1. Bağlamı topla: günlük, backlog, araçlar, önceki konuşmalar, Duet talimatları
-  2. Roller sırayla konuşur (NVIDIA): Kâşif, Tüccar, Kullanıcı, Şüpheci
+  2. Roller sırayla konuşur: Kâşif, Tüccar, Kullanıcı, Şüpheci. Her rol config'deki
+     kendi sağlayıcısını kullanır (council.role_providers); anahtar yoksa NVIDIA.
   3. Yönetici karar verir (NVIDIA). Gerekirse üst kademeye (Claude) çıkar.
   4. Onaylanan işler backlog'a girer, talimatlara cevap yazılır
   5. Mail atılır; tur state/board/<tur>.json olarak kaydedilir (özel mesajlar sadece
@@ -24,7 +25,7 @@ from core.backlog import Backlog, slugify
 from core.budget import Budget, BudgetExceeded
 from core.config import PROMPTS_DIR, STATE_DIR, TOOLS_DIR, load_config, load_json, save_json
 from core.gitops import commit_state, gh, gh_json
-from core.llm import NvidiaClient, extract_json
+from core.llm import NvidiaClient, extract_json, role_client
 
 BOARD_DIR = STATE_DIR / "board"
 ROLE_NAMES = {
@@ -222,6 +223,7 @@ def speak(nvidia: NvidiaClient, role: str, context: dict, so_far: list[dict],
         "role": role,
         "name": ROLE_NAMES[role],
         "model": getattr(nvidia, "model", None),
+        "provider": getattr(nvidia, "provider", getattr(nvidia, "name", "nvidia")),
         "time": log.now_iso(),
         "text": str(data.get("text", ""))[:800],
         "tags": [t for t in data.get("tags", []) if isinstance(t, str)],
@@ -357,7 +359,9 @@ def main(dry_run: bool = False) -> int:
     try:
         for role in cfg["council"]["roles"]:
             temp = cfg["council"].get("temperatures", {}).get(role)
-            messages.append(speak(nvidia, role, context, messages, temp))
+            client = role_client(cfg, role, nvidia, budget)
+            messages.append(speak(client, role, context, messages, temp))
+            print(f"[mycel] {role}: {messages[-1]['provider']} / {messages[-1]['model']}")
         decision = decide(nvidia, cfg, context, messages, use_claude=not dry_run)
     except BudgetExceeded as e:
         log.write("council_aborted", round=round_id, reason=str(e))
