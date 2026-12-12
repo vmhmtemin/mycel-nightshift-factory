@@ -30,7 +30,11 @@ class NvidiaClient:
         req = urllib.request.Request(
             self.cfg["base_url"].rstrip("/") + path,
             data=json.dumps(body).encode() if body is not None else None,
-            headers={"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"},
+            headers={
+                "Authorization": f"Bearer {self.key}",
+                "Content-Type": "application/json",
+                "User-Agent": "mycel/1.0",
+            },
         )
         with urllib.request.urlopen(req, timeout=120) as resp:
             return json.load(resp)
