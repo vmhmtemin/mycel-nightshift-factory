@@ -3,6 +3,7 @@
   "budget": {
     "max_councils_per_day": 8,
     "max_builds_per_day": 1,
+    "max_manual_builds_per_day": 3,
     "build_every_n_days": 2,
     "max_build_attempts_per_item": 3,
     "nvidia_max_requests_per_run": 16

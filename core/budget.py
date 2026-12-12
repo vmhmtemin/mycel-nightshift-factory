@@ -1,6 +1,6 @@
 """Bütçe bekçisi: Mycel'in kotayı yemesini engeller.
 
-Günlük sayaçlar state/budget.json'da tutulur (konsey, yapım). Limit aşılırsa iş başlamaz.
+Günlük sayaçlar state/budget.json'da tutulur (konsey, otomatik yapım, elle yapım). Limit aşılırsa iş başlamaz.
 NVIDIA istekleri her çalıştırma içinde sayılır.
 """
 
@@ -33,7 +33,11 @@ class Budget:
         self.nvidia_requests = 0
 
     def start(self, kind: str) -> None:
-        """kind: 'council' veya 'build'. Bugünkü hak varsa sayacı artırır."""
+        """kind: 'council', 'build' veya 'manual_build'. Bugünkü hak varsa sayacı artırır.
+
+        'manual_build' elle (workflow_dispatch) başlatılan yapımların ayrı sayacıdır;
+        otomatik yapımın günlük hakkını ve build_every_n_days beklemesini etkilemez.
+        """
         limit = self.limits[f"max_{kind}s_per_day"]
         used = self.state.get(kind, 0)
         if used >= limit:

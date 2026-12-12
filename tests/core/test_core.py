@@ -51,6 +51,40 @@ def test_budget_build_interval(tmp_path):
     assert not Budget(LIMITS, tmp_path / "b.json").build_due()
 
 
+def test_budget_manual_build_separate(tmp_path):
+    path = tmp_path / "b.json"
+    Budget(LIMITS, path).start("build")
+    b = Budget(LIMITS, path)
+    b.mark_build()
+    # Otomatik hak doldu ama elle yapımın kendi sayacı var.
+    for _ in range(LIMITS["max_manual_builds_per_day"]):
+        Budget(LIMITS, path).start("manual_build")
+    with pytest.raises(BudgetExceeded):
+        Budget(LIMITS, path).start("manual_build")
+    with pytest.raises(BudgetExceeded):
+        Budget(LIMITS, path).start("build")
+    assert Budget(LIMITS, path).state["build"] == 1
+
+
+def test_manual_build_keeps_auto_schedule(tmp_path, monkeypatch):
+    from core import budget as budget_mod, cycle
+
+    path = tmp_path / "budget.json"
+    monkeypatch.setattr(budget_mod, "BUDGET_PATH", path)
+    monkeypatch.setattr(cycle, "Budget", lambda limits: Budget(limits, path))
+
+    class FakeBacklog:
+        def next_pending(self):
+            return {"slug": "x", "title": "X", "track": "self"}
+
+    monkeypatch.setattr(cycle, "Backlog", FakeBacklog)
+    monkeypatch.setattr(cycle.notify, "send", lambda *a, **k: None)
+    assert cycle.main(dry_run=True, manual=True) == 0
+    st = Budget(LIMITS, path).state
+    assert st.get("manual_build") == 1 and "build" not in st and not st.get("last_build")
+    assert Budget(LIMITS, path).build_due()
+
+
 def test_budget_nvidia_limit(tmp_path):
     b = Budget(LIMITS, tmp_path / "b.json")
     b.spend_nvidia()

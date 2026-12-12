@@ -8,9 +8,11 @@ Adımlar:
   5. PR: araç ayrı dalda PR olarak açılır, sen merge edince sisteme girer
   6. Kayıt + mail (gift hattıysa "Bunu senin için yaptık")
 
-Kullanım: python -m core.cycle [--dry-run] [--force]
+Kullanım: python -m core.cycle [--dry-run] [--force] [--manual]
   --dry-run: Claude Code ve git/PR adımlarını çalıştırmaz.
   --force:   build_every_n_days beklemesini atlar (günlük limit yine geçerli).
+  --manual:  elle başlatılan yapım. Kendi günlük sayacını (max_manual_builds_per_day)
+             kullanır; otomatik yapımın hakkını ve iki günlük beklemesini harcamaz.
 """
 
 from __future__ import annotations
@@ -79,12 +81,12 @@ def success_mail(item: dict, url: str) -> tuple[str, str]:
     return ("Yeni araç: " + item["title"], f"Yazan: {who}\n\n{item.get('why', '')}\n\n{url}")
 
 
-def main(dry_run: bool = False, force: bool = False) -> int:
+def main(dry_run: bool = False, force: bool = False, manual: bool = False) -> int:
     cfg = load_config()
     budget = Budget(cfg["budget"])
     backlog = Backlog()
 
-    if not force and not budget.build_due():
+    if not manual and not force and not budget.build_due():
         log.write("build_skipped", reason="build_every_n_days dolmadı")
         return 0
     item = backlog.next_pending()
@@ -92,7 +94,7 @@ def main(dry_run: bool = False, force: bool = False) -> int:
         log.write("build_skipped", reason="backlog boş")
         return 0
     try:
-        budget.start("build")
+        budget.start("manual_build" if manual else "build")
     except BudgetExceeded as e:
         log.write("build_skipped", reason=str(e))
         return 0
@@ -102,7 +104,8 @@ def main(dry_run: bool = False, force: bool = False) -> int:
         notify.send("Yapım (dry-run)", f"Sıradaki iş: {item['title']} [{item.get('track')}]")
         return 0
 
-    budget.mark_build()
+    if not manual:
+        budget.mark_build()
     if not item.get("plan"):
         try:
             tools = [{"slug": p.name} for p in sorted(builder.TOOLS_DIR.iterdir()) if p.is_dir()]
@@ -170,4 +173,5 @@ def main(dry_run: bool = False, force: bool = False) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(dry_run="--dry-run" in sys.argv, force="--force" in sys.argv))
+    sys.exit(main(dry_run="--dry-run" in sys.argv, force="--force" in sys.argv,
+                  manual="--manual" in sys.argv))

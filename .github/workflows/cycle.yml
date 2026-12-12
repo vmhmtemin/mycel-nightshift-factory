@@ -65,4 +65,6 @@ jobs:
           ARGS=""
           [ "${{ inputs.dry_run }}" = "true" ] && ARGS="$ARGS --dry-run"
           [ "${{ inputs.force }}" = "true" ] && ARGS="$ARGS --force"
+          # Elle başlatılan yapım kendi sayacıyla sayılır, otomatik hakkı yemez.
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] && ARGS="$ARGS --manual"
           python -m core.cycle $ARGS
