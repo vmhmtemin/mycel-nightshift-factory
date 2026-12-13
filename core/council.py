@@ -20,7 +20,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from core import claude, hooks, log, notify, thinker, usage
+from core import claude, hooks, log, notify, thinker, trial, usage
 from core.backlog import Backlog, slugify
 from core.budget import Budget, BudgetExceeded
 from core.config import PROMPTS_DIR, STATE_DIR, TOOLS_DIR, load_config, load_json, save_json
@@ -469,6 +469,12 @@ def main(dry_run: bool = False) -> int:
 
     hooks.run_hooks("council")
     if not dry_run:
+        # Kullanıcı yeni ya da değişmiş araçları agent döngüsüyle dener; notu sonraki tur görür.
+        # Karardan sonra çalışır ki konseyin NVIDIA çağrılarını dakika sınırına sokmasın.
+        try:
+            trial.run_trials(cfg, budget)
+        except Exception as e:  # deneme turu konseyi asla düşürmesin
+            log.write("trial_failed", reason=f"{type(e).__name__}: {str(e)[:200]}")
         commit_state(f"state: konsey {round_id}")
     return 0
 

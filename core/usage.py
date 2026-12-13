@@ -47,8 +47,21 @@ def record(slug: str, stage: str, ok: bool, seconds: float, output: str = "",
     return tool
 
 
+def set_trial(slug: str, trial: dict, path=None) -> None:
+    """Kullanıcı'nın agent denemesinin sonucunu yazar (çalıştırma sayacını etkilemez)."""
+    path = path or USAGE_PATH
+    data = load(path)
+    data["tools"].setdefault(slug, {"runs": [], "fail_streak": 0})["trial"] = trial
+    save_json(path, data)
+
+
 def merged_tools() -> list[str]:
     return sorted(p.name for p in TOOLS_DIR.iterdir() if p.is_dir()) if TOOLS_DIR.exists() else []
+
+
+def _trial_view(trial: dict) -> dict:
+    """Konseyin göreceği deneme özeti: Kullanıcı'nın agent notu."""
+    return {k: trial[k] for k in ("time", "status", "steps", "note") if k in trial}
 
 
 def summary(path=None) -> list[dict]:
@@ -62,7 +75,7 @@ def summary(path=None) -> list[dict]:
             out.append({
                 "slug": slug, "never_ran": True,
                 "note": "hiç çalıştırılmadı" + ("" if has_hook else " (hook.json yok, kendiliğinden çalışmıyor)"),
-                **({"trial": t["trial"]} if t and t.get("trial") else {}),
+                **({"trial": _trial_view(t["trial"])} if t and t.get("trial") else {}),
             })
             continue
         runs = t["runs"]
@@ -80,7 +93,7 @@ def summary(path=None) -> list[dict]:
         if t.get("fail_streak", 0) >= BROKEN_STREAK:
             entry["broken"] = True
         if t.get("trial"):
-            entry["trial"] = t["trial"]
+            entry["trial"] = _trial_view(t["trial"])
         out.append(entry)
     return out
 
