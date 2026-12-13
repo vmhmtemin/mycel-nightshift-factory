@@ -20,7 +20,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from core import claude, hooks, log, notify, thinker
+from core import claude, hooks, log, notify, thinker, usage
 from core.backlog import Backlog, slugify
 from core.budget import Budget, BudgetExceeded
 from core.config import PROMPTS_DIR, STATE_DIR, TOOLS_DIR, load_config, load_json, save_json
@@ -194,6 +194,8 @@ def build_context(cfg: dict, backlog: Backlog, directives: list[dict],
             for i in backlog.items
         ],
         "tools": list_tools(),
+        # Araçların gerçek çalıştırma sonuçları (hook'lar, agent denemeleri).
+        "tool_usage": usage.summary(),
         "previous_messages": recent_board(cfg["council"]["context_messages"]),
         "board_directives": directives,
     }
@@ -377,6 +379,7 @@ def main(dry_run: bool = False) -> int:
     round_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
     if not dry_run:
         sync_reviews(backlog)
+        usage.reopen_broken(backlog)
     directives = [] if dry_run else fetch_directives(cfg)
     context = build_context(cfg, backlog, directives, budget)
     log.write("council_started", round=round_id, directives=[d["issue"] for d in directives])
@@ -408,6 +411,11 @@ def main(dry_run: bool = False) -> int:
             added.append(backlog.items[-1]["slug"])
         elif backlog.revise(a):
             revised.append(backlog.get(slugify(a.get("slug") or a.get("title", "")))["slug"])
+        elif a.get("fix") and a.get("spec"):
+            slug = slugify(a.get("slug") or a.get("title", ""))
+            if backlog.reopen(slug, a["spec"], int(a.get("priority", 4) or 4)):
+                revised.append(slug)
+                log.write("tool_reopened", item=slug, round=round_id, by="council")
     if revised:
         log.write("backlog_revised", round=round_id, items=revised)
     # Düşünür: yeni onaylanan her işin teknik planını çıkarır.
