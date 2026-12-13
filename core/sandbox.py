@@ -30,7 +30,7 @@ def safe_env(extra: dict[str, str] | None = None) -> dict[str, str]:
 
 def protected_files() -> list[Path]:
     """Sadece çekirdeğin yazabileceği durum dosyaları."""
-    files = [STATE_DIR / n for n in ("budget.json", "log.jsonl", "backlog.json")]
+    files = [STATE_DIR / n for n in ("budget.json", "log.jsonl", "backlog.json", "usage.json")]
     board = STATE_DIR / "board"
     if board.exists():
         files += sorted(board.glob("*.json"))

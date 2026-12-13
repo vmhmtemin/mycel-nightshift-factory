@@ -11,8 +11,9 @@ from __future__ import annotations
 
 import json
 import subprocess
+import time
 
-from core import log, sandbox
+from core import log, sandbox, usage
 from core.config import ROOT, TOOLS_DIR
 
 HOOK_TIMEOUT_SECONDS = 120
@@ -37,13 +38,18 @@ def run_hooks(stage: str) -> list[str]:
     """Hook'ları çalıştırır. Başarılı olan araçların adlarını döndürür."""
     ok = []
     for tool, cmd in load_hooks(stage):
+        start = time.monotonic()
         try:
             with sandbox.protect_state(f"hook:{tool}"):
                 proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
                                       timeout=HOOK_TIMEOUT_SECONDS, env=sandbox.safe_env())
         except (subprocess.TimeoutExpired, OSError) as e:
             log.write("hook_failed", tool=tool, stage=stage, reason=str(e)[:200])
+            usage.record(tool, stage, False, time.monotonic() - start, str(e))
             continue
+        # Kayıt protect_state dışında: çekirdek yazar, araç dokunamaz.
+        output = (proc.stdout + proc.stderr) if proc.returncode == 0 else (proc.stderr or proc.stdout)
+        usage.record(tool, stage, proc.returncode == 0, time.monotonic() - start, output)
         if proc.returncode == 0:
             ok.append(tool)
         else:

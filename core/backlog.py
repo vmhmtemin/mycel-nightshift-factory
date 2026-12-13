@@ -2,6 +2,7 @@
 
 Durumlar: pending -> in_review (PR açıldı) -> done (merge edildi)
           pending -> blocked (deneme hakkı bitti)
+          done -> pending (araç kullanımda bozuldu, düzeltme için yeniden açıldı)
 """
 
 from __future__ import annotations
@@ -79,6 +80,20 @@ class Backlog:
             changed = changed or pr != item["priority"]
             item["priority"] = pr
         return changed
+
+    def reopen(self, slug: str, spec: str, priority: int = 4) -> bool:
+        """Bitmiş (done) bir aracın işini düzeltme için yeniden açar. Açıldıysa True.
+
+        Yapım aynı tools/<slug>/ klasörüne yazar; Çırak ve Usta mevcut dosyaları görür.
+        """
+        item = self.get(slug)
+        if not item or item["status"] != "done":
+            return False
+        item.update(status="pending", attempts=0, spec=spec, priority=max(1, min(5, priority)),
+                    reopened=item.get("reopened", 0) + 1)
+        for key in ("plan", "pr", "apprentice_error", "built_by"):
+            item.pop(key, None)
+        return True
 
     def ready(self, item: dict) -> bool:
         """Bağımlı olduğu bütün işler bitti (merge edildi) mi?"""

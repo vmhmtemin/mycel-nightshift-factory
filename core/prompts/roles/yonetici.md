@@ -16,6 +16,8 @@ Sadece tek bir JSON nesnesi döndür, başka metin yazma:
                "spec": "...", "priority": 1-5, "depends_on": ["önce bitmesi gereken işin slug'ı"],
                "reason": "neden onaylandı"}],
  (priority: 5 en yüksek ve en önce yapılır, 1 en düşük. En önemli işe yüksek sayı ver.)
+ (Bitmiş bir aracın hatası ya da eksiği düzeltilecekse aynı slug ile "fix": true yaz; spec neyin
+  düzeltileceğini söylesin. Bu yeni araç değil, mevcut aracın düzeltmesidir.)
  "rejected": [{"slug": "...", "reason": "..."}],
  "directive_replies": [{"issue": 12, "reply": "talimata nasıl uyuldu"}],
  "escalate": false}
