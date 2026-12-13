@@ -466,3 +466,22 @@ def test_once_file_is_valid():
         if role.startswith("_"):
             continue
         assert role in council.ROLE_NAMES and data["text"]
+
+
+def test_fallback_retries_once_on_503(monkeypatch):
+    import urllib.error
+    from core import llm
+    monkeypatch.setattr(llm, "RETRY_WAIT_SECONDS", 0)
+
+    class Busy:
+        name, available, model = "gemini", True, "gemini-x"
+        calls = 0
+
+        def chat(self, system, user, temperature=None):
+            Busy.calls += 1
+            if Busy.calls == 1:
+                raise urllib.error.HTTPError("u", 503, "busy", {}, None)
+            return '{"text": "ikinci denemede"}'
+
+    fb = FallbackClient(Busy(), FakeNvidia([]))
+    assert fb.chat("s", "u") == '{"text": "ikinci denemede"}' and fb.provider == "gemini"

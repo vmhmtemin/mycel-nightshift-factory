@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -104,6 +105,9 @@ class ChatClient:
 NvidiaClient = ChatClient
 
 
+RETRY_WAIT_SECONDS = 15
+
+
 class FallbackClient:
     """Önce rolün kendi sağlayıcısını dener; hata ya da limit olursa yedeğe (NVIDIA) geçer.
 
@@ -132,7 +136,15 @@ class FallbackClient:
         if not self.dead:
             try:
                 self.used = self.primary
-                return _call(self.primary, system, user, temperature)
+                try:
+                    return _call(self.primary, system, user, temperature)
+                except urllib.error.HTTPError as e:
+                    # 503 = sağlayıcı geçici olarak yoğun. Yedeğe geçmeden önce bir kez bekle.
+                    if e.code != 503:
+                        raise
+                    print(f"[mycel] {self.primary.name} yoğun (503), {RETRY_WAIT_SECONDS} sn sonra tekrar")
+                    time.sleep(RETRY_WAIT_SECONDS)
+                    return _call(self.primary, system, user, temperature)
             except BudgetExceeded:
                 raise
             except Exception as e:
