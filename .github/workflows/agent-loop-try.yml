@@ -1,0 +1,49 @@
+# GEÇİCİ: duet/agent-loop dalını Actions'ta dener. Main'e girmez, state'e yazmaz.
+name: agent-loop-try
+on:
+  push:
+    branches: [duet/agent-loop]
+    paths: [".github/workflows/agent-loop-try.yml"]
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install agent loop
+        run: |
+          pip install -q mini-swe-agent==2.4.6
+          pip install -q --target /tmp/mycel-agent-deps pytest
+          docker pull -q python:3.12-slim
+      - name: Core tests (mini kurulu)
+        run: pip install -q pytest && python -m pytest -q tests/core
+      - name: One real trial (log-panel), temp state
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          from core import log, usage, trial
+          from core.budget import Budget
+          from core.config import load_config
+          tmp = pathlib.Path("/tmp/trialstate"); tmp.mkdir()
+          log.LOG_PATH = tmp / "log.jsonl"; usage.USAGE_PATH = tmp / "usage.json"
+          cfg = load_config(); cfg["agent"]["trials_per_council"] = 1
+          b = Budget(cfg["budget"], tmp / "budget.json")
+          orig = trial.pick
+          trial.pick = lambda n: ["log-panel"]
+          res = trial.run_trials(cfg, b)
+          for r in res:
+              print("SLUG", r["slug"], "STATUS", r["status"], "STEPS", r["steps"], "SEC", r["seconds"])
+              print("NOTE-----"); print(r["note"]); print("-----")
+          print("agent_requests", b.state.get("agent_requests"))
+          print("log", [e["event"] for e in log.tail(10)])
+          PY
+          git status --porcelain
