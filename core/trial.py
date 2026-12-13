@@ -1,8 +1,9 @@
 """Kullanıcı'nın araç deneme turu: merge edilmiş araçları agent döngüsüyle gerçekten kullanır.
 
-Konseyden önce çalışır. Son denemeden beri dosyaları değişen (ya da hiç denenmemiş) araçlardan
+Konsey kararını verdikten sonra çalışır (konseyden önce çalışınca NVIDIA'nın dakika sınırına
+takılıp konseyi aksatabiliyordu); notu bir sonraki tur görür. Son denemeden beri dosyaları değişen (ya da hiç denenmemiş) araçlardan
 en fazla `trials_per_council` tanesini seçer. Agent aracı salt okunur depoda çalıştırır, testlerini
-koşar, kenar durumları dener ve kısa bir not yazar. Not state/usage.json'a girer; konsey aynı turda
+koşar, kenar durumları dener ve kısa bir not yazar. Not state/usage.json'a girer; konsey
 `tool_usage` içinde görür.
 """
 
@@ -56,7 +57,8 @@ def run_trials(cfg: dict, budget: Budget, runner=None) -> list[dict]:
         task = agent.prompt("kullanici_trial", slug=slug)
         res = runner(task, cfg, budget, step_limit=steps)
         trial = {"hash": tool_hash(slug), "time": log.now_iso(), "status": res["status"],
-                 "steps": res["steps"], "seconds": res["seconds"], "note": res["note"][:1500]}
+                 "steps": res["steps"], "seconds": res["seconds"], "note": res["note"][:1500],
+                 "commands": [c[:120] for c in res.get("commands", [])][-12:]}
         usage.set_trial(slug, trial)
         log.write("tool_trial", item=slug, status=res["status"], steps=res["steps"],
                   seconds=res["seconds"])

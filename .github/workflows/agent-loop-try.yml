@@ -41,7 +41,7 @@ jobs:
           trial.pick = lambda n: ["log-panel"]
           res = trial.run_trials(cfg, b)
           for r in res:
-              print("SLUG", r["slug"], "STATUS", r["status"], "STEPS", r["steps"], "SEC", r["seconds"])
+              print("SLUG", r["slug"], "STATUS", r["status"], "STEPS", r["steps"], "SEC", r["seconds"]); print("CMDS", json.dumps(r["commands"], ensure_ascii=False))
               print("NOTE-----"); print(r["note"]); print("-----")
           print("agent_requests", b.state.get("agent_requests"))
           print("log", [e["event"] for e in log.tail(10)])

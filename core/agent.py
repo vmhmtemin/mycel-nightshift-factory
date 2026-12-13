@@ -130,9 +130,24 @@ def run(task: str, cfg: dict, budget: Budget, *, step_limit: int, writable: Path
     env = DockerEnvironment(image=a["image"], cwd="/repo", timeout=a["command_timeout"],
                             env=container_env(), run_args=docker_args(a, writable))
 
+    gap = a.get("min_seconds_between_calls", 3)
+
     class BudgetedAgent(DefaultAgent):
+        last_call = 0.0
+
         def query(self):
-            budget.spend_agent()  # her model çağrısı günlük agent hakkından düşer
+            if self.n_calls < step_limit:  # limit dolduysa super() çağrı yapmadan bitirir
+                budget.spend_agent()  # her model çağrısı günlük agent hakkından düşer
+                # NVIDIA dakika sınırına (429) takılmamak için çağrılar arasında kısa bekleme.
+                wait = gap - (time.monotonic() - self.last_call)
+                if wait > 0:
+                    time.sleep(wait)
+                self.last_call = time.monotonic()
+                if self.n_calls == step_limit - 2:
+                    # Son adımda notsuz kalmasın: bir adım önceden uyar.
+                    self.add_messages(self.model.format_message(role="user", content=(
+                        f"Sadece 2 adımın kaldı. Bir sonraki cevabında `echo {FINISH} && echo \"<notun>\"` "
+                        "ile notunu yazıp bitir.")))
             return super().query()
 
     agent = BudgetedAgent(model, env, **{**conf["agent"], "step_limit": step_limit, "cost_limit": 0,
@@ -151,8 +166,18 @@ def run(task: str, cfg: dict, budget: Budget, *, step_limit: int, writable: Path
             env.cleanup()
         except Exception:
             pass
+    if not (note or "").strip():
+        note = last_thought(agent.messages)
     return {"status": status, "note": (note or "").strip()[:3000], "steps": agent.n_calls,
             "seconds": round(time.monotonic() - start, 1), "commands": commands(agent.messages)}
+
+
+def last_thought(messages: list[dict]) -> str:
+    """Agent bitirmeden durduysa son düşüncesi not yerine geçer."""
+    for m in reversed(messages):
+        if m.get("role") == "assistant" and m.get("content"):
+            return "(bitirmeden durdu, son düşüncesi) " + m["content"].split("```")[0].strip()[-600:]
+    return ""
 
 
 def commands(messages: list[dict]) -> list[str]:

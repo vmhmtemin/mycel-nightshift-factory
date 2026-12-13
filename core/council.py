@@ -371,8 +371,6 @@ def main(dry_run: bool = False) -> int:
     if not dry_run:
         sync_reviews(backlog)
         usage.reopen_broken(backlog)
-        # Kullanıcı yeni ya da değişmiş araçları agent döngüsüyle dener; notu bu turun bağlamına girer.
-        trial.run_trials(cfg, budget)
     directives = [] if dry_run else fetch_directives(cfg)
     context = build_context(cfg, backlog, directives, budget)
     log.write("council_started", round=round_id, directives=[d["issue"] for d in directives])
@@ -462,6 +460,12 @@ def main(dry_run: bool = False) -> int:
 
     hooks.run_hooks("council")
     if not dry_run:
+        # Kullanıcı yeni ya da değişmiş araçları agent döngüsüyle dener; notu sonraki tur görür.
+        # Karardan sonra çalışır ki konseyin NVIDIA çağrılarını dakika sınırına sokmasın.
+        try:
+            trial.run_trials(cfg, budget)
+        except Exception as e:  # deneme turu konseyi asla düşürmesin
+            log.write("trial_failed", reason=f"{type(e).__name__}: {str(e)[:200]}")
         commit_state(f"state: konsey {round_id}")
     return 0
 

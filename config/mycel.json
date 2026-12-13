@@ -129,7 +129,8 @@
     "command_timeout": 60,
     "wall_time_seconds": 240,
     "trials_per_council": 2,
-    "trial_steps": 12
+    "trial_steps": 12,
+    "min_seconds_between_calls": 3
   },
   "providers": {
     "_comment": "NVIDIA dışındaki ücretsiz sağlayıcılar (OpenAI uyumlu). Anahtar key_env'deki secret'tan gelir; yoksa rol NVIDIA'da kalır. Limit dolar ya da hata olursa o tur NVIDIA'ya geçilir.",
