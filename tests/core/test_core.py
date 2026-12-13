@@ -452,3 +452,17 @@ def test_gemini_stays_under_free_daily_limit():
     roles = [r for r, p in CFG["council"]["role_providers"].items() if p == "gemini"]
     assert roles == ["kasif"]                                   # Gemini'yi tek başına Kâşif kullanır
     assert g["max_requests_per_run"] * CFG["budget"]["max_councils_per_day"] <= 20
+
+
+def test_canned_message_shape():
+    msg = council.canned_message("kasif", {"text": "hazır", "model": "gemini-x", "proposals": ["x", {"slug": "a"}]})
+    assert msg["name"] == "Kâşif" and msg["text"] == "hazır" and msg["provider"] == "tek-seferlik"
+    assert msg["proposals"] == [{"slug": "a"}]
+
+
+def test_once_file_is_valid():
+    once = json.loads((council.ONCE_PATH).read_text()) if council.ONCE_PATH.exists() else {}
+    for role, data in once.items():
+        if role.startswith("_"):
+            continue
+        assert role in council.ROLE_NAMES and data["text"]
