@@ -20,7 +20,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from core import claude, hooks, log, notify, thinker, usage
+from core import claude, hooks, log, notify, thinker, trial, usage
 from core.backlog import Backlog, slugify
 from core.budget import Budget, BudgetExceeded
 from core.config import PROMPTS_DIR, STATE_DIR, TOOLS_DIR, load_config, load_json, save_json
@@ -371,6 +371,8 @@ def main(dry_run: bool = False) -> int:
     if not dry_run:
         sync_reviews(backlog)
         usage.reopen_broken(backlog)
+        # Kullanıcı yeni ya da değişmiş araçları agent döngüsüyle dener; notu bu turun bağlamına girer.
+        trial.run_trials(cfg, budget)
     directives = [] if dry_run else fetch_directives(cfg)
     context = build_context(cfg, backlog, directives, budget)
     log.write("council_started", round=round_id, directives=[d["issue"] for d in directives])

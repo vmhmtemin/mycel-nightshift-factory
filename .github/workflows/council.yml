@@ -54,6 +54,16 @@ jobs:
       - name: Install Claude Code (üst kademe Yönetici için)
         run: npm install -g @anthropic-ai/claude-code
 
+      - name: Install agent loop (Kullanıcı'nın araç denemeleri için)
+        # mini-swe-agent hostta çalışır; komutlar internetsiz Docker konteynerinde koşar.
+        # pytest konteynere /deps olarak salt okunur bağlanır. Kurulum başarısız olursa
+        # konsey yine toplanır, deneme turu atlanır.
+        continue-on-error: true
+        run: |
+          pip install -q mini-swe-agent==2.4.6
+          pip install -q --target /tmp/mycel-agent-deps pytest
+          docker pull -q python:3.12-slim
+
       - name: Git identity
         run: |
           git config user.name "mycel-bot"
