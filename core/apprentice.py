@@ -3,6 +3,12 @@
 Döngü: yaz -> testleri çalıştır -> hata varsa hatayı göster ve düzelttir (en fazla N tur).
 Testler geçerse iş Çırak'ındır; geçmezse taslak yerinde bırakılır ve Usta devralır.
 Çırak sadece tools/<slug>/ altına yazabilir; başka yola yazma girişimi yok sayılır.
+
+İki kip var (config apprentice.mode):
+- "agent" (varsayılan): Çırak Claude gibi çalışır. Docker içinde komut çalıştırır, dosya yazar,
+  testleri kendisi koşar, hatayı görüp düzeltir. Depo salt okunur, sadece tools/<slug>/ yazılabilir.
+  Agent kurulu değilse ya da docker yoksa kendiliğinden "json" kipine düşer.
+- "json": eski yol. Model dosyaları JSON olarak döndürür, çekirdek yazar ve testleri koşar.
 """
 
 from __future__ import annotations
@@ -10,7 +16,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from core import builder, log, thinker
+from core import agent, builder, log, thinker
 from core.budget import BudgetExceeded
 from core.config import PROMPTS_DIR, ROOT, TOOLS_DIR
 from core.llm import NvidiaClient, extract_json
@@ -61,8 +67,64 @@ def write_files(slug: str, files: list) -> list[str]:
     return written
 
 
-def run(item: dict, cfg: dict, budget) -> tuple[bool, str]:
+def run(item: dict, cfg: dict, budget, runner=None) -> tuple[bool, str]:
     """Çırak denemesi. (testler_geçti_mi, son test çıktısı) döndürür."""
+    if cfg["apprentice"].get("mode", "agent") == "agent":
+        reason = None if runner else agent.unavailable_reason(cfg)
+        if reason is None:
+            return run_agent(item, cfg, budget, runner or agent.run)
+        log.write("apprentice_mode_fallback", item=item["slug"], reason=reason)
+    return run_json(item, cfg, budget)
+
+
+def clean_tool_dir(slug: str) -> list[str]:
+    """Agent'tan sonra klasörde bağlantı (symlink), dev dosya ve önbellek bırakmaz."""
+    base = TOOLS_DIR / slug
+    removed = []
+    for p in sorted(base.rglob("*"), reverse=True) if base.exists() else []:
+        rel = str(p.relative_to(ROOT))
+        if p.is_symlink() or (p.is_file() and p.stat().st_size > MAX_FILE_BYTES):
+            p.unlink(); removed.append(rel)
+        elif p.is_dir() and p.name in ("__pycache__", ".pytest_cache"):
+            for q in p.rglob("*"):
+                if q.is_file() or q.is_symlink():
+                    q.unlink()
+            for q in sorted(p.rglob("*"), reverse=True):
+                q.rmdir()
+            p.rmdir()
+    if removed:
+        log.write("apprentice_files_removed", item=slug, files=removed[:20])
+    return removed
+
+
+def run_agent(item: dict, cfg: dict, budget, runner) -> tuple[bool, str]:
+    """Agent kipi: tek bir uzun deneme, sonra testler hostta bir kez daha koşulur."""
+    slug = item["slug"]
+    steps = cfg["apprentice"].get("agent_steps", 30)
+    if budget.agent_left() < steps:
+        log.write("apprentice_mode_fallback", item=slug, reason="günlük agent hakkı yetmiyor")
+        return run_json(item, cfg, budget)
+    existing = sorted(current_files(slug))
+    task = agent.prompt(
+        "cirak", slug=slug,
+        item=json.dumps({k: item.get(k) for k in ("slug", "title", "track", "why", "spec")},
+                        ensure_ascii=False, indent=1),
+        plan=thinker.format_plan(item.get("plan")) or "(plan yok, kapsamdan çıkar)",
+        files="\n".join(existing) or "(yok, sıfırdan yaz)",
+        previous=(item.get("apprentice_error") or "(yok)")[-1500:],
+    )
+    res = runner(task, cfg, budget, step_limit=steps, writable=TOOLS_DIR / slug)
+    clean_tool_dir(slug)
+    ok, out = builder.run_tests(slug)
+    log.write("apprentice_agent", item=slug, status=res["status"], steps=res["steps"],
+              seconds=res["seconds"], tests_ok=ok, files=len(current_files(slug)))
+    if not ok and res.get("note"):
+        out = f"Çırak notu: {res['note'][:600]}\n\n{out}"
+    return ok, out
+
+
+def run_json(item: dict, cfg: dict, budget) -> tuple[bool, str]:
+    """JSON kipi: model dosyaları JSON döndürür, çekirdek yazar ve test eder."""
     nvidia = coder_client(cfg, budget)
     if not nvidia.available:
         return False, "NVIDIA_API_KEY yok"
