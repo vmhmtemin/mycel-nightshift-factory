@@ -101,7 +101,7 @@
     "build_minute": 17
   },
   "apprentice": {
-    "_comment": "Çırak: işi önce NVIDIA kod modeliyle dener; testler geçmezse Usta (Claude) devralır.",
+    "_comment": "Çırak: işi önce NVIDIA kod modeliyle dener; testler geçmezse Usta (Claude) devralır. mode 'agent': Docker içinde komut çalıştırarak yazar (agent ayarları 'agent' bölümünde); kurulu değilse 'json' kipine düşer.",
     "tracks": [
       "self"
     ],
@@ -112,7 +112,9 @@
       "nemotron-3.5-super",
       "glm-5-3",
       "minimax-m3.1"
-    ]
+    ],
+    "mode": "agent",
+    "agent_steps": 30
   },
   "agent": {
     "_comment": "Agent döngüsü (mini-swe-agent): roller komut çalıştırıp çıktıyı görerek çalışır. Docker içinde, internetsiz, depo salt okunur. Model çağrıları budget.max_agent_requests_per_day'den düşer.",
