@@ -96,9 +96,9 @@
       12,
       18
     ],
-    "council_minute": 43,
+    "council_minute": 41,
     "build_utc_hour": 0,
-    "build_minute": 17
+    "build_minute": 13
   },
   "apprentice": {
     "_comment": "Çırak: işi önce NVIDIA kod modeliyle dener; testler geçmezse Usta (Claude) devralır. mode 'agent': Docker içinde komut çalıştırarak yazar (agent ayarları 'agent' bölümünde); kurulu değilse 'json' kipine düşer.",

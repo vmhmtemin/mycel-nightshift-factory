@@ -3,7 +3,7 @@ name: Mycel council
 
 on:
   schedule:
-    - cron: "43 */6 * * *"
+    - cron: "41 */6 * * *"   # İstanbul 03:41, 09:41, 15:41, 21:41
   # Olaylar: bir şey olduğu anda konsey toplanır.
   workflow_run:              # Yapım turu bitti
     workflows: ["Mycel build"]
