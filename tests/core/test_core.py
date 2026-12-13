@@ -485,3 +485,19 @@ def test_fallback_retries_once_on_503(monkeypatch):
 
     fb = FallbackClient(Busy(), FakeNvidia([]))
     assert fb.chat("s", "u") == '{"text": "ikinci denemede"}' and fb.provider == "gemini"
+
+
+def test_openrouter_roles_share_free_daily_limit():
+    providers = CFG["providers"]
+    used = {r: p for r, p in CFG["council"]["role_providers"].items()
+            if not r.startswith("_") and providers.get(p, {}).get("key_env") == "OPENROUTER_API_KEY"}
+    assert set(used) == {"kullanici", "supheci"}
+    assert providers[used["kullanici"]]["prefer"][0] != providers[used["supheci"]]["prefer"][0]   # farklı modeller
+    per_day = sum(providers[p]["max_requests_per_run"] for p in used.values()) * CFG["budget"]["max_councils_per_day"]
+    assert per_day <= 50                                        # ücretsiz anahtar: günde 50 istek
+
+
+def test_every_role_provider_exists():
+    for role, name in CFG["council"]["role_providers"].items():
+        if not role.startswith("_"):
+            assert name in CFG["providers"], role

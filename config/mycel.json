@@ -42,7 +42,7 @@
       "kasif": "gemini",
       "tuccar": "groq",
       "kullanici": "openrouter",
-      "supheci": "cerebras"
+      "supheci": "openrouter_supheci"
     },
     "max_new_items_per_council": 2,
     "context_messages": 30,
@@ -131,22 +131,30 @@
       "max_tokens": 3000,
       "max_requests_per_run": 4
     },
-    "cerebras": {
-      "base_url": "https://api.cerebras.ai/v1",
-      "key_env": "CEREBRAS_API_KEY",
-      "model": "qwen-3.8-27b",
-      "max_tokens": 3000,
-      "max_requests_per_run": 4
-    },
     "openrouter": {
       "base_url": "https://openrouter.ai/api/v1",
       "key_env": "OPENROUTER_API_KEY",
       "model": "auto",
       "prefer": [
+        "meta/muse-ember-1.1:free",
         ":free"
       ],
       "max_tokens": 3000,
-      "max_requests_per_run": 3
+      "max_requests_per_run": 3,
+      "_comment": "Ücretsiz katman (13 Ara, anahtar bilgisi): günde 50 ücretsiz istek, bu anahtarı kullanan tüm roller paylaşır. muse-ember 13 Ara denemesinde çalıştı."
+    },
+    "openrouter_supheci": {
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_env": "OPENROUTER_API_KEY",
+      "model": "auto",
+      "prefer": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "google/gemma-4-31b-it:free",
+        ":free"
+      ],
+      "max_tokens": 3000,
+      "max_requests_per_run": 2,
+      "_comment": "Şüpheci için aynı OpenRouter anahtarı, Kullanıcı'dan farklı bir ücretsiz model."
     }
   }
 }
