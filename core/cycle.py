@@ -81,23 +81,34 @@ def success_mail(item: dict, url: str) -> tuple[str, str]:
     return ("Yeni araç: " + item["title"], f"Yazan: {who}\n\n{item.get('why', '')}\n\n{url}")
 
 
+def skip(reason: str, dry_run: bool = False, **fields) -> int:
+    """Yapımın neden atlandığını günlüğe yazar ve kaydı main'e işler (dry-run hariç).
+
+    Önceden bu satırlar sadece runner'da kalıyordu; artık konsey ve panel de görür.
+    """
+    log.write("build_skipped", reason=reason, **fields)
+    if not dry_run:
+        try:
+            commit_state(f"state: yapım atlandı ({reason[:40]})")
+        except subprocess.CalledProcessError as e:
+            print(f"[mycel] atlama kaydı yazılamadı: {(e.stderr or '')[-200:]}")
+    return 0
+
+
 def main(dry_run: bool = False, force: bool = False, manual: bool = False) -> int:
     cfg = load_config()
     budget = Budget(cfg["budget"])
     backlog = Backlog()
 
     if not manual and not force and not budget.build_due():
-        log.write("build_skipped", reason="build_every_n_days dolmadı")
-        return 0
+        return skip("build_every_n_days dolmadı", dry_run)
     item = backlog.next_pending()
     if not item:
-        log.write("build_skipped", reason="backlog boş")
-        return 0
+        return skip("backlog boş", dry_run)
     try:
         budget.start("manual_build" if manual else "build")
     except BudgetExceeded as e:
-        log.write("build_skipped", reason=str(e))
-        return 0
+        return skip(str(e), dry_run)
 
     if dry_run:
         log.write("build_skipped", item=item["slug"], reason="dry-run")

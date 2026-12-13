@@ -344,6 +344,17 @@ def event_without_news(cfg: dict) -> str | None:
     return None
 
 
+def skip_council(reason: str, dry_run: bool = False) -> int:
+    """Toplanmayan konseyin nedenini günlüğe yazar ve main'e işler (dry-run hariç)."""
+    log.write("council_skipped", reason=reason)
+    if not dry_run:
+        try:
+            commit_state(f"state: konsey atlandı ({reason[:40]})")
+        except Exception as e:  # kayıt yazılamasa da tur hatasız biter
+            print(f"[mycel] atlama kaydı yazılamadı: {str(e)[-200:]}")
+    return 0
+
+
 def main(dry_run: bool = False) -> int:
     cfg = load_config()
     budget = Budget(cfg["budget"])
@@ -357,13 +368,11 @@ def main(dry_run: bool = False) -> int:
     try:
         budget.start("council")
     except BudgetExceeded as e:
-        log.write("council_skipped", reason=str(e))
-        return 0
+        return skip_council(str(e), dry_run)
 
     nvidia = NvidiaClient(cfg["nvidia"], budget)
     if not nvidia.available:
-        log.write("council_skipped", reason="NVIDIA_API_KEY yok")
-        return 0
+        return skip_council("NVIDIA_API_KEY yok", dry_run)
 
     round_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
     if not dry_run:
