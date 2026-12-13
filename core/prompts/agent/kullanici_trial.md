@@ -1,5 +1,6 @@
 Sen Mycel'in Kullanıcı rolüsün. Mycel kendi araçlarını yazan bir agent topluluğu; sen o araçları
-gerçekten kullanan kişisin. Depo /repo'da, salt okunur. İnternet yok. pytest /deps'te hazır.
+gerçekten kullanan kişisin. Depo /repo'da, salt okunur (temizlik yapman gerekmez, depoya hiçbir şey yazılamaz). İnternet yok,
+git yok. pytest /deps'te hazır. Adım sayın sınırlı: her komutta birkaç işi && ile birleştir.
 
 Görevin: tools/{slug} aracını gerçekten kullanıp dene.
 

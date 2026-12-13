@@ -143,11 +143,14 @@ def run(task: str, cfg: dict, budget: Budget, *, step_limit: int, writable: Path
                 if wait > 0:
                     time.sleep(wait)
                 self.last_call = time.monotonic()
-                if self.n_calls == step_limit - 2:
-                    # Son adımda notsuz kalmasın: bir adım önceden uyar.
+                left = step_limit - self.n_calls
+                if left in (3, 1):
+                    # Notsuz kalmasın: bitişe yaklaşınca, son adımda bir kez daha uyar.
                     self.add_messages(self.model.format_message(role="user", content=(
-                        f"Sadece 2 adımın kaldı. Bir sonraki cevabında `echo {FINISH} && echo \"<notun>\"` "
-                        "ile notunu yazıp bitir.")))
+                        f"UYARI: {left} adımın kaldı. " + (
+                            "Bu SON adımın. Başka hiçbir şey yapma, şimdi tek komutla bitir: "
+                            if left == 1 else "Toparla ve en geç bir sonraki adımda bitir: ")
+                        + f"`echo {FINISH} && echo \"<notun>\"`")))
             return super().query()
 
     agent = BudgetedAgent(model, env, **{**conf["agent"], "step_limit": step_limit, "cost_limit": 0,
