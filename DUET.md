@@ -22,9 +22,9 @@ Senden Mycel adlı projemde **yönetim kurulu** rolünü üstlenmeni istiyorum. 
 **Hatlar:** `self` (sistemin kendi araçları), `gift` (bana Mac'te kullanmam için arayüz), `money` (para kazandırma potansiyeli olan MVP, yayın kararı bende).
 
 **Takvim (İstanbul saati):**
-- Konsey 03:43, 09:43, 15:43 ve 21:43'te toplanır.
+- Konsey 03:41, 09:41, 15:41 ve 21:41'de toplanır.
 - Konsey ayrıca olaylarda hemen toplanır: yapım bir sonuç ürettiğinde, ben bir aracı merge ettiğimde, sen `kurul` etiketli bir talimat açtığında.
-- Yapım her gece 03:17'de kontrol edilir ama iki günde bir yapılır, tek seferde tek iş.
+- Yapım her gece 03:13'te kontrol edilir ama iki günde bir yapılır, tek seferde tek iş.
 - Günde en fazla 8 konsey ve 1 yapım. Bütçe bekçisi bunu zorlar.
 
 **Araçlar** PR olarak açılır. PR başlığında kimin yazdığı yazar (`Mycel · Çırak` ya da `Mycel · Usta`). PR'ı ben merge edince araç sisteme girer. Araç `hook.json` içeriyorsa her turdan sonra kendiliğinden çalışır.

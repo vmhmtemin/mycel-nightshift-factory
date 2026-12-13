@@ -209,8 +209,8 @@ def test_timing_next_runs_and_manual(monkeypatch):
     t = council.timing(CFG, now)
     assert t["now_istanbul"] == "2026-12-12 23:11"
     assert t["triggered_by"] == "Mehmet elle başlattı"
-    assert t["next_scheduled_council_istanbul"] == "2026-12-13 03:43"
-    assert t["next_build_check_istanbul"] == "2026-12-13 03:17"
+    assert t["next_scheduled_council_istanbul"] == "2026-12-13 03:41"
+    assert t["next_build_check_istanbul"] == "2026-12-13 03:13"
 
 
 # --- hook'lar ------------------------------------------------------------
@@ -367,7 +367,7 @@ def test_next_build_respects_interval(tmp_path):
     b.state["last_build"] = "2026-12-12"
     now = datetime(2026, 12, 12, 22, 0, tzinfo=timezone.utc)  # İstanbul 13 Aralık 01:00
     nb = council.next_build(CFG, b, bl, now)
-    assert nb["when_istanbul"] == "2026-12-14 03:17"            # bu gece değil, 2 gün sonra
+    assert nb["when_istanbul"] == "2026-12-14 03:13"            # bu gece değil, 2 gün sonra
     assert nb["item"] == "hata-ozeti" and nb["who"].startswith("Çırak")
 
 

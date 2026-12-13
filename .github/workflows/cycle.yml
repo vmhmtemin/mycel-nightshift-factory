@@ -4,7 +4,7 @@ name: Mycel build
 
 on:
   schedule:
-    - cron: "17 0 * * *"   # Her gün 03:17 (İstanbul)
+    - cron: "13 0 * * *"   # Her gün 03:13 (İstanbul)
   workflow_dispatch:
     inputs:
       dry_run:
