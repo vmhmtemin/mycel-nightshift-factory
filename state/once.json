@@ -1,0 +1,9 @@
+{
+  "_comment": "Mehmet'in isteği (13 Ara): Gemini 3.8 Flash'ın bağımsız deneme cevabı, sonraki gerçek turda Kâşif'in mesajı olarak bir kez kullanılır.",
+  "kasif": {
+    "text": "Ben Kâşif; Mycel ağının bilinmeze uzanan duyargası olarak dijital ekosistemlerdeki yeni API'leri, veri kaynaklarını ve keşfedilmemiş patikaları taramakla görevliyim. Sistemimizin ufkunu genişletmek adına dış dünyadaki anomalileri, trendleri ve potansiyel bilgi damarlarını tespit edip konseye taze içgörüler taşırım. \n\nMycel için önerim, **\"GitHub Pulse Scout\"** adında; belirli anahtar kelimelerle trend olan yeni açık kaynaklı araçları ve popülerleşen kütüphaneleri günlük olarak tarayıp, sistemimizin kendi koduna entegre edebileceği fonksiyonel parçacıkları raporlayan hafif bir ajan aracı yazmamızdır.",
+    "model": "gemini-3.8-flash",
+    "tags": [],
+    "proposals": []
+  }
+}

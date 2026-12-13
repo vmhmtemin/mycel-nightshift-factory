@@ -28,6 +28,9 @@ from core.gitops import commit_state, gh, gh_json
 from core.llm import NvidiaClient, extract_json, role_client
 
 BOARD_DIR = STATE_DIR / "board"
+# Tek seferlik hazır mesajlar: {"kasif": {"text": ..., "tags": [], "proposals": []}}.
+# Sonraki gerçek turda o rol model çağırmadan bu mesajı kullanır, dosya sonra silinir.
+ONCE_PATH = STATE_DIR / "once.json"
 ROLE_NAMES = {
     "kasif": "Kâşif", "tuccar": "Tüccar", "kullanici": "Kullanıcı",
     "supheci": "Şüpheci", "yonetici": "Yönetici", "dusunur": "Düşünür",
@@ -231,6 +234,20 @@ def speak(nvidia: NvidiaClient, role: str, context: dict, so_far: list[dict],
     }
 
 
+def canned_message(role: str, data: dict) -> dict:
+    """Tek seferlik hazır mesajı konsey mesajı biçimine çevirir (model çağrılmaz)."""
+    return {
+        "role": role,
+        "name": ROLE_NAMES[role],
+        "model": data.get("model"),
+        "provider": "tek-seferlik",
+        "time": log.now_iso(),
+        "text": str(data.get("text", ""))[:800],
+        "tags": [t for t in data.get("tags", []) if isinstance(t, str)],
+        "proposals": [p for p in data.get("proposals", []) if isinstance(p, dict)][:2],
+    }
+
+
 def manager_prompt(cfg: dict) -> str:
     return (PROMPTS_DIR / "roles" / "yonetici.md").read_text(encoding="utf-8").replace(
         "{{max_items}}", str(cfg["council"]["max_new_items_per_council"])
@@ -356,8 +373,14 @@ def main(dry_run: bool = False) -> int:
     log.write("council_started", round=round_id, directives=[d["issue"] for d in directives])
 
     messages: list[dict] = []
+    # Dry-run tek seferlik mesajları tüketmez.
+    once = {} if dry_run else load_json(ONCE_PATH, {})
     try:
         for role in cfg["council"]["roles"]:
+            if isinstance(once.get(role), dict):
+                messages.append(canned_message(role, once[role]))
+                log.write("once_used", round=round_id, role=role)
+                continue
             temp = cfg["council"].get("temperatures", {}).get(role)
             client = role_client(cfg, role, nvidia, budget)
             messages.append(speak(client, role, context, messages, temp))
@@ -423,6 +446,9 @@ def main(dry_run: bool = False) -> int:
         "decision": {**decision, "added": added},
     })
     log.write("council_done", round=round_id, added=added, by=decision["by"], model=nvidia._model)
+
+    if once and ONCE_PATH.exists():
+        ONCE_PATH.unlink()  # tek seferlikti: commit_state silinmeyi de yazar
 
     hooks.run_hooks("council")
     if not dry_run:
