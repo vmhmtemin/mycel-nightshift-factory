@@ -501,3 +501,26 @@ def test_every_role_provider_exists():
     for role, name in CFG["council"]["role_providers"].items():
         if not role.startswith("_"):
             assert name in CFG["providers"], role
+
+
+def test_build_skip_is_logged_and_committed(tmp_path, monkeypatch):
+    from core import cycle
+    path = tmp_path / "log.jsonl"
+    monkeypatch.setattr(log, "LOG_PATH", path)
+    commits = []
+    monkeypatch.setattr(cycle, "commit_state", lambda msg: commits.append(msg))
+    assert cycle.skip("backlog boş") == 0
+    assert log.tail(1, path)[0]["event"] == "build_skipped"
+    assert commits and "atlandı" in commits[0]
+    cycle.skip("dry-run", dry_run=True)
+    assert len(commits) == 1                                    # dry-run commit atmaz
+
+
+def test_council_skip_is_logged_and_committed(tmp_path, monkeypatch):
+    path = tmp_path / "log.jsonl"
+    monkeypatch.setattr(log, "LOG_PATH", path)
+    commits = []
+    monkeypatch.setattr(council, "commit_state", lambda msg: commits.append(msg))
+    assert council.skip_council("Günlük council limiti doldu (8).") == 0
+    assert log.tail(1, path)[0]["event"] == "council_skipped"
+    assert len(commits) == 1
