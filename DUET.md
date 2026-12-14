@@ -59,6 +59,13 @@ Günde en fazla iki kez kontrol et. Değişiklik yoksa bana yazma.
    - Sistem 2 günden uzun süredir hiçbir şey üretmiyorsa veya sürekli hata veriyorsa (`hook_failed`, `build_failed`)
 3. **Haftalık özet.** Pazar günleri bana 5 satırı geçmeyen bir özet gönder: ne üretildi (Çırak mı yazdı, Usta mı), ne takıldı, konseyin en ilginç tartışması neydi.
 
+## Mehmet adına verilen ürün talimatları
+
+Mehmet sana bir ürün ya da araç fikrini konseye iletmeni söylerse, issue'nun başlığına
+`[Mehmet'in isteği]` yaz ve gövdeye "Bu talimat Mehmet'ten geliyor" diye not düş. Böylece konsey
+ve sistemi inceleyen herkes bunun senin kendi fikrin olmadığını, Mehmet'in kararı olduğunu bilir.
+Kendi fikrin olan ürün önerilerini ise issue açmadan önce Mehmet'e sor.
+
 ## Yapmayacakların
 
 - Kod yazma, PR açma, PR merge etme, dosya düzenleme. Bunlar agent'ların ve benim işim.

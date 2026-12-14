@@ -21,11 +21,37 @@ SAFE_ENV_KEYS = ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "TERM", "USER", "SH
                  "PYTHONPATH", "PYTHONIOENCODING", "CI", "GITHUB_EVENT_NAME")
 
 
-def safe_env(extra: dict[str, str] | None = None) -> dict[str, str]:
-    """Anahtarsız ortam. extra ile sadece gerçekten gereken tek bir şey eklenir."""
+NETGUARD_DIR = Path(__file__).resolve().parent / "netguard"
+
+
+def safe_env(extra: dict[str, str] | None = None,
+             net_allow: list[str] | None = None) -> dict[str, str]:
+    """Anahtarsız ortam. extra ile sadece gerçekten gereken tek bir şey eklenir.
+
+    net_allow verilirse ağ bekçisi devreye girer: [] = hiç ağ yok, ["api.github.com"] = sadece o.
+    None ise bekçi takılmaz (Claude Code gibi ağa ihtiyacı olan çekirdek süreçleri için).
+    """
     env = {k: os.environ[k] for k in SAFE_ENV_KEYS if k in os.environ}
     env.update(extra or {})
+    if net_allow is not None:
+        env["PYTHONPATH"] = os.pathsep.join(
+            [str(NETGUARD_DIR)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else []))
+        env["MYCEL_NET_ALLOW"] = ",".join(net_allow)
     return env
+
+
+def network_grant(cfg: dict, tool: str, requested: list | None) -> list[str]:
+    """Bir hook'un gerçekten erişebileceği adresler.
+
+    Araç hook.json'da "network" ile adres İSTER; izni çekirdek verir: config/mycel.json içindeki
+    "hook_network" listesi (sadece Mehmet değiştirebilir). Etkin izin ikisinin kesişimidir.
+    """
+    granted = set(cfg.get("hook_network", {}).get(tool, []))
+    wanted = {str(h).strip().lower() for h in (requested or []) if str(h).strip()}
+    denied = wanted - granted
+    if denied:
+        log.write("network_denied", tool=tool, hosts=sorted(denied))
+    return sorted(wanted & granted)
 
 
 def protected_files() -> list[Path]:

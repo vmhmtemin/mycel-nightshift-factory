@@ -61,7 +61,8 @@ def run_tests(slug: str) -> tuple[bool, str]:
         try:
             proc = subprocess.run(
                 ["python", "-m", "pytest", str(tests), "-q", "-p", "no:cacheprovider"],
-                cwd=ROOT, capture_output=True, text=True, timeout=600, env=sandbox.safe_env(),
+                cwd=ROOT, capture_output=True, text=True, timeout=600,
+                env=sandbox.safe_env(net_allow=[]),  # testler her zaman ağsız
             )
         except subprocess.TimeoutExpired:
             return False, "Testler 10 dakikada bitmedi."

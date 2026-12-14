@@ -8,7 +8,11 @@ Proje kuralları:
 - Her araçta README.md ve tests/test_*.py (ağsız pytest) olur.
 - Araç her turdan sonra kendiliğinden çalışmalıysa tools/<slug>/hook.json eklenir
   ({"after": ["council", "build"], "run": ["python", "tools/<slug>/x.py"]}); hook 2 dakikada biter,
-  ağ kullanmaz, sadece state/ okur ve state/ veya docs/ altına yazar.
+  python ile çalışır, sadece state/ okur ve state/ veya docs/ altına yazar.
+- Ağ: varsayılan olarak yok. İstisna: config/mycel.json 'hook_network' listesinde izni olan
+  araçların hook'u, hook.json'daki "network": ["alan.adı"] adreslerine anonim (anahtarsız)
+  bağlanabilir. Testler her zaman ağsızdır: ağ çağrısını ayrı bir fonksiyona koy, testte
+  sahte veriyle değiştir. Token/anahtar okuma, isteme ya da dosyaya yazma yok.
 - Hatlar: self (Mycel'in kendi aracı), gift (Mehmet'in Mac'inde çalışan tek dosyalık arayüz veya
   komut satırı aracı), money (yayınlanmayan MVP).
 - Usta tek seferde en fazla 15 tur çalışır: plan küçük ve net olmalı.

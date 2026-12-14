@@ -224,7 +224,7 @@ def test_hooks_load_and_run(tmp_path, monkeypatch):
     other = tmp_path / "c"; other.mkdir()
     (other / "hook.json").write_text('{"after": ["build"], "run": ["python", "-c", "pass"]}')
     monkeypatch.setattr(hooks, "TOOLS_DIR", tmp_path)
-    assert [t for t, _ in hooks.load_hooks("council")] == ["a", "b"]
+    assert [t for t, _, _ in hooks.load_hooks("council")] == ["a", "b"]
     assert hooks.run_hooks("council") == ["a"]
     assert [e["event"] for e in log.tail(5)] == ["hook_failed"]
 
@@ -524,3 +524,54 @@ def test_council_skip_is_logged_and_committed(tmp_path, monkeypatch):
     assert council.skip_council("Günlük council limiti doldu (8).") == 0
     assert log.tail(1, path)[0]["event"] == "council_skipped"
     assert len(commits) == 1
+
+
+# --- ağ bekçisi ve dar ağ istisnası ---------------------------------------
+
+def _probe(env, host):
+    """Alt süreçte host'u çözümlemeyi dener; bekçi engellerse 'ENGEL' yazar."""
+    import subprocess, sys
+    code = ("import socket\ntry:\n    socket.getaddrinfo(%r, 443)\n    print('ACIK')\n"
+            "except OSError as e:\n    print('ENGEL' if 'Mycel' in str(e) else 'DNS')") % host
+    return subprocess.run([sys.executable, "-c", code], env=env,
+                          capture_output=True, text=True).stdout.strip()
+
+
+def test_netguard_blocks_unlisted_hosts():
+    from core import sandbox
+    env = sandbox.safe_env(net_allow=["api.github.com"])
+    assert _probe(env, "evil.example.com") == "ENGEL"
+    assert _probe(env, "api.github.com") in ("ACIK", "DNS")   # bekçi geçirir (DNS ortama bağlı)
+    assert _probe(sandbox.safe_env(net_allow=[]), "api.github.com") == "ENGEL"
+
+
+def test_network_grant_needs_config_permission():
+    from core import sandbox
+    cfg = {"hook_network": {"github-pulse-scout": ["api.github.com"]}}
+    assert sandbox.network_grant(cfg, "github-pulse-scout", ["api.github.com"]) == ["api.github.com"]
+    # İzni olmayan araç kendine izin veremez; izinli araç da listede olmayan adresi alamaz.
+    assert sandbox.network_grant(cfg, "baska-arac", ["api.github.com"]) == []
+    assert sandbox.network_grant(cfg, "github-pulse-scout", ["evil.example.com"]) == []
+    assert [e["event"] for e in log.tail(2)] == ["network_denied", "network_denied"]
+
+
+def test_hook_must_be_python(tmp_path, monkeypatch):
+    from core import hooks
+    t = tmp_path / "kabuk"; t.mkdir()
+    (t / "hook.json").write_text('{"after": ["council"], "run": ["curl", "http://x"]}')
+    monkeypatch.setattr(hooks, "TOOLS_DIR", tmp_path)
+    assert hooks.load_hooks("council") == []
+    assert log.tail(1)[0]["event"] == "hook_invalid"
+
+
+def test_tests_run_without_network(tmp_path, monkeypatch):
+    from core import builder
+    tdir = tmp_path / "tools" / "x" / "tests"; tdir.mkdir(parents=True)
+    (tdir / "test_net.py").write_text(
+        "import socket, pytest\n"
+        "def test_no_net():\n"
+        "    with pytest.raises(OSError, match='Mycel'):\n"
+        "        socket.getaddrinfo('api.github.com', 443)\n")
+    monkeypatch.setattr(builder, "TOOLS_DIR", tmp_path / "tools")
+    ok, out = builder.run_tests("x")
+    assert ok, out
