@@ -96,8 +96,8 @@
     "spec": "state/backlog.json içindeki rejected/cancelled işleri slug, başlık, ret notu ve tarihle indeksler. Yeni bir öneri verildiğinde yalnızca slug veya başlık benzerliğiyle değil, ret notundaki gerekçe ve spec metni ile de (anahtar kelime örtüşmesi) eşleştirir; eşleşirse eski ret gerekçesini gösterir, böylece yasaklı fikir yeni isimle geri gelemez. Salt okunur çalışır: yalnızca state/ dosyalarını okur, core/, config/ ve .github/ dosyalarına dokunmaz. Ağ kullanmaz, standart kütüphane yeterlidir. README ve ağsız pytest testleri (aynı slug, farklı slug aynı gerekçe, eşleşme yok durumları) içerir.",
     "priority": 4,
     "track": "self",
-    "status": "pending",
-    "attempts": 0,
+    "status": "done",
+    "attempts": 1,
     "source": "council:20261212-2216",
     "plan": {
       "approach": "Tek bir Python dosyasıyla state/backlog.json içindeki rejected/cancelled kayıtlarını normalize edip, yeni önerinin slug, başlık, ret notu ve spec metni ile karşılaştıran basit bir anahtar kelime eşleştirme fonksiyonu yazacağım. Eşleşme bulunduğunda ret gerekçesini ve kayıt bilgilerini döndürecek; dosya sistemine yazmayacağı için hook gerekmeyecek. Var olan log-panel aracı yalnızca okuma yapıyor, bu nedenle onu değiştirmeden veya kopyalamadan aynı state/backlog.json biçimini okuyan bağımsız bir araç oluşturacağım.",
@@ -126,7 +126,10 @@
       "risks": "state/backlog.json kayıtlarının alan adları projede farklıysa yükleyicinin gerçek biçimine uyum sağlamak gerekir; eşleştirme eşiği çok gevşekse ilgisiz önerileri eşleştirebilir.",
       "summary": "Reddedilen ve iptal edilen işleri gerekçe ve spec anahtar kelimeleriyle eşleştirerek, benzer bir fikir yeniden önerildiğinde eski ret gerekçesini hatırlatan salt okunur bir karar hafızası aracı hazırlanacak.",
       "model": "minimaxai/minimax-m3.1-flash"
-    }
+    },
+    "apprentice_error": "Çırak notu: (bitirmeden durdu, son düşüncesi) THOUGHT: Board dosyalarında önerilerin nasıl saklandığını görmek istiyorum; hook ekleyip eklemeye karar vereceğim (araç yalnızca okuyup stdout'a yazmalı).\n\ntools/decision-memory/tests altında test yok.",
+    "built_by": "usta",
+    "pr": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/20"
   },
   {
     "slug": "quota-panel",

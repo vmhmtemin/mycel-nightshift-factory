@@ -22,6 +22,7 @@ Sadece merge edilmiş araçlar çalışır; hook 2 dakikada bitmeli ve `python` 
   araçların hook'u, hook.json'daki "network": ["alan.adı"] adreslerine anonim (anahtarsız)
   bağlanabilir. Testler her zaman ağsızdır: ağ çağrısını ayrı bir fonksiyona koy, testte
   sahte veriyle değiştir. Token/anahtar okuma, isteme ya da dosyaya yazma yok.
+  Şu an izinli tek araç: `github-pulse-scout` → `api.github.com` (token yok, günde en fazla bir kez).
 
 ## Her araçta olması gerekenler
 - `README.md`: ne yapar, nasıl çalışır (kısa)

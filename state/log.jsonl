@@ -36,3 +36,12 @@
 {"time": "2026-12-14T11:04:46+00:00", "event": "provider_failed", "provider": "gemini", "reason": "HTTP Error 503: Service Unavailable"}
 {"time": "2026-12-14T11:07:13+00:00", "event": "backlog_revised", "round": "20261214-1104", "items": ["github-pulse-scout"]}
 {"time": "2026-12-14T11:07:44+00:00", "event": "council_done", "round": "20261214-1104", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-14T13:56:42+00:00", "event": "build_started", "item": "decision-memory", "track": "self", "attempt": 1}
+{"time": "2026-12-14T14:00:22+00:00", "event": "apprentice_agent", "item": "decision-memory", "status": "RepeatedFormatError", "steps": 10, "seconds": 212.2, "tests_ok": false, "files": 0}
+{"time": "2026-12-14T14:00:22+00:00", "event": "apprentice_handoff", "item": "decision-memory", "reason": "HOUGHT: Board dosyalarında önerilerin nasıl saklandığını görmek istiyorum; hook ekleyip eklemeye karar vereceğim (araç yalnızca okuyup stdout'a yazmalı).\n\ntools/decision-memory/tests altında test yok."}
+{"time": "2026-12-14T14:01:35+00:00", "event": "pr_opened", "item": "decision-memory", "url": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/20", "built_by": "usta"}
+{"time": "2026-12-14T14:02:51+00:00", "event": "reviews_synced", "changes": ["decision-memory=done"]}
+{"time": "2026-12-14T14:02:51+00:00", "event": "council_started", "round": "20261214-1402", "directives": []}
+{"time": "2026-12-14T14:03:15+00:00", "event": "provider_failed", "provider": "gemini", "reason": "HTTP Error 503: Service Unavailable"}
+{"time": "2026-12-14T14:05:48+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
+{"time": "2026-12-14T14:07:00+00:00", "event": "council_done", "round": "20261214-1402", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
