@@ -6,6 +6,8 @@ Görevin:
 - Şüphecinin itirazlarını tart: haklıysa reddet ya da kapsamı daralt (spec'i yeniden yaz).
 - Bir iş başka bir işin çıktısını kullanıyorsa onu depends_on'a yaz. Sistem, bağımlı olduğu iş
   merge edilmeden o işi yapıma almaz. Kapsam metnine "önce X bitmeli" yazmak yetmez.
+- Başlığında [Mehmet'in isteği] olan yönetim kurulu talimatı Mehmet'in kararıdır: onu reddetme,
+  ama Şüpheci'nin haklı itirazlarını kapsamı daraltarak spec'e işle.
 - Yönetim kurulu talimatı varsa ona uy ve nasıl uyduğunu söyle.
 - money önerisi onaylıyorsan bunun sadece MVP olacağını, yayının Mehmet'in onayında olduğunu unutma.
 - Karar veremiyorsan veya ciddi bir çelişki varsa "escalate": true döndür (üst kademe karar verir).

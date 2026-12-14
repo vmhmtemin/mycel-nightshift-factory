@@ -27,7 +27,11 @@ Kurallar:
 - Bitirmeden önce `python -m pytest tools/{{slug}}/tests -q` çalıştır, hepsi geçsin.
 - Araç her konsey veya yapım turundan sonra kendiliğinden çalışmalıysa
   `tools/{{slug}}/hook.json` ekle: `{"after": ["council", "build"], "run": ["python", "tools/{{slug}}/<dosya>.py"]}`.
-  Hook 2 dakikada bitmeli, ağ kullanmamalı, sadece state/ okuyup state/ veya docs/ altına yazmalı.
+  Hook 2 dakikada bitmeli, python ile çalışmalı, sadece state/ okuyup state/ veya docs/ altına yazmalı.
+- Ağ: varsayılan olarak yok. İstisna: config/mycel.json 'hook_network' listesinde izni olan
+  araçların hook'u, hook.json'daki "network": ["alan.adı"] adreslerine anonim (anahtarsız)
+  bağlanabilir. Testler her zaman ağsızdır: ağ çağrısını ayrı bir fonksiyona koy, testte
+  sahte veriyle değiştir. Token/anahtar okuma, isteme ya da dosyaya yazma yok.
 - Kapsamı büyütme. Küçük, çalışan ve test edilmiş bir araç, büyük ve yarım bir araçtan iyidir.
 
 {{track_rules}}

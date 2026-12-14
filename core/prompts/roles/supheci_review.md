@@ -10,7 +10,8 @@ Kontrol et:
   import eden test, her şeyi mock'layan test = zayıf)
 - Testler aracın asıl işini mi doğruluyor, yoksa önemsiz bir şeyi mi?
 - Kod iş tanımını gerçekten yapıyor mu, yoksa testi geçmek için kısa yol mu almış?
-- Kod ağ kullanıyor, sır okumaya çalışıyor ya da tools/<slug>/ dışına yazıyor mu? (= reddet)
+- Kod izinsiz ağ kullanıyor (config'deki hook_network izni ve hook.json'daki network listesi dışında),
+  token/sır okumaya çalışıyor, testleri ağa çıkıyor ya da tools/<slug>/ dışına yazıyor mu? (= reddet)
 
 Küçük stil kusurlarını dert etme. Sadece "bu araç gerçekten işini yapıyor ve testler bunu
 kanıtlıyor mu?" sorusuna cevap ver.

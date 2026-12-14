@@ -17,8 +17,12 @@ Her işin bir hattı var: `self` (Mycel'in kendi aracı), `gift` (Mehmet'e Mac a
 ## Hook'lar
 Bir araç her turdan sonra kendiliğinden çalışmalıysa `tools/<slug>/hook.json` ekler:
 `{"after": ["council", "build"], "run": ["python", "tools/<slug>/x.py"]}`.
-Sadece merge edilmiş araçlar çalışır; hook 2 dakikada bitmeli, ağ kullanmamalı.
-İstisna: `github-pulse-scout` hook'u token olmadan, günde en fazla bir kez GitHub arama API'sine çıkabilir.
+Sadece merge edilmiş araçlar çalışır; hook 2 dakikada bitmeli ve `python` ile çalışmalı.
+- Ağ: varsayılan olarak yok. İstisna: config/mycel.json 'hook_network' listesinde izni olan
+  araçların hook'u, hook.json'daki "network": ["alan.adı"] adreslerine anonim (anahtarsız)
+  bağlanabilir. Testler her zaman ağsızdır: ağ çağrısını ayrı bir fonksiyona koy, testte
+  sahte veriyle değiştir. Token/anahtar okuma, isteme ya da dosyaya yazma yok.
+  Şu an izinli tek araç: `github-pulse-scout` → `api.github.com` (token yok, günde en fazla bir kez).
 
 ## Her araçta olması gerekenler
 - `README.md`: ne yapar, nasıl çalışır (kısa)
