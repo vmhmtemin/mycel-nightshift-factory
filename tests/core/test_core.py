@@ -524,3 +524,26 @@ def test_council_skip_is_logged_and_committed(tmp_path, monkeypatch):
     assert council.skip_council("Günlük council limiti doldu (8).") == 0
     assert log.tail(1, path)[0]["event"] == "council_skipped"
     assert len(commits) == 1
+
+
+# --- harici zamanlayıcı -------------------------------------------------
+
+def test_external_scheduler_counts_as_scheduled(monkeypatch):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    monkeypatch.setenv("MYCEL_SCHEDULED", "true")
+    assert council.trigger_kind() == "schedule"
+    assert council.timing(CFG)["triggered_by"] == "planlı tur"
+    monkeypatch.setenv("MYCEL_SCHEDULED", "false")
+    assert council.timing(CFG)["triggered_by"] == "Mehmet elle başlattı"
+
+
+def test_scheduled_duplicate_is_skipped(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    monkeypatch.setattr(council, "BOARD_DIR", tmp_path)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    recent = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
+    (tmp_path / f"{recent}.json").write_text("{}")
+    assert "30 dakika" in council.event_without_news(CFG)
+    (tmp_path / f"{recent}.json").unlink()
+    (tmp_path / "20200101-0000.json").write_text("{}")
+    assert council.event_without_news(CFG) is None

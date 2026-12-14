@@ -15,6 +15,10 @@ on:
     types: [opened, labeled]
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: "Harici zamanlayıcı (cron-job.org) tetikledi; planlı tur say"
+        type: boolean
+        default: false
       dry_run:
         description: "Duet talimatları, Claude üst kademesi ve commit adımlarını atla"
         type: boolean
@@ -72,6 +76,7 @@ jobs:
       - name: Duet etiketleri
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MYCEL_SCHEDULED: ${{ inputs.scheduled }}
         run: |
           gh label create kurul --color 5319e7 --description "Duet (yönetim kurulu) talimatı" --force || true
           gh label create kurul-okundu --color c5def5 --description "Konsey talimatı okudu" --force || true
