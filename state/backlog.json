@@ -96,7 +96,7 @@
     "spec": "state/backlog.json içindeki rejected/cancelled işleri slug, başlık, ret notu ve tarihle indeksler. Yeni bir öneri verildiğinde yalnızca slug veya başlık benzerliğiyle değil, ret notundaki gerekçe ve spec metni ile de (anahtar kelime örtüşmesi) eşleştirir; eşleşirse eski ret gerekçesini gösterir, böylece yasaklı fikir yeni isimle geri gelemez. Salt okunur çalışır: yalnızca state/ dosyalarını okur, core/, config/ ve .github/ dosyalarına dokunmaz. Ağ kullanmaz, standart kütüphane yeterlidir. README ve ağsız pytest testleri (aynı slug, farklı slug aynı gerekçe, eşleşme yok durumları) içerir.",
     "priority": 4,
     "track": "self",
-    "status": "in_review",
+    "status": "done",
     "attempts": 1,
     "source": "council:20261212-2216",
     "plan": {
