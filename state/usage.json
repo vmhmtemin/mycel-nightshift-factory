@@ -1,0 +1,63 @@
+{
+  "tools": {
+    "log-panel": {
+      "runs": [
+        {
+          "time": "2026-12-14T08:18:40+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        }
+      ],
+      "fail_streak": 0,
+      "last_ok": "2026-12-14T08:18:40+00:00",
+      "trial": {
+        "hash": "475d1c6fcc85591c",
+        "time": "2026-12-14T08:24:46+00:00",
+        "status": "Submitted",
+        "steps": 15,
+        "seconds": 210.0,
+        "note": "ÇALIŞIYOR\nREADME ve build.py okudum: state/log.jsonl, backlog.json, board/*.json okunup tek dosya docs/index.html üretiliyor.\nGerçek veriyle çalıştırdım; çıktıları /tmp/lp/index.html ve /tmp/clirepo/docs/index.html altına yazdım, depoya yazmadım.\nSayfada 9 tur, 38 mesaj, 7 backlog satırı, 2 pr_opened var; dış kaynak/script yok, HTML kaçışı çalışıyor.\nTestler: python -m pytest -q tools/log-panel -> 4 passed.\nKenar durumlar: boş/olmayan state, bozuk JSONL satırı, bozuk JSON, olmayan dosya, XSS denendi; hepsi beklendiği gibi.\nEksik 1: log.jsonl bozuk UTF-8 veya dizinse UnicodeDecodeError/IsADirectoryError ile build çöküyor.\nEksik 2: backlog öğesi/board mesajı dict değilse AttributeError; apprentice_handoff (503) ve tool_trial olayları hiç gösterilmiyor.",
+        "commands": [
+          "cat -n /repo/tools/log-panel/build.py && echo \"=== hook.json ===\" && cat /repo/tools/log-panel/hook.json && echo \"=== te",
+          "cat -n /repo/tools/log-panel/tests/test_build.py && echo \"=== state tree ===\" && find /repo/state -type f | head -50 && ",
+          "echo \"=== log.jsonl ===\" && cat /repo/state/log.jsonl && echo \"=== backlog.json ===\" && cat /repo/state/backlog.json && ",
+          "cd /repo && python3 -c \"import sys; print(sys.version)\" && python3 -c \"import pytest; print('pytest', pytest.__version__",
+          "cd /repo && echo \"=== diff (tmp vs repo docs) ===\" && diff -q /tmp/lp/index.html /repo/docs/index.html && echo \"AYNI\" ; ",
+          "cd /repo && diff <(fold -w 120 /tmp/lp/index.html) <(fold -w 120 /repo/docs/index.html) | head -30 ; echo \"=== kisa ozet",
+          "cd /repo && python -m pytest -q tools/log-panel 2>&1 | tail -20",
+          "cd /tmp && cat > /tmp/edge.py <<'EOF'\nimport json, pathlib, sys, traceback\nsys.path.insert(0, \"/repo/tools/log-panel\")\ni",
+          "cd /tmp && cat > /tmp/edge2.py <<'EOF'\nimport json, pathlib, sys, collections\nsys.path.insert(0, \"/repo/tools/log-panel\"",
+          "cd /tmp && rm -rf /tmp/clirepo && mkdir -p /tmp/clirepo/tools/log-panel && cp /repo/tools/log-panel/build.py /tmp/clirep",
+          "cd /repo && echo \"=== depoda yazilmis dosya var mi (son 30 dk) ===\" && find /repo -newermt '-30 minutes' -type f -not -p",
+          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo 'ÇALIŞIYOR\nREADME ve build.py okudum: state/log.jsonl, backlog.json, "
+        ]
+      }
+    },
+    "failure-digest": {
+      "runs": [],
+      "fail_streak": 0,
+      "trial": {
+        "hash": "029c97289f71cc47",
+        "time": "2026-12-14T08:21:16+00:00",
+        "status": "Submitted",
+        "steps": 10,
+        "seconds": 152.9,
+        "note": "KISMEN\nstate/log.jsonl üzerinde gerçek veriyle çalıştı; markdown rapor üretti (handoff ve sahiplik bölümleri dolu).\npython -m pytest -q tools/failure-digest → 5 passed; boş dosya ve bozuk satırlar (4 bozuk) sorunsuz işlendi.\nOlmayan dosya ve dizin yolunda ham traceback (FileNotFoundError/IsADirectoryError); varsayılan yol CWD'ye bağlı.\nEKSİK: built_by eşlemesi hatalı — core 'cirak'/'usta' yazıyor, araç 'apprentice'/'master' tanıyor; gerçek logda sahiplik hep 'bilinmiyor'.\nEKSİK: sahiplik apprentice_handoff kayıtlarından türetilmiyor, sadece pr_opened okunuyor (spec gereği).\nEKSİK: 'son tarih' string karşılaştırması — '2026-01-9' son diye raporlanıyor.\nREADME 'log'da built_by yazılmıyor' diyor ama log'da built_by:'usta' var; depoya hiçbir yazma yapılmadı.",
+        "commands": [
+          "ls -la /repo && echo \"---\" && find /repo/tools/failure-digest -type f | head -50 && echo \"---\" && cat /repo/tools/failur",
+          "cat -n /repo/tools/failure-digest/failure_digest.py && echo \"=== TESTS ===\" && cat -n /repo/tools/failure-digest/tests/t",
+          "cat /repo/state/log.jsonl && echo \"=== RUN ===\" && cd /repo && python tools/failure-digest/failure_digest.py state/log.j",
+          "cd /repo && grep -rn \"built_by\" --include=*.py --include=*.md --include=*.json . | grep -v \"^./.git/\" | head -40 && echo",
+          "cd /repo && python -m pytest -q tools/failure-digest; echo \"EXIT=$?\"; echo \"=== cycle.py ilgili kısım ===\"; sed -n '130,",
+          "cd /tmp && : > edge_empty.jsonl && cat <<'EOF' > edge_mixed.jsonl\n{bozuk satir\n[1,2]\n\"abc\"\n123\n\n{\"event\":\"build_failed\",",
+          "cd /tmp && cat <<'EOF' > edge_handoff.jsonl\n{\"event\":\"apprentice_handoff\",\"item\":\"devredilen\",\"reason\":\"503\",\"time\":\"202",
+          "cd /tmp && echo \"--- TAM TARIH CIKTISI ---\" && python /repo/tools/failure-digest/failure_digest.py edge_dates.jsonl && e",
+          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"KISMEN\nstate/log.jsonl üzerinde gerçek veriyle çalıştı; markdown rap"
+        ]
+      }
+    }
+  }
+}

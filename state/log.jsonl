@@ -24,3 +24,8 @@
 {"time": "2026-12-12T22:41:36+00:00", "event": "reviews_synced", "changes": ["failure-digest=done"]}
 {"time": "2026-12-12T22:41:38+00:00", "event": "council_started", "round": "20261212-2241", "directives": []}
 {"time": "2026-12-12T22:41:52+00:00", "event": "council_done", "round": "20261212-2241", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-14T08:18:11+00:00", "event": "council_started", "round": "20261214-0818", "directives": []}
+{"time": "2026-12-14T08:18:11+00:00", "event": "once_used", "round": "20261214-0818", "role": "kasif"}
+{"time": "2026-12-14T08:18:40+00:00", "event": "council_done", "round": "20261214-0818", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-14T08:21:16+00:00", "event": "tool_trial", "item": "failure-digest", "status": "Submitted", "steps": 10, "seconds": 152.9}
+{"time": "2026-12-14T08:24:46+00:00", "event": "tool_trial", "item": "log-panel", "status": "Submitted", "steps": 15, "seconds": 210.0}
