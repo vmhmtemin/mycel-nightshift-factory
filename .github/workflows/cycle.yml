@@ -7,6 +7,10 @@ on:
     - cron: "13 0 * * *"   # Her gün 03:13 (İstanbul)
   workflow_dispatch:
     inputs:
+      scheduled:
+        description: "Harici zamanlayıcı (cron-job.org) tetikledi; planlı tur say"
+        type: boolean
+        default: false
       dry_run:
         description: "Claude Code ve PR adımlarını atla"
         type: boolean
@@ -74,5 +78,6 @@ jobs:
           [ "${{ inputs.dry_run }}" = "true" ] && ARGS="$ARGS --dry-run"
           [ "${{ inputs.force }}" = "true" ] && ARGS="$ARGS --force"
           # Elle başlatılan yapım kendi sayacıyla sayılır, otomatik hakkı yemez.
-          [ "${{ github.event_name }}" = "workflow_dispatch" ] && ARGS="$ARGS --manual"
+          # Harici zamanlayıcının tetiklediği yapım planlıdır, elle sayılmaz.
+          [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.scheduled }}" != "true" ] && ARGS="$ARGS --manual"
           python -m core.cycle $ARGS

@@ -103,6 +103,14 @@ def sync_reviews(backlog: Backlog) -> list[str]:
     return changed
 
 
+def trigger_kind() -> str:
+    """GitHub olay adı; harici zamanlayıcının tetiklediği tur 'schedule' sayılır."""
+    event = os.environ.get("GITHUB_EVENT_NAME", "")
+    if event == "workflow_dispatch" and os.environ.get("MYCEL_SCHEDULED") == "true":
+        return "schedule"
+    return event
+
+
 def next_run(now: datetime, hours: list[int], minute: int) -> datetime:
     """Verilen UTC saat/dakika listesine göre bir sonraki çalışma zamanı."""
     for day in (0, 1):
@@ -118,7 +126,7 @@ def timing(cfg: dict, now: datetime | None = None) -> dict:
     sch = cfg["schedule"]
     tz = ZoneInfo(sch["timezone"])
     now = now or datetime.now(timezone.utc)
-    trigger = TRIGGERS.get(os.environ.get("GITHUB_EVENT_NAME", ""), "planlı tur")
+    trigger = TRIGGERS.get(trigger_kind(), "planlı tur")
     prev = sorted(BOARD_DIR.glob("*.json"))
     minutes_since = None
     if prev:
@@ -332,7 +340,15 @@ def event_without_news(cfg: dict) -> str | None:
 
     Yapım turu atlandıysa (iki günde bir) veya talimat zaten okunduysa bütçe harcanmaz.
     """
-    event = os.environ.get("GITHUB_EVENT_NAME", "")
+    event = trigger_kind()
+    if event == "schedule":
+        # GitHub'ın kendi cron'u ve harici zamanlayıcı aynı dilimde ikisi birden tetiklerse
+        # ikinci tur boşa gitmesin.
+        prev = sorted(BOARD_DIR.glob("*.json"))
+        if prev:
+            last = datetime.strptime(prev[-1].stem, "%Y%m%d-%H%M").replace(tzinfo=timezone.utc)
+            if datetime.now(timezone.utc) - last < timedelta(minutes=30):
+                return "planlı tur: son 30 dakikada zaten bir konsey yapıldı"
     if event == "workflow_run":
         since_council = []
         for e in reversed(log.tail(200)):
