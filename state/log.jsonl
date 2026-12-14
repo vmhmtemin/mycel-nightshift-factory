@@ -32,3 +32,7 @@
 {"time": "2026-12-14T10:55:11+00:00", "event": "council_started", "round": "20261214-1055", "directives": [15]}
 {"time": "2026-12-14T10:57:00+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
 {"time": "2026-12-14T10:59:09+00:00", "event": "council_done", "round": "20261214-1055", "added": ["github-pulse-scout"], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-14T11:04:29+00:00", "event": "council_started", "round": "20261214-1104", "directives": [16]}
+{"time": "2026-12-14T11:04:46+00:00", "event": "provider_failed", "provider": "gemini", "reason": "HTTP Error 503: Service Unavailable"}
+{"time": "2026-12-14T11:07:13+00:00", "event": "backlog_revised", "round": "20261214-1104", "items": ["github-pulse-scout"]}
+{"time": "2026-12-14T11:07:44+00:00", "event": "council_done", "round": "20261214-1104", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
