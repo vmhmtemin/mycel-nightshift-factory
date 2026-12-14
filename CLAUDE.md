@@ -18,6 +18,7 @@ Her işin bir hattı var: `self` (Mycel'in kendi aracı), `gift` (Mehmet'e Mac a
 Bir araç her turdan sonra kendiliğinden çalışmalıysa `tools/<slug>/hook.json` ekler:
 `{"after": ["council", "build"], "run": ["python", "tools/<slug>/x.py"]}`.
 Sadece merge edilmiş araçlar çalışır; hook 2 dakikada bitmeli, ağ kullanmamalı.
+İstisna: `github-pulse-scout` hook'u token olmadan, günde en fazla bir kez GitHub arama API'sine çıkabilir.
 
 ## Her araçta olması gerekenler
 - `README.md`: ne yapar, nasıl çalışır (kısa)
