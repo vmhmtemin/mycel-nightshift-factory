@@ -1,0 +1,88 @@
+{
+  "round": "20261214-1055",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "time": "2026-12-14T10:56:06+00:00",
+      "text": "[Özel: Mehmet'e mail ile gönderildi]",
+      "tags": [
+        "mehmet-ozel"
+      ],
+      "proposals": []
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-14T10:56:27+00:00",
+      "text": "[Özel: Mehmet'e mail ile gönderildi]",
+      "tags": [
+        "para"
+      ],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "meta/muse-ember-1.1:free",
+      "provider": "openrouter",
+      "time": "2026-12-14T10:57:00+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "openrouter_supheci",
+      "time": "2026-12-14T10:57:20+00:00",
+      "text": "Hüküm: github-pulse-scout board direktifiyle (Issue 15) zorunlu kılındığı için reddedilemez; ancak tek yapım turunda (15 tur) bitirilebilirlik riskli — GitHub public search API rate limitleri (dakikada 30 istek), \"trend\" kriterinin belirsizliği ve anahtar kelime listesi tanımsız. Çıktı sadece rapor olduğu için self faydası ölçülebilir değil; decision-memory sonrası sırası uygun. Gift/money hatlarında doğrulanabilir talep yok.",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "dusunur",
+      "name": "Düşünür",
+      "time": "2026-12-14T10:59:07+00:00",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "tags": [],
+      "proposals": [],
+      "text": "GitHub Pulse Scout: GitHub Pulse Scout, keywords.json'daki en fazla 5 anahtar kelimeyle son 7 günde hareket eden açık kaynak GitHub depolarını arar ve her repo için kullanım, lisans, araç/backlog eşleşmesi ile markdown raporu üretir. Token yalnızca ortamdan okunur, isteğe bağlı --out dışında depoya yazmaz ve ağ kullanan hook içermez."
+    }
+  ],
+  "decision": {
+    "summary": "Board talimatı (Issue 15) gereği github-pulse-scout self hattında onaylandı. Şüphecinin belirsizlik itirazları (trend tanımı, anahtar kelimeler, rate limit) spec'e somut kurallar olarak yazıldı.",
+    "approved": [
+      {
+        "slug": "github-pulse-scout",
+        "title": "GitHub Pulse Scout",
+        "track": "self",
+        "why": "Board talimatı: Mehmet açık kaynaktaki yükselen araçları görmek istiyor; kullanıcı ihtiyacı Mehmet'in kendisi.",
+        "spec": "tools/github-pulse-scout/ altında stdlib ile yazılmış, salt okunur rapor aracı. (1) Anahtar kelimeler araç klasöründeki keywords.json'dan okunur; varsayılan liste küçük olsun (örn. 'agent', 'llm tools', 'github actions', 'python cli'), en fazla 5 kelime. (2) 'Yükselen' tanımı: son 7 günde oluşturulmuş veya push edilmiş, stars'a göre azalan, kelime başına en fazla 10 sonuç; GitHub herkese açık /search/repositories API'si. (3) Kimlik: ortamda GITHUB_TOKEN varsa kullanılır, yoksa anonim çağrı; token asla dosyaya yazılmaz. Rate limit (403/429 veya X-RateLimit-Remaining=0) görülürse kalan kelimeleri atlayıp raporda 'rate limit nedeniyle eksik' diye belirtir; istekler arasında kısa bekleme. (4) Her bulgu için: ad ve URL, ne işe yaradığı (description), lisansı (yoksa 'lisans yok/bilinmiyor'), Mycel'in hangi aracına veya backlog işine yarayabileceği (araç README'leri ve backlog başlıklarıyla basit anahtar kelime eşleşmesi; eşleşme yoksa 'bağ yok'). (5) Çıktı markdown rapor, stdout'a basılır; depoya yalnızca isteğe bağlı --out ile yazar. Dış koddan hiçbir şey indirmez, kopyalamaz, kurmaz. (6) hook.json EKLEMEZ (hook'lar ağ kullanamaz); günlük çalıştırma sonradan ayrı bir iş olarak ele alınır. (7) Testler ağsız: HTTP getirici fonksiyon enjekte edilebilir; sahte yanıtlarla rapor biçimi, lisans eksikliği, rate limit ve bozuk JSON test edilir. README kısa olsun. core/, config/, .github/ dokunulmaz.",
+        "priority": 4,
+        "depends_on": [
+          "decision-memory"
+        ],
+        "reason": "Board direktifi; decision-memory'den hemen sonra, weekly-report (3) ve quota-panel (2) öncesi sıralandı."
+      }
+    ],
+    "rejected": [],
+    "directive_replies": [
+      {
+        "issue": 15,
+        "reply": "github-pulse-scout self hattında backlog'a eklendi. depends_on decision-memory ile ondan sonra, priority 4 ile weekly-report (3) ve quota-panel'den (2) önce yapılacak. Salt rapor üretir, dış kodu hiçbir şekilde kopyalamaz veya kurmaz, yalnızca public search API'sini ve isteğe bağlı Actions token'ını kullanır. quota-panel notunu da dikkate aldım: failure-digest merge edildiği için önü açık."
+      }
+    ],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": [
+      "github-pulse-scout"
+    ]
+  }
+}

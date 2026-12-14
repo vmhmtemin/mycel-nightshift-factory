@@ -169,5 +169,52 @@
     "depends_on": [
       "failure-digest"
     ]
+  },
+  {
+    "slug": "github-pulse-scout",
+    "title": "GitHub Pulse Scout",
+    "why": "Board talimatı: Mehmet açık kaynaktaki yükselen araçları görmek istiyor; kullanıcı ihtiyacı Mehmet'in kendisi.",
+    "spec": "tools/github-pulse-scout/ altında stdlib ile yazılmış, salt okunur rapor aracı. (1) Anahtar kelimeler araç klasöründeki keywords.json'dan okunur; varsayılan liste küçük olsun (örn. 'agent', 'llm tools', 'github actions', 'python cli'), en fazla 5 kelime. (2) 'Yükselen' tanımı: son 7 günde oluşturulmuş veya push edilmiş, stars'a göre azalan, kelime başına en fazla 10 sonuç; GitHub herkese açık /search/repositories API'si. (3) Kimlik: ortamda GITHUB_TOKEN varsa kullanılır, yoksa anonim çağrı; token asla dosyaya yazılmaz. Rate limit (403/429 veya X-RateLimit-Remaining=0) görülürse kalan kelimeleri atlayıp raporda 'rate limit nedeniyle eksik' diye belirtir; istekler arasında kısa bekleme. (4) Her bulgu için: ad ve URL, ne işe yaradığı (description), lisansı (yoksa 'lisans yok/bilinmiyor'), Mycel'in hangi aracına veya backlog işine yarayabileceği (araç README'leri ve backlog başlıklarıyla basit anahtar kelime eşleşmesi; eşleşme yoksa 'bağ yok'). (5) Çıktı markdown rapor, stdout'a basılır; depoya yalnızca isteğe bağlı --out ile yazar. Dış koddan hiçbir şey indirmez, kopyalamaz, kurmaz. (6) hook.json EKLEMEZ (hook'lar ağ kullanamaz); günlük çalıştırma sonradan ayrı bir iş olarak ele alınır. (7) Testler ağsız: HTTP getirici fonksiyon enjekte edilebilir; sahte yanıtlarla rapor biçimi, lisans eksikliği, rate limit ve bozuk JSON test edilir. README kısa olsun. core/, config/, .github/ dokunulmaz.",
+    "priority": 4,
+    "track": "self",
+    "status": "pending",
+    "attempts": 0,
+    "source": "council:20261214-1055",
+    "depends_on": [
+      "decision-memory"
+    ],
+    "plan": {
+      "approach": "Tek bir stdlib Python betiği, enjekte edilebilir HTTP getirici ve küçük yardımcı fonksiyonlarla uygulanacak; anahtar kelimeler varsayılan olarak kodda tutulup keywords.json ile isteğe bağlı değiştirilebilecek. Arama sonuçları stars azalan biçimde sıralanıp kelime başına en fazla 10 alınacak, lisans/tool-backlog eşleşmesi mevcut README ve backlog dosyalarından basit metin eşleştirmeyle yapılacak. Rate limit veya bozuk API yanıtı hata olarak raporlanacak, kalan kelimeler atlanacak ve testler tamamen sahte getiriciyle ağsız çalışacak.",
+      "files": [
+        {
+          "path": "tools/github-pulse-scout/github_pulse_scout.py",
+          "purpose": "CLI giriş noktası; anahtar kelimeleri yükler, GitHub Search API'ye istek yapar, sonuçları işler, markdown'ı stdout'a basar ve yalnızca --out verilirse dosyaya yazar."
+        },
+        {
+          "path": "tools/github-pulse-scout/keywords.json",
+          "purpose": "İsteğe bağlı anahtar kelime listesi; varsayılan olarak agent, llm tools, github actions ve python cli gibi en fazla 5 kelime içerir."
+        },
+        {
+          "path": "tools/github-pulse-scout/README.md",
+          "purpose": "Kısa kullanım, kimlik/rate limit davranışı, çıktı biçimi ve güvenlik sınırlarını açıklar."
+        },
+        {
+          "path": "tools/github-pulse-scout/tests/test_github_pulse_scout.py",
+          "purpose": "Ağsız pytest testleri; sahte API yanıtlarıyla rapor biçimi, lisans eksikliği, rate limit, bozuk JSON ve filtreleme davranışlarını doğrular."
+        }
+      ],
+      "interfaces": "github_pulse_scout.py: load_keywords(path: str | Path | None = None) -> list[str] (JSON dosyası yoksa varsayılan liste; en fazla 5, boş stringleri atlar). fetch_json(url: str, token: str | None = None, opener: Callable[[str, str | None], dict] | None = None) -> dict (varsayılan urllib opener; enjekte edilen çağrılabilir, HTTP hata/bozuk JSON için RuntimeError). search_repositories(keyword: str, token: str | None = None, opener: Callable[[str, str | None], dict] | None = None) -> list[dict] (son 7 gün filtresi, stars azalan sıra, en fazla 10 repo; API alanları name, html_url, description, license, pushed_at, created_at, stargazers_count). match_context(repo: dict, readmes: list[str], backlog: list[str]) -> str (README/backlog başlıkları ve metinlerinde basit anahtar kelime eşleşmesi; eşleşme yoksa 'bağ yok'). render_report(results: list[dict], skipped: list[str], rate_limited: bool = False) -> str (markdown rapor; her repo için ad+URL, description, lisans veya 'lisans yok/bilinmiyor', Mycel aracı/backlog bağlantısı). main(argv: list[str] | None = None) -> int (--keywords, --out; token GITHUB_TOKEN'dan okunur, hiçbir yerde yazılmaz). Repo girdisi: {'keyword': str, 'name': str, 'html_url': str, 'description': str | None, 'license': str | None, 'stars': int, 'updated_at': str}; çıktı stdout markdown metnidir.",
+      "tests": [
+        "Sahte arama yanıtında iki repo için ad/URL, açıklama, lisans ve eşleşme bilgisi doğru markdown'da görünür; lisans alanı null veya eksikse 'lisans yok/bilinmiyor' yazılır.",
+        "Anahtar kelime listesi JSON'dan okunur, varsayılan listede en fazla 5 kelime bulunur ve arama sonuçları stars azalan sırada en fazla 10 repo ile sınırlanır.",
+        "Sahte getirici 403/429 veya X-RateLimit-Remaining=0 döndürürse ilgili kelime atlanır, raporda 'rate limit nedeniyle eksik' bulunur ve sonraki kelimeler denenir.",
+        "Bozuk JSON veya HTTP hatası yakalanır; hata mesajı rapora güvenli biçimde eklenir ve program beklenmeyen traceback üretmez.",
+        "--out verilmezse yalnızca stdout'a yazılır; --out verildiğinde markdown dosyaya yazılır ve token hiçbir çıktı veya dosyada görünmez."
+      ],
+      "hook": false,
+      "risks": "GitHub Search API'nin anonim rate limit'i çok düşük olabilir; istekler arasında kısa bekleme ve token kullanımı zorunlu tutulmalı, token hiçbir log/rapor/URL parametresinde görünmemeli.",
+      "summary": "GitHub Pulse Scout, keywords.json'daki en fazla 5 anahtar kelimeyle son 7 günde hareket eden açık kaynak GitHub depolarını arar ve her repo için kullanım, lisans, araç/backlog eşleşmesi ile markdown raporu üretir. Token yalnızca ortamdan okunur, isteğe bağlı --out dışında depoya yazmaz ve ağ kullanan hook içermez.",
+      "model": "minimaxai/minimax-m3.1-flash"
+    }
   }
 ]
