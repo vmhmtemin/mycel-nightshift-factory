@@ -45,3 +45,7 @@
 {"time": "2026-12-14T14:03:15+00:00", "event": "provider_failed", "provider": "gemini", "reason": "HTTP Error 503: Service Unavailable"}
 {"time": "2026-12-14T14:05:48+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
 {"time": "2026-12-14T14:07:00+00:00", "event": "council_done", "round": "20261214-1402", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-15T10:20:19+00:00", "event": "council_started", "round": "20261215-1020", "directives": []}
+{"time": "2026-12-15T10:22:19+00:00", "event": "provider_failed", "provider": "gemini", "reason": "The read operation timed out"}
+{"time": "2026-12-15T10:28:32+00:00", "event": "council_done", "round": "20261215-1020", "added": ["log-panel-mac-baslatici"], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-15T10:33:02+00:00", "event": "tool_trial", "item": "decision-memory", "status": "TimeExceeded", "steps": 3, "seconds": 267.2}

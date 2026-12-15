@@ -219,5 +219,47 @@
       "summary": "GitHub Pulse Scout, keywords.json'daki en fazla 5 anahtar kelime için anonim GitHub araması yaparak son 7 günde oluşturulan yükselen repoları tools/backlog ile eşleştirir ve günlük HTML raporu üretir.",
       "model": "minimaxai/minimax-m3.1-flash"
     }
+  },
+  {
+    "slug": "log-panel-mac-baslatici",
+    "title": "Log Paneli Mac Başlatıcısı",
+    "why": "log-panel 5/5 başarılı çalıştırmayla docs/index.html üretiyor; Mehmet'in Mac'inde tek tıkla yenileyip açması kullanım sürtünmesini azaltır",
+    "spec": "tools/log-panel-mac altında tek bir .command dosyası oluşturulacak; çalıştırıldığında mevcut log-panel build.py'si çağrılarak docs/index.html yenilenecek, ardından dosya varsayılan tarayıcıda açılacak; hata olursa mesaj terminale yazılacak ve çıkış kodu sıfırdan farklı olacak; çekirdek log-panel kodu değiştirilmeyecek, otomasyon/hook eklenmeyecek ve yalnızca macOS için teslim edilecek.",
+    "priority": 3,
+    "track": "gift",
+    "status": "pending",
+    "attempts": 0,
+    "source": "council:20261215-1020",
+    "depends_on": [
+      "log-panel"
+    ],
+    "plan": {
+      "approach": "tools/log-panel-mac/refresh.command dosyası bash tabanlı olacak; önce mevcut log-panel/build.py dosyasını bulup çalıştıracak, üretilen docs/index.html dosyasını `open` ile açacak ve hata durumunda anlaşılır mesajle sıfırdan farklı çıkacaktır. Ağ, otomasyon, hook ve ek yapılandırma kullanılmayacaktır.",
+      "files": [
+        {
+          "path": "tools/log-panel-mac/refresh.command",
+          "purpose": "macOS çift tıklamasıyla çalışan başlatıcı; log-panel/build.py dosyasını bulup çalıştırır, docs/index.html dosyasını varsayılan tarayıcıda açar ve hataları terminale yazar."
+        },
+        {
+          "path": "tools/log-panel-mac/README.md",
+          "purpose": "Kullanım, beklenen çıktı ve hata davranışını kısaca belgeler."
+        },
+        {
+          "path": "tools/log-panel-mac/tests/test_refresh_command.py",
+          "purpose": "Başlatıcının yol çözümleme, build hatası ve tarayıcı açma davranışlarını ağsız pytest ile doğrular."
+        }
+      ],
+      "interfaces": "refresh.command: bash betiği; çalışma dizini proje kökü olmalıdır. Betik `tools/log-panel/build.py` yolunu proje kökünden arar, mevcut değilse `tools/log-panel-mac/../..` kökünden yeniden dener; build.py `python3` ile çalıştırılır. Başarılı build sonrası `docs/index.html` varlığı doğrulanır ve `open docs/index.html` çağrılır. Hata mesajları stderr'a yazılır, betik `exit 1` ile sonlanır. Testler betiği bash altında sahte `python3`, `open` ve geçici proje ağacıyla çalıştırır; ağ kullanılmaz.",
+      "tests": [
+        "python3 veya build.py bulunamadığında stderr'a açıklayıcı hata yazılır ve çıkış kodu 1 olur.",
+        "build.py sıfırdan farklı kodla bittiğinde docs/index.html açılmaz, hata stderr'a yazılır ve çıkış kodu build hatası veya 1 olur.",
+        "build.py başarılı olduğunda docs/index.html oluşturulmuşsa sahte open komutu doğru dosya yoluyla çağrılır ve çıkış kodu 0 olur.",
+        "build.py başarılı olup docs/index.html oluşmazsa hata verilir ve tarayıcı açılmaz."
+      ],
+      "hook": false,
+      "risks": "`open` ve `python3` yalnızca macOS/standart macOS ortamında bulunmalıdır; betik çift tıklama sonrası Terminal penceresini açık bırakacak şekilde `read` bekleyebilir, ancak bu davranış testte beklenmeyen sonsuz bekleme oluşturmamalıdır.",
+      "summary": "Mac'te çift tıklayarak log panelini yenileyip tarayıcıda açan tek dosyalık bir başlatıcı hazırlanacak; mevcut log-panel build.py'si yeniden kullanılacak ve çekirdek kod değişmeyecek.",
+      "model": "minimaxai/minimax-m3.1-flash"
+    }
   }
 ]

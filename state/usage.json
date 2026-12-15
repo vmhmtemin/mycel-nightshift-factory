@@ -41,10 +41,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-15T10:28:32+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-14T14:07:01+00:00",
+      "last_ok": "2026-12-15T10:28:32+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -88,6 +96,23 @@
           "cd /tmp && cat <<'EOF' > edge_handoff.jsonl\n{\"event\":\"apprentice_handoff\",\"item\":\"devredilen\",\"reason\":\"503\",\"time\":\"202",
           "cd /tmp && echo \"--- TAM TARIH CIKTISI ---\" && python /repo/tools/failure-digest/failure_digest.py edge_dates.jsonl && e",
           "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"KISMEN\nstate/log.jsonl üzerinde gerçek veriyle çalıştı; markdown rap"
+        ]
+      }
+    },
+    "decision-memory": {
+      "runs": [],
+      "fail_streak": 0,
+      "trial": {
+        "hash": "243e548e631b5cd7",
+        "time": "2026-12-15T10:33:02+00:00",
+        "status": "TimeExceeded",
+        "steps": 3,
+        "seconds": 267.2,
+        "note": "(bitirmeden durdu, son düşüncesi) THOUGHT: Test dosyasını ve gerçek `state/backlog.json` verisinin yapısını inceleyeceğim; ayrıca rejected/cancelled kayıtların örneklerini çıkaracağım.",
+        "commands": [
+          "ls -la /repo && echo \"---\" && find /repo/tools/decision-memory -maxdepth 3 -type f | head -50 && echo \"---\" && ls -la /r",
+          "cat /repo/tools/decision-memory/README.md; echo \"=====CODE=====\"; cat /repo/tools/decision-memory/decision_memory.py",
+          "cat /repo/tools/decision-memory/tests/test_decision_memory.py; echo \"=====STATE=====\"; head -c 1500 /repo/state/backlog."
         ]
       }
     }
