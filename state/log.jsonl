@@ -49,3 +49,4 @@
 {"time": "2026-12-15T10:22:19+00:00", "event": "provider_failed", "provider": "gemini", "reason": "The read operation timed out"}
 {"time": "2026-12-15T10:28:32+00:00", "event": "council_done", "round": "20261215-1020", "added": ["log-panel-mac-baslatici"], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-15T10:33:02+00:00", "event": "tool_trial", "item": "decision-memory", "status": "TimeExceeded", "steps": 3, "seconds": 267.2}
+{"time": "2026-12-15T19:29:33+00:00", "event": "build_skipped", "reason": "build_every_n_days dolmadı"}
