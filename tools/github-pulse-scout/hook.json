@@ -1,0 +1,1 @@
+{"after": ["council"], "run": ["python", "tools/github-pulse-scout/scout.py"], "network": ["api.github.com"]}
