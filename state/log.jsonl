@@ -67,3 +67,8 @@
 {"time": "2026-12-16T17:36:02+00:00", "event": "council_started", "round": "20261216-1736", "directives": []}
 {"time": "2026-12-16T17:37:14+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
 {"time": "2026-12-16T17:40:06+00:00", "event": "council_done", "round": "20261216-1736", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-16T20:57:58+00:00", "event": "reviews_synced", "changes": ["github-pulse-scout=done"]}
+{"time": "2026-12-16T20:58:00+00:00", "event": "council_started", "round": "20261216-2057", "directives": []}
+{"time": "2026-12-16T20:58:57+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
+{"time": "2026-12-16T21:01:19+00:00", "event": "council_done", "round": "20261216-2057", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-16T21:01:49+00:00", "event": "trial_failed", "reason": "CalledProcessError: Command '['docker', 'run', '-d', '--name', 'minisweagent-044280d4', '-w', '/repo', '--rm', '--network', 'none', '--memory', '1g', '--pids-limit', '256', '--cpus', '1', '--security-opt', 'no-new-privil"}

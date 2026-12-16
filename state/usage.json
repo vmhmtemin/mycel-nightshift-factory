@@ -3,14 +3,6 @@
     "log-panel": {
       "runs": [
         {
-          "time": "2026-12-14T08:18:40+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
-        },
-        {
           "time": "2026-12-14T10:59:09+00:00",
           "stage": "council",
           "kind": "hook",
@@ -81,10 +73,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-16T21:01:46+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-16T17:40:06+00:00",
+      "last_ok": "2026-12-16T21:01:46+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -147,6 +147,20 @@
           "cat /repo/tools/decision-memory/tests/test_decision_memory.py; echo \"=====STATE=====\"; head -c 1500 /repo/state/backlog."
         ]
       }
+    },
+    "github-pulse-scout": {
+      "runs": [
+        {
+          "time": "2026-12-16T21:01:46+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 26.6,
+          "output": ""
+        }
+      ],
+      "fail_streak": 0,
+      "last_ok": "2026-12-16T21:01:46+00:00"
     }
   }
 }
