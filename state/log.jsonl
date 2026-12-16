@@ -53,3 +53,7 @@
 {"time": "2026-12-16T06:08:21+00:00", "event": "council_started", "round": "20261216-0608", "directives": []}
 {"time": "2026-12-16T06:08:40+00:00", "event": "provider_failed", "provider": "gemini", "reason": "HTTP Error 503: Service Unavailable"}
 {"time": "2026-12-16T06:10:03+00:00", "event": "council_done", "round": "20261216-0608", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-16T11:42:40+00:00", "event": "build_started", "item": "github-pulse-scout", "track": "self", "attempt": 1}
+{"time": "2026-12-16T11:46:56+00:00", "event": "apprentice_agent", "item": "github-pulse-scout", "status": "TimeExceeded", "steps": 10, "seconds": 252.0, "tests_ok": false, "files": 0}
+{"time": "2026-12-16T11:46:56+00:00", "event": "apprentice_handoff", "item": "github-pulse-scout", "reason": "itirmeden durdu, son düşüncesi) THOUGHT: Araçlar dizini README'sini ve docs panelinin yapısını kontrol edeyim; ayrıca `state/board` içeriğine bakayım.\n\ntools/github-pulse-scout/tests altında test yok."}
+{"time": "2026-12-16T11:48:18+00:00", "event": "pr_opened", "item": "github-pulse-scout", "url": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/22", "built_by": "usta"}
