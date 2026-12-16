@@ -64,3 +64,6 @@
 {"time": "2026-12-16T11:59:11+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
 {"time": "2026-12-16T12:03:11+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
 {"time": "2026-12-16T12:05:54+00:00", "event": "council_done", "round": "20261216-1149", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-16T17:36:02+00:00", "event": "council_started", "round": "20261216-1736", "directives": []}
+{"time": "2026-12-16T17:37:14+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
+{"time": "2026-12-16T17:40:06+00:00", "event": "council_done", "round": "20261216-1736", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
