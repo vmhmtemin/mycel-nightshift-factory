@@ -3,14 +3,6 @@
     "log-panel": {
       "runs": [
         {
-          "time": "2026-12-14T11:07:44+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
-        },
-        {
           "time": "2026-12-14T14:01:35+00:00",
           "stage": "build",
           "kind": "hook",
@@ -81,10 +73,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-17T06:44:48+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-17T00:43:07+00:00",
+      "last_ok": "2026-12-17T06:44:48+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -165,10 +165,18 @@
           "ok": true,
           "seconds": 0.2,
           "output": "ai agent: hız sınırı (HTTP 403); kalan kelimeler atlandı\n"
+        },
+        {
+          "time": "2026-12-17T06:44:48+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 25.9,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-17T00:43:07+00:00",
+      "last_ok": "2026-12-17T06:44:48+00:00",
       "trial": {
         "hash": "2aefafa8339d7345",
         "time": "2026-12-17T00:49:05+00:00",
