@@ -3,14 +3,6 @@
     "log-panel": {
       "runs": [
         {
-          "time": "2026-12-14T10:59:09+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
-        },
-        {
           "time": "2026-12-14T11:07:44+00:00",
           "stage": "council",
           "kind": "hook",
@@ -81,10 +73,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-17T00:43:07+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-16T21:01:46+00:00",
+      "last_ok": "2026-12-17T00:43:07+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -157,10 +157,30 @@
           "ok": true,
           "seconds": 26.6,
           "output": ""
+        },
+        {
+          "time": "2026-12-17T00:43:07+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.2,
+          "output": "ai agent: hız sınırı (HTTP 403); kalan kelimeler atlandı\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-16T21:01:46+00:00"
+      "last_ok": "2026-12-17T00:43:07+00:00",
+      "trial": {
+        "hash": "2aefafa8339d7345",
+        "time": "2026-12-17T00:49:05+00:00",
+        "status": "TimeExceeded",
+        "steps": 3,
+        "seconds": 354.3,
+        "note": "(bitirmeden durdu, son düşüncesi) THOUGHT: README, aracın GitHub arama API'sini anonim çağırdığını, `keywords.json`'daki en fazla 5 kelimeyi taradığını, `state/backlog.json` ile eşleştirme yapıp HTML raporu ürettiğini ve günlük çalışma kaydı tuttuğunu anlatıyor. Şimdi `scout.py` kodunu, `keywords.json`, `hook.json` ve testleri satır numaralarıyla okuyarak beklenen davranışı ve olası hataları çıkaracağım.",
+        "commands": [
+          "ls -la /repo && echo \"=== TOOL DIR ===\" && ls -laR /repo/tools/github-pulse-scout && echo \"=== README ===\" && cat /repo/",
+          "cd /repo && echo \"=== scout.py ===\" && nl -ba tools/github-pulse-scout/scout.py && echo \"=== keywords.json ===\" && cat t"
+        ]
+      }
     }
   }
 }

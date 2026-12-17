@@ -72,3 +72,7 @@
 {"time": "2026-12-16T20:58:57+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
 {"time": "2026-12-16T21:01:19+00:00", "event": "council_done", "round": "20261216-2057", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-16T21:01:49+00:00", "event": "trial_failed", "reason": "CalledProcessError: Command '['docker', 'run', '-d', '--name', 'minisweagent-044280d4', '-w', '/repo', '--rm', '--network', 'none', '--memory', '1g', '--pids-limit', '256', '--cpus', '1', '--security-opt', 'no-new-privil"}
+{"time": "2026-12-17T00:37:33+00:00", "event": "council_started", "round": "20261217-0037", "directives": []}
+{"time": "2026-12-17T00:39:46+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
+{"time": "2026-12-17T00:43:07+00:00", "event": "council_done", "round": "20261217-0037", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-17T00:49:05+00:00", "event": "tool_trial", "item": "github-pulse-scout", "status": "TimeExceeded", "steps": 3, "seconds": 354.3}
