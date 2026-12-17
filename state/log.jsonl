@@ -81,3 +81,9 @@
 {"time": "2026-12-17T06:40:47+00:00", "event": "provider_failed", "provider": "gemini", "reason": "HTTP Error 503: Service Unavailable"}
 {"time": "2026-12-17T06:42:18+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
 {"time": "2026-12-17T06:44:22+00:00", "event": "council_done", "round": "20261217-0638", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-17T13:49:16+00:00", "event": "council_started", "round": "20261217-1349", "directives": []}
+{"time": "2026-12-17T13:49:40+00:00", "event": "provider_failed", "provider": "gemini", "reason": "HTTP Error 503: Service Unavailable"}
+{"time": "2026-12-17T13:49:56+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
+{"time": "2026-12-17T13:51:01+00:00", "event": "tool_reopened", "item": "failure-digest", "round": "20261217-1349", "by": "council"}
+{"time": "2026-12-17T13:51:01+00:00", "event": "backlog_revised", "round": "20261217-1349", "items": ["failure-digest"]}
+{"time": "2026-12-17T13:51:56+00:00", "event": "council_done", "round": "20261217-1349", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
