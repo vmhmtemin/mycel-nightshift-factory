@@ -76,3 +76,4 @@
 {"time": "2026-12-17T00:39:46+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
 {"time": "2026-12-17T00:43:07+00:00", "event": "council_done", "round": "20261217-0037", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-17T00:49:05+00:00", "event": "tool_trial", "item": "github-pulse-scout", "status": "TimeExceeded", "steps": 3, "seconds": 354.3}
+{"time": "2026-12-17T05:42:25+00:00", "event": "build_skipped", "reason": "build_every_n_days dolmadı"}
