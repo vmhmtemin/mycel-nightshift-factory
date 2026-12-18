@@ -13,6 +13,7 @@ Kayıt yok.
 - decision-memory — 1 kez, son: 2026-12-14T14:00:22+00:00
 - failure-digest — 1 kez, son: 2026-12-12T22:38:48+00:00
 - github-pulse-scout — 1 kez, son: 2026-12-16T11:46:56+00:00
+- resim-format-cevirici — 1 kez, son: 2026-12-18T05:13:23+00:00
 
 ## İş sahipliği (pr_opened)
 
@@ -20,5 +21,6 @@ Kayıt yok.
 - failure-digest: Usta (Çırak'tan devraldı)
 - github-pulse-scout: Usta (Çırak'tan devraldı)
 - log-panel: bilinmiyor
+- resim-format-cevirici: Usta (Çırak'tan devraldı)
 
 Bozuk satır: 0

@@ -282,8 +282,8 @@
     "spec": "- Tamamen istemci taraflı çalışan (Canvas API), sürükle-bırak destekli tek sayfalık Türkçe web aracı.\n- WebP, PNG ve JPEG formatları arasında dönüşüm ve kalite/boyut ayar sürgüsü.\n- Dosyaları sunucuya göndermeden anında önizleme ve tek tıkla indirme.\n- docs/apps/resim-format-cevirici/ altında sunucusuz, sıfır bağımlılıkla çalışacak şekilde statik HTML/JS/CSS yapısı.\n- WebP kodlaması desteklenmeyen tarayıcılarda (özellikle Safari) PNG/JPEG'e güvenli geri düşüş ve kullanıcıya görünür destek matrisi uyarısı sunulsun.\n- README'ye tarayıcı/format destek matrisi ve dosyaların cihazda işlendiğine dair gizlilik notu eklensin.",
     "priority": 4,
     "track": "self",
-    "status": "pending",
-    "attempts": 0,
+    "status": "in_review",
+    "attempts": 1,
     "source": "council:20261218-0022",
     "depends_on": [],
     "plan": {
@@ -317,6 +317,9 @@
       "risks": "Safari'de WebP kodlamasının güvenilir biçimde algılanması ve JPEG/PNG fallback davranışı gerçek tarayıcıda doğrulanmalı; Canvas ile büyük görsellerde bellek taşmasına karşı giriş boyut sınırı ve hedef boyut uygulanmalıdır.",
       "summary": "resim-format-cevirici, görselleri tamamen cihazda tutup WebP/PNG/JPEG arasında dönüştüren, kalite ve hedef boyut ayarlı sunucusuz bir dönüştürücü olacak. Safari gibi WebP kodlaması olmayan tarayıcılarda PNG/JPEG seçenekleri korunacak ve destek durumu açıkça gösterilecek.",
       "model": "minimaxai/minimax-m3.1-flash"
-    }
+    },
+    "apprentice_error": "Testler geçti ama Şüpheci incelemesi reddetti: Testler gerçek uygulamayı (logic.js) test etmiyor; yalnızca Python'da yeniden yazılmış bir kopyayı doğruluyor ve planın istediği node:test ES modül testi yok. Dönüştürmenin Blob/MIME/data URL üretimi, kalite sınırlaması (0..1), PNG'de kalitenin uygulanmaması ve dönüştürme sırasında ağ isteği yapılmaması hiç test edilmiyor; yani asıl işlevi kanıtlayan testler eksik.",
+    "built_by": "usta",
+    "pr": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/25"
   }
 ]
