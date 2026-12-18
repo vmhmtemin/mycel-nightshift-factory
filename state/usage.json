@@ -3,14 +3,6 @@
     "log-panel": {
       "runs": [
         {
-          "time": "2026-12-16T21:01:46+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
-        },
-        {
           "time": "2026-12-17T00:43:07+00:00",
           "stage": "council",
           "kind": "hook",
@@ -81,10 +73,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-18T22:39:57+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T13:25:33+00:00",
+      "last_ok": "2026-12-18T22:39:57+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -149,6 +149,14 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T22:39:57+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
@@ -168,7 +176,7 @@
           "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\n- tools/failure-digest state/log.jsonl ile çalıştırıldı, /"
         ]
       },
-      "last_ok": "2026-12-18T13:25:33+00:00"
+      "last_ok": "2026-12-18T22:39:57+00:00"
     },
     "decision-memory": {
       "runs": [],
@@ -260,20 +268,38 @@
           "ok": true,
           "seconds": 0.1,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T22:39:57+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.1,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T13:25:33+00:00",
+      "last_ok": "2026-12-18T22:39:57+00:00",
       "trial": {
-        "hash": "2aefafa8339d7345",
-        "time": "2026-12-17T00:49:05+00:00",
-        "status": "TimeExceeded",
-        "steps": 3,
-        "seconds": 354.3,
-        "note": "(bitirmeden durdu, son düşüncesi) THOUGHT: README, aracın GitHub arama API'sini anonim çağırdığını, `keywords.json`'daki en fazla 5 kelimeyi taradığını, `state/backlog.json` ile eşleştirme yapıp HTML raporu ürettiğini ve günlük çalışma kaydı tuttuğunu anlatıyor. Şimdi `scout.py` kodunu, `keywords.json`, `hook.json` ve testleri satır numaralarıyla okuyarak beklenen davranışı ve olası hataları çıkaracağım.",
+        "hash": "e4042e5ea0e49275",
+        "time": "2026-12-18T22:40:57+00:00",
+        "status": "Submitted",
+        "steps": 14,
+        "seconds": 54.8,
+        "note": "ÇALIŞIYAR\ngithub-pulse-scout aracı README ve kod okundu, gerçek GitHub API'siyle çalıştırıldı (pulse.html ve pulse-state.json oluşturuldu). pytest 8 test geçti. Kenar durumlar: boş keywords çıkış vermedi (exit 0), bozuk/olmayan dosya exit 1 verdi.\n- Ağ yoksa 403/429 RateLimited hatası rapora yazılır ve kalan kelimeler atlanır\n- Günde bir kez sınırı pulse-state.json ile kontrol edilir\n- --out ile markdown çıktısı /tmp'ye yazılabilir, depoya yazılmaz",
         "commands": [
-          "ls -la /repo && echo \"=== TOOL DIR ===\" && ls -laR /repo/tools/github-pulse-scout && echo \"=== README ===\" && cat /repo/",
-          "cd /repo && echo \"=== scout.py ===\" && nl -ba tools/github-pulse-scout/scout.py && echo \"=== keywords.json ===\" && cat t"
+          "head -100 /repo/tools/github-pulse-scout/scout.py",
+          "sed -n '100,200p' /repo/tools/github-pulse-scout/scout.py",
+          "sed -n '200,280p' /repo/tools/github-pulse-scout/scout.py",
+          "cat /repo/tools/github-pulse-scout/keywords.json && echo \"===STATE===\" && ls -la /repo/state/ && echo \"===BACKLOG===\" &&",
+          "cd /repo && python tools/github-pulse-scout/scout.py --out /tmp/pulse-report.md 2>&1; echo \"EXIT: $?\"",
+          "ls -la /tmp/pulse-report.md 2>/dev/null && cat /tmp/pulse-report.md && echo \"===DOCS===\" && ls -la /repo/docs/ 2>/dev/nu",
+          "ls -la /repo/docs/ 2>/dev/null || echo \"No docs dir\"; find /repo -name \"pulse*\" 2>/dev/null",
+          "cat /repo/docs/pulse-state.json && echo \"===PULSE-HTML-HEAD===\" && head -30 /repo/docs/pulse.html",
+          "cd /repo && python -m pytest -q tools/github-pulse-scout 2>&1",
+          "cd /repo && echo '[]' > /tmp/empty-keywords.json && python tools/github-pulse-scout/scout.py --keywords /tmp/empty-keywo",
+          "cd /repo && echo 'not json' > /tmp/bad-keywords.json && python tools/github-pulse-scout/scout.py --keywords /tmp/bad-key",
+          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYAR\ngithub-pulse-scout aracı README ve kod okundu, gerçek GitH"
         ]
       }
     },
@@ -318,10 +344,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T22:39:57+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T13:25:33+00:00",
+      "last_ok": "2026-12-18T22:39:57+00:00",
       "trial": {
         "hash": "6ab706eda5187819",
         "time": "2026-12-18T00:26:20+00:00",
@@ -381,10 +415,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T22:39:57+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T13:25:33+00:00",
+      "last_ok": "2026-12-18T22:39:57+00:00",
       "trial": {
         "hash": "efe8d068826051d2",
         "time": "2026-12-18T05:19:01+00:00",
@@ -437,10 +479,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T22:39:57+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T13:25:33+00:00",
+      "last_ok": "2026-12-18T22:39:57+00:00",
       "trial": {
         "hash": "2969ef5464006d9f",
         "time": "2026-12-18T06:08:28+00:00",

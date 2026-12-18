@@ -115,3 +115,9 @@
 {"time": "2026-12-18T13:24:05+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
 {"time": "2026-12-18T13:25:33+00:00", "event": "council_done", "round": "20261218-1323", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-18T13:26:04+00:00", "event": "tool_trial", "item": "failure-digest", "status": "Submitted", "steps": 6, "seconds": 26.8, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
+{"time": "2026-12-18T22:27:33+00:00", "event": "council_started", "round": "20261218-2227", "directives": []}
+{"time": "2026-12-18T22:33:18+00:00", "event": "message_unparsed", "role": "tuccar", "raw": ""}
+{"time": "2026-12-18T22:33:20+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
+{"time": "2026-12-18T22:37:20+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
+{"time": "2026-12-18T22:39:57+00:00", "event": "council_done", "round": "20261218-2227", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-18T22:40:57+00:00", "event": "tool_trial", "item": "github-pulse-scout", "status": "Submitted", "steps": 14, "seconds": 54.8, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
