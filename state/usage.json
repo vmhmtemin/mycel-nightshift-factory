@@ -3,14 +3,6 @@
     "log-panel": {
       "runs": [
         {
-          "time": "2026-12-16T17:40:06+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
-        },
-        {
           "time": "2026-12-16T21:01:46+00:00",
           "stage": "council",
           "kind": "hook",
@@ -81,10 +73,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-18T13:25:33+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T06:07:30+00:00",
+      "last_ok": "2026-12-18T13:25:33+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -141,29 +141,34 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T13:25:33+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
       "trial": {
-        "hash": "029c97289f71cc47",
-        "time": "2026-12-14T08:21:16+00:00",
+        "hash": "6c7e418e9aa82785",
+        "time": "2026-12-18T13:26:04+00:00",
         "status": "Submitted",
-        "steps": 10,
-        "seconds": 152.9,
-        "note": "KISMEN\nstate/log.jsonl üzerinde gerçek veriyle çalıştı; markdown rapor üretti (handoff ve sahiplik bölümleri dolu).\npython -m pytest -q tools/failure-digest → 5 passed; boş dosya ve bozuk satırlar (4 bozuk) sorunsuz işlendi.\nOlmayan dosya ve dizin yolunda ham traceback (FileNotFoundError/IsADirectoryError); varsayılan yol CWD'ye bağlı.\nEKSİK: built_by eşlemesi hatalı — core 'cirak'/'usta' yazıyor, araç 'apprentice'/'master' tanıyor; gerçek logda sahiplik hep 'bilinmiyor'.\nEKSİK: sahiplik apprentice_handoff kayıtlarından türetilmiyor, sadece pr_opened okunuyor (spec gereği).\nEKSİK: 'son tarih' string karşılaştırması — '2026-01-9' son diye raporlanıyor.\nREADME 'log'da built_by yazılmıyor' diyor ama log'da built_by:'usta' var; depoya hiçbir yazma yapılmadı.",
+        "steps": 6,
+        "seconds": 26.8,
+        "note": "ÇALIŞIYOR\n- tools/failure-digest state/log.jsonl ile çalıştırıldı, /tmp'ye çıktı yazıldı; pytest 7/7 geçti.\n- Boş girdi ve bozuk satır doğru işlendi; olmayan dosya için FileNotFoundError fırlatıldı (hata yakalama yok).\n- Eksik: olmayan dosya için kullanıcı dostu hata mesajı yok.",
         "commands": [
-          "ls -la /repo && echo \"---\" && find /repo/tools/failure-digest -type f | head -50 && echo \"---\" && cat /repo/tools/failur",
-          "cat -n /repo/tools/failure-digest/failure_digest.py && echo \"=== TESTS ===\" && cat -n /repo/tools/failure-digest/tests/t",
-          "cat /repo/state/log.jsonl && echo \"=== RUN ===\" && cd /repo && python tools/failure-digest/failure_digest.py state/log.j",
-          "cd /repo && grep -rn \"built_by\" --include=*.py --include=*.md --include=*.json . | grep -v \"^./.git/\" | head -40 && echo",
-          "cd /repo && python -m pytest -q tools/failure-digest; echo \"EXIT=$?\"; echo \"=== cycle.py ilgili kısım ===\"; sed -n '130,",
-          "cd /tmp && : > edge_empty.jsonl && cat <<'EOF' > edge_mixed.jsonl\n{bozuk satir\n[1,2]\n\"abc\"\n123\n\n{\"event\":\"build_failed\",",
-          "cd /tmp && cat <<'EOF' > edge_handoff.jsonl\n{\"event\":\"apprentice_handoff\",\"item\":\"devredilen\",\"reason\":\"503\",\"time\":\"202",
-          "cd /tmp && echo \"--- TAM TARIH CIKTISI ---\" && python /repo/tools/failure-digest/failure_digest.py edge_dates.jsonl && e",
-          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"KISMEN\nstate/log.jsonl üzerinde gerçek veriyle çalıştı; markdown rap"
+          "ls -la /repo/ && echo \"---\" && ls -la /repo/tools/failure-digest/ && echo \"---\" && cat /repo/tools/failure-digest/README",
+          "cat /repo/tools/failure-digest/failure_digest.py && echo \"---STATE---\" && ls -laR /repo/state/",
+          "head -5 /repo/state/log.jsonl && echo \"---RUN---\" && python /repo/tools/failure-digest/failure_digest.py /repo/state/log",
+          "python -m pytest -q /repo/tools/failure-digest",
+          "echo -n \"\" > /tmp/empty.jsonl && echo '{\"time\": \"2026-12-12T19:26:14+00:00\", \"event\": \"build_failed\", \"item\": \"test\", \"r",
+          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\n- tools/failure-digest state/log.jsonl ile çalıştırıldı, /"
         ]
       },
-      "last_ok": "2026-12-18T06:07:30+00:00"
+      "last_ok": "2026-12-18T13:25:33+00:00"
     },
     "decision-memory": {
       "runs": [],
@@ -247,10 +252,18 @@
           "ok": true,
           "seconds": 0.1,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T13:25:33+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.1,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T06:07:30+00:00",
+      "last_ok": "2026-12-18T13:25:33+00:00",
       "trial": {
         "hash": "2aefafa8339d7345",
         "time": "2026-12-17T00:49:05+00:00",
@@ -297,10 +310,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T13:25:33+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T06:07:30+00:00",
+      "last_ok": "2026-12-18T13:25:33+00:00",
       "trial": {
         "hash": "6ab706eda5187819",
         "time": "2026-12-18T00:26:20+00:00",
@@ -352,10 +373,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T13:25:33+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T06:07:30+00:00",
+      "last_ok": "2026-12-18T13:25:33+00:00",
       "trial": {
         "hash": "efe8d068826051d2",
         "time": "2026-12-18T05:19:01+00:00",
@@ -400,10 +429,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T13:25:33+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T06:07:30+00:00",
+      "last_ok": "2026-12-18T13:25:33+00:00",
       "trial": {
         "hash": "2969ef5464006d9f",
         "time": "2026-12-18T06:08:28+00:00",
