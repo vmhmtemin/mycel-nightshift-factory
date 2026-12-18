@@ -105,3 +105,9 @@
 {"time": "2026-12-18T05:17:33+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
 {"time": "2026-12-18T05:18:18+00:00", "event": "council_done", "round": "20261218-0516", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-18T05:19:01+00:00", "event": "tool_trial", "item": "quota-panel", "status": "Submitted", "steps": 8, "seconds": 39.3, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
+{"time": "2026-12-18T05:55:36+00:00", "event": "council_started", "round": "20261218-0555", "directives": []}
+{"time": "2026-12-18T06:00:54+00:00", "event": "message_unparsed", "role": "tuccar", "raw": ""}
+{"time": "2026-12-18T06:00:55+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
+{"time": "2026-12-18T06:04:55+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
+{"time": "2026-12-18T06:07:30+00:00", "event": "council_done", "round": "20261218-0555", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-18T06:08:28+00:00", "event": "tool_trial", "item": "weekly-report", "status": "Submitted", "steps": 6, "seconds": 55.2, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}

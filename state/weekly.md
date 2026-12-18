@@ -1,10 +1,10 @@
 # Haftalık rapor (11.12 – 18.12)
 
-- Konsey turu: 23 (Yönetici Claude'a çıktı: 6)
+- Konsey turu: 24 (Yönetici Claude'a çıktı: 6)
 - Yapım: 5 başladı, 5 PR açıldı, 0 başarısız
 - Çırak → Usta devri: 4
 - Konseyin eklediği yeni iş: 7 (council-json-repair, tool-registry-audit, decision-memory, quota-panel, github-pulse-scout, log-panel-mac-baslatici, resim-format-cevirici)
-- Araç denemesi: 5, hook hatası: 0
+- Araç denemesi: 6, hook hatası: 0
 
 ## Açılan PR'lar
 

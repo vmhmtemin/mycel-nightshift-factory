@@ -3,14 +3,6 @@
     "log-panel": {
       "runs": [
         {
-          "time": "2026-12-16T12:05:54+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
-        },
-        {
           "time": "2026-12-16T17:40:06+00:00",
           "stage": "council",
           "kind": "hook",
@@ -81,10 +73,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-18T06:07:30+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T05:18:18+00:00",
+      "last_ok": "2026-12-18T06:07:30+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -133,6 +133,14 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T06:07:30+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
@@ -155,7 +163,7 @@
           "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"KISMEN\nstate/log.jsonl üzerinde gerçek veriyle çalıştı; markdown rap"
         ]
       },
-      "last_ok": "2026-12-18T05:18:18+00:00"
+      "last_ok": "2026-12-18T06:07:30+00:00"
     },
     "decision-memory": {
       "runs": [],
@@ -231,10 +239,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T06:07:30+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.1,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T05:18:18+00:00",
+      "last_ok": "2026-12-18T06:07:30+00:00",
       "trial": {
         "hash": "2aefafa8339d7345",
         "time": "2026-12-17T00:49:05+00:00",
@@ -273,10 +289,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T06:07:30+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T05:18:18+00:00",
+      "last_ok": "2026-12-18T06:07:30+00:00",
       "trial": {
         "hash": "6ab706eda5187819",
         "time": "2026-12-18T00:26:20+00:00",
@@ -320,10 +344,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T06:07:30+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T05:18:18+00:00",
+      "last_ok": "2026-12-18T06:07:30+00:00",
       "trial": {
         "hash": "efe8d068826051d2",
         "time": "2026-12-18T05:19:01+00:00",
@@ -360,10 +392,34 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T06:07:30+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T05:18:18+00:00"
+      "last_ok": "2026-12-18T06:07:30+00:00",
+      "trial": {
+        "hash": "2969ef5464006d9f",
+        "time": "2026-12-18T06:08:28+00:00",
+        "status": "Submitted",
+        "steps": 6,
+        "seconds": 55.2,
+        "note": "ÇALIŞIYOR\n- tools/weekly-report/weekly_report.py çalıştırıldı --stdout ile gerçek state/log.jsonl verisiyle; pytest 2 testi geçti.\n- Kenar durumlar: boş girdi (sıfırlar gösteriyor), bozuk satırlar (atlıyor), olmayan dosya (FileNotFoundError fırlatıyor).\n- Eksik: olmayan dosya için hata yakalanmıyor, kullanıcıya anlaşılır mesaj verilmiyor.",
+        "commands": [
+          "ls -la /repo && echo \"---\" && ls -la /repo/tools/weekly-report/",
+          "cat /repo/tools/weekly-report/README.md && echo \"===\" && cat /repo/tools/weekly-report/weekly_report.py && echo \"===\" &&",
+          "ls -la /repo/state/ && echo \"===\" && cat /repo/state/log.jsonl 2>/dev/null || echo \"No log.jsonl\" && echo \"===\" && ls -l",
+          "cat /repo/tools/weekly-report/tests/test_weekly_report.py && echo \"===\" && python /repo/tools/weekly-report/weekly_repor",
+          "python -m pytest -q /repo/tools/weekly-report && echo \"===\" && python -c \"\nfrom pathlib import Path\nfrom datetime import",
+          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\n- tools/weekly-report/weekly_report.py çalıştırıldı --stdo"
+        ]
+      }
     }
   }
 }
