@@ -231,7 +231,7 @@
     "spec": "tools/log-panel-mac altında tek bir .command dosyası oluşturulacak; çalıştırıldığında mevcut log-panel build.py'si çağrılarak docs/index.html yenilenecek, ardından dosya varsayılan tarayıcıda açılacak; hata olursa mesaj terminale yazılacak ve çıkış kodu sıfırdan farklı olacak; çekirdek log-panel kodu değiştirilmeyecek, otomasyon/hook eklenmeyecek ve yalnızca macOS için teslim edilecek.",
     "priority": 3,
     "track": "gift",
-    "status": "pending",
+    "status": "rejected",
     "attempts": 0,
     "source": "council:20261215-1020",
     "depends_on": [
@@ -264,6 +264,7 @@
       "risks": "`open` ve `python3` yalnızca macOS/standart macOS ortamında bulunmalıdır; betik çift tıklama sonrası Terminal penceresini açık bırakacak şekilde `read` bekleyebilir, ancak bu davranış testte beklenmeyen sonsuz bekleme oluşturmamalıdır.",
       "summary": "Mac'te çift tıklayarak log panelini yenileyip tarayıcıda açan tek dosyalık bir başlatıcı hazırlanacak; mevcut log-panel build.py'si yeniden kullanılacak ve çekirdek kod değişmeyecek.",
       "model": "minimaxai/minimax-m3.1-flash"
-    }
+    },
+    "note": "Mehmet iptal etti: ihtiyacı yok, hediye olarak işe yaramaz buldu. Var olan bir aracı sadece açan/yenileyen başlatıcılar hediye sayılmaz; gift, Mehmet'in gerçekten kullanacağı yeni bir iş görmeli."
   }
 ]
