@@ -61,6 +61,6 @@ def run_trials(cfg: dict, budget: Budget, runner=None) -> list[dict]:
                  "commands": [c[:120] for c in res.get("commands", [])][-12:]}
         usage.set_trial(slug, trial)
         log.write("tool_trial", item=slug, status=res["status"], steps=res["steps"],
-                  seconds=res["seconds"])
+                  seconds=res["seconds"], model=res.get("model"))
         results.append({"slug": slug, **trial})
     return results

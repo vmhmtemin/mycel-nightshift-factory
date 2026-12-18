@@ -114,7 +114,8 @@
       "minimax-m3.1"
     ],
     "mode": "agent",
-    "agent_steps": 30
+    "agent_steps": 30,
+    "agent_wall_seconds": 900
   },
   "agent": {
     "_comment": "Agent döngüsü (mini-swe-agent): roller komut çalıştırıp çıktıyı görerek çalışır. Docker içinde, internetsiz, depo salt okunur. Model çağrıları budget.max_agent_requests_per_day'den düşer.",
@@ -122,17 +123,18 @@
     "image": "python:3.12-slim",
     "deps_dir": "/tmp/mycel-agent-deps",
     "prefer": [
-      "minimax-m3.1-flash",
+      "nemotron-3.5-super",
       "kimi-k3.1",
-      "glm-5-3"
+      "minimax-m3.1-flash"
     ],
     "temperature": 0.3,
     "max_tokens": 3000,
     "command_timeout": 60,
-    "wall_time_seconds": 240,
-    "trials_per_council": 2,
+    "wall_time_seconds": 480,
+    "trials_per_council": 1,
     "trial_steps": 16,
-    "min_seconds_between_calls": 3
+    "min_seconds_between_calls": 3,
+    "_model_note": "18 Ara: minimax-m3.1-flash agent döngüsünde yavaştı (adım ~90 sn) ve format hatası verdi; nemotron-3.5-super (NVIDIA'nın agent için ayarlı MoE modeli) önde. Hangi modelin çalıştığı apprentice_agent/tool_trial kayıtlarında 'model' alanında."
   },
   "providers": {
     "_comment": "NVIDIA dışındaki ücretsiz sağlayıcılar (OpenAI uyumlu). Anahtar key_env'deki secret'tan gelir; yoksa rol NVIDIA'da kalır. Limit dolar ya da hata olursa o tur NVIDIA'ya geçilir.",
