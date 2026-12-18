@@ -3,14 +3,6 @@
     "log-panel": {
       "runs": [
         {
-          "time": "2026-12-16T11:48:18+00:00",
-          "stage": "build",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
-        },
-        {
           "time": "2026-12-16T12:05:54+00:00",
           "stage": "council",
           "kind": "hook",
@@ -81,10 +73,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-18T05:18:18+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T05:14:46+00:00",
+      "last_ok": "2026-12-18T05:18:18+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -125,6 +125,14 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T05:18:18+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
@@ -147,7 +155,7 @@
           "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"KISMEN\nstate/log.jsonl üzerinde gerçek veriyle çalıştı; markdown rap"
         ]
       },
-      "last_ok": "2026-12-18T05:14:46+00:00"
+      "last_ok": "2026-12-18T05:18:18+00:00"
     },
     "decision-memory": {
       "runs": [],
@@ -215,10 +223,18 @@
           "ok": true,
           "seconds": 26.1,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T05:18:18+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T00:25:46+00:00",
+      "last_ok": "2026-12-18T05:18:18+00:00",
       "trial": {
         "hash": "2aefafa8339d7345",
         "time": "2026-12-17T00:49:05+00:00",
@@ -249,10 +265,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T05:18:18+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T05:14:46+00:00",
+      "last_ok": "2026-12-18T05:18:18+00:00",
       "trial": {
         "hash": "6ab706eda5187819",
         "time": "2026-12-18T00:26:20+00:00",
@@ -288,10 +312,36 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T05:18:18+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T05:14:46+00:00"
+      "last_ok": "2026-12-18T05:18:18+00:00",
+      "trial": {
+        "hash": "efe8d068826051d2",
+        "time": "2026-12-18T05:19:01+00:00",
+        "status": "Submitted",
+        "steps": 8,
+        "seconds": 39.3,
+        "note": "ÇALIŞIYOR\nquota-panel aracı /repo/state/board ve /repo/state/log.jsonl ile çalıştırıldı, HTML çıktı üretildi.\npytest testi geçti (1 passed).\nBoş giriş, bozuk satır ve bozuk board JSON'u gracefully atlandı.\nOlmayan dosya için FileNotFoundError fırlatıldı (yakalanmıyor).\n/repo/docs/ yazılamadı çünkü dosya sistemi salt okunur.",
+        "commands": [
+          "ls -la /repo/ && echo \"---\" && ls -la /repo/tools/quota-panel/ && echo \"---\" && cat /repo/tools/quota-panel/README.md",
+          "cat /repo/tools/quota-panel/quota.py && echo \"---HOOK---\" && cat /repo/tools/quota-panel/hook.json && echo \"---STATE---\"",
+          "head -5 /repo/state/log.jsonl && echo \"---BOARD SAMPLE---\" && cat /repo/state/board/20261212-1926.json | head -30",
+          "cd /repo && python tools/quota-panel/quota.py && echo \"---OUTPUT---\" && cat /repo/docs/quota.html",
+          "cd /repo && python -c \"\nimport sys\nsys.path.insert(0, 'tools/quota-panel')\nfrom quota import board_usage, log_usage, ren",
+          "cd /repo && python -m pytest -q tools/quota-panel",
+          "cd /repo && python -c \"\nimport sys, json, tempfile, os\nsys.path.insert(0, 'tools/quota-panel')\nfrom quota import board_u",
+          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\nquota-panel aracı /repo/state/board ve /repo/state/log.jso"
+        ]
+      }
     },
     "weekly-report": {
       "runs": [
@@ -302,10 +352,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T05:18:18+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-18T00:25:46+00:00"
+      "last_ok": "2026-12-18T05:18:18+00:00"
     }
   }
 }
