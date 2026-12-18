@@ -19,7 +19,7 @@ def test_apprentice_agent_mode_writes_tool_and_cleans(tmp_path, monkeypatch):
     monkeypatch.setattr(builder, "TOOLS_DIR", tools)
     seen = {}
 
-    def fake(task, cfg, budget, step_limit, writable):
+    def fake(task, cfg, budget, step_limit, writable, wall_time=None):
         seen.update(task=task, step_limit=step_limit, writable=writable)
         (writable / "tests").mkdir(parents=True)
         (writable / "tool.py").write_text("def f():\n    return 1\n")

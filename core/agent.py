@@ -105,7 +105,8 @@ def pick_model(cfg: dict, budget: Budget) -> str:
     return ChatClient({**cfg["nvidia"], "model": "auto", "prefer": a["prefer"]}, budget, "agent").model
 
 
-def run(task: str, cfg: dict, budget: Budget, *, step_limit: int, writable: Path | None = None) -> dict:
+def run(task: str, cfg: dict, budget: Budget, *, step_limit: int, writable: Path | None = None,
+        wall_time: int | None = None) -> dict:
     """Bir görevi agent döngüsüyle çalıştırır.
 
     Dönen sözlük: status (Submitted, LimitsExceeded, TimeExceeded, budget, error...), note
@@ -118,8 +119,9 @@ def run(task: str, cfg: dict, budget: Budget, *, step_limit: int, writable: Path
     a = settings(cfg)
     conf = templates()
     nvidia = cfg["nvidia"]
+    model_id = pick_model(cfg, budget)
     model = LitellmTextbasedModel(
-        model_name="openai/" + pick_model(cfg, budget),
+        model_name="openai/" + model_id,
         cost_tracking="ignore_errors",
         model_kwargs={**conf.get("model", {}).get("model_kwargs", {}),
                       "api_base": nvidia["base_url"],
@@ -154,7 +156,7 @@ def run(task: str, cfg: dict, budget: Budget, *, step_limit: int, writable: Path
             return super().query()
 
     agent = BudgetedAgent(model, env, **{**conf["agent"], "step_limit": step_limit, "cost_limit": 0,
-                                         "wall_time_limit_seconds": a["wall_time_seconds"],
+                                         "wall_time_limit_seconds": wall_time or a["wall_time_seconds"],
                                          "output_path": None})
     start = time.monotonic()
     try:
@@ -172,6 +174,7 @@ def run(task: str, cfg: dict, budget: Budget, *, step_limit: int, writable: Path
     if not (note or "").strip():
         note = last_thought(agent.messages)
     return {"status": status, "note": (note or "").strip()[:3000], "steps": agent.n_calls,
+            "model": model_id,
             "seconds": round(time.monotonic() - start, 1), "commands": commands(agent.messages)}
 
 

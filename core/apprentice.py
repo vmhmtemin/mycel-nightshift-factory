@@ -113,11 +113,13 @@ def run_agent(item: dict, cfg: dict, budget, runner) -> tuple[bool, str]:
         files="\n".join(existing) or "(yok, sıfırdan yaz)",
         previous=(item.get("apprentice_error") or "(yok)")[-1500:],
     )
-    res = runner(task, cfg, budget, step_limit=steps, writable=TOOLS_DIR / slug)
+    res = runner(task, cfg, budget, step_limit=steps, writable=TOOLS_DIR / slug,
+                 wall_time=cfg["apprentice"].get("agent_wall_seconds"))
     clean_tool_dir(slug)
     ok, out = builder.run_tests(slug)
     log.write("apprentice_agent", item=slug, status=res["status"], steps=res["steps"],
-              seconds=res["seconds"], tests_ok=ok, files=len(current_files(slug)))
+              seconds=res["seconds"], tests_ok=ok, files=len(current_files(slug)),
+              model=res.get("model"))
     if not ok and res.get("note"):
         out = f"Çırak notu: {res['note'][:600]}\n\n{out}"
     return ok, out
