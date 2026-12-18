@@ -3,14 +3,6 @@
     "log-panel": {
       "runs": [
         {
-          "time": "2026-12-15T10:28:32+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
-        },
-        {
           "time": "2026-12-16T06:10:03+00:00",
           "stage": "council",
           "kind": "hook",
@@ -81,10 +73,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-18T00:25:46+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-17T22:33:06+00:00",
+      "last_ok": "2026-12-18T00:25:46+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -109,7 +109,16 @@
       }
     },
     "failure-digest": {
-      "runs": [],
+      "runs": [
+        {
+          "time": "2026-12-18T00:25:20+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
+        }
+      ],
       "fail_streak": 0,
       "trial": {
         "hash": "029c97289f71cc47",
@@ -129,7 +138,8 @@
           "cd /tmp && echo \"--- TAM TARIH CIKTISI ---\" && python /repo/tools/failure-digest/failure_digest.py edge_dates.jsonl && e",
           "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"KISMEN\nstate/log.jsonl üzerinde gerçek veriyle çalıştı; markdown rap"
         ]
-      }
+      },
+      "last_ok": "2026-12-18T00:25:20+00:00"
     },
     "decision-memory": {
       "runs": [],
@@ -189,10 +199,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-18T00:25:46+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 26.1,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-17T22:33:06+00:00",
+      "last_ok": "2026-12-18T00:25:46+00:00",
       "trial": {
         "hash": "2aefafa8339d7345",
         "time": "2026-12-17T00:49:05+00:00",
@@ -205,6 +223,65 @@
           "cd /repo && echo \"=== scout.py ===\" && nl -ba tools/github-pulse-scout/scout.py && echo \"=== keywords.json ===\" && cat t"
         ]
       }
+    },
+    "app-vitrin": {
+      "runs": [
+        {
+          "time": "2026-12-18T00:25:20+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
+        }
+      ],
+      "fail_streak": 0,
+      "last_ok": "2026-12-18T00:25:20+00:00",
+      "trial": {
+        "hash": "6ab706eda5187819",
+        "time": "2026-12-18T00:26:20+00:00",
+        "status": "Submitted",
+        "steps": 7,
+        "seconds": 31.1,
+        "note": "ÇALIŞIYOR\n- tools/app-vitrin vitrin.py çalıştırıldı, pytest testleri geçti (3 passed)\n- Gerçek /repo/tools ile denendi: hiç app klasörü yok, boş vitrin üretildi\n- /tmp'ta sentetik app ile kopyalama, HTML escape, izinli dosya türleri doğrulandı\n- /repo salt okunur olduğu için doğrudan docs/apps/ yazılamadı (ortam kısıtlaması, araç hatası değil)",
+        "commands": [
+          "ls -la /repo/ && echo \"---\" && ls -la /repo/tools/app-vitrin/ && echo \"---\" && cat /repo/tools/app-vitrin/README.md",
+          "cat /repo/tools/app-vitrin/vitrin.py && echo \"---HOOK---\" && cat /repo/tools/app-vitrin/hook.json && echo \"---TESTS---\" ",
+          "cat /repo/tools/app-vitrin/tests/test_vitrin.py && echo \"---TOOLS WITH APP---\" && find /repo/tools -name \"app\" -type d 2",
+          "cd /repo && python -m pytest -q tools/app-vitrin && echo \"---RUN VITRIN---\" && python tools/app-vitrin/vitrin.py && echo",
+          "cd /repo && python3 -c \"\nfrom pathlib import Path\nimport sys\nsys.path.insert(0, 'tools/app-vitrin')\nfrom vitrin import p",
+          "python3 -c \"\nimport tempfile, json\nfrom pathlib import Path\nimport sys\nsys.path.insert(0, '/repo/tools/app-vitrin')\nfrom",
+          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\n- tools/app-vitrin vitrin.py çalıştırıldı, pytest testleri"
+        ]
+      }
+    },
+    "quota-panel": {
+      "runs": [
+        {
+          "time": "2026-12-18T00:25:46+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
+        }
+      ],
+      "fail_streak": 0,
+      "last_ok": "2026-12-18T00:25:46+00:00"
+    },
+    "weekly-report": {
+      "runs": [
+        {
+          "time": "2026-12-18T00:25:46+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
+        }
+      ],
+      "fail_streak": 0,
+      "last_ok": "2026-12-18T00:25:46+00:00"
     }
   }
 }

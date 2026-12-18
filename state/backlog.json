@@ -274,5 +274,49 @@
       "model": "minimaxai/minimax-m3.1-flash"
     },
     "note": "Mehmet iptal etti: ihtiyacı yok, hediye olarak işe yaramaz buldu. Var olan bir aracı sadece açan/yenileyen başlatıcılar hediye sayılmaz; gift, Mehmet'in gerçekten kullanacağı yeni bir iş görmeli."
+  },
+  {
+    "slug": "resim-format-cevirici",
+    "title": "Hızlı Görsel Dönüştürücü ve Sıkıştırıcı",
+    "why": "Backlog boşken app hattındaki ilk yayın aracı olarak gizlilik odaklı, sunucusuz ve bağımlılıksız kullanım sunar.",
+    "spec": "- Tamamen istemci taraflı çalışan (Canvas API), sürükle-bırak destekli tek sayfalık Türkçe web aracı.\n- WebP, PNG ve JPEG formatları arasında dönüşüm ve kalite/boyut ayar sürgüsü.\n- Dosyaları sunucuya göndermeden anında önizleme ve tek tıkla indirme.\n- docs/apps/resim-format-cevirici/ altında sunucusuz, sıfır bağımlılıkla çalışacak şekilde statik HTML/JS/CSS yapısı.\n- WebP kodlaması desteklenmeyen tarayıcılarda (özellikle Safari) PNG/JPEG'e güvenli geri düşüş ve kullanıcıya görünür destek matrisi uyarısı sunulsun.\n- README'ye tarayıcı/format destek matrisi ve dosyaların cihazda işlendiğine dair gizlilik notu eklensin.",
+    "priority": 4,
+    "track": "self",
+    "status": "pending",
+    "attempts": 0,
+    "source": "council:20261218-0022",
+    "depends_on": [],
+    "plan": {
+      "approach": "Mevcut app-vitrin aracı, tools/<slug>/app/ klasörünü otomatik olarak docs/apps/<slug>/ altına kopyalayıp vitrinde yayınladığı için dağıtım için ayrı bir yayın aracı yazmayacağız. Dönüştürme, önizleme ve destek algılama mantığını bağımsız bir ES modülünde tutup tek sayfalık HTML arayüzüyle bağlayacağız; tüm işlemler Canvas üzerinde yerel olarak yapılacak.",
+      "files": [
+        {
+          "path": "tools/resim-format-cevirici/app/index.html",
+          "purpose": "Türkçe tek sayfalık arayüz: sürükle-bırak alanı, dosya seçici, kaynak/hedef format seçimi, kalite ve hedef boyut sürgüleri, önizleme, indirme ve destek matrisi uyarısı."
+        },
+        {
+          "path": "tools/resim-format-cevirici/app/logic.js",
+          "purpose": "Saf ES modülü olarak format/kanvas desteği algılama, görsel çözme, dönüştürme, kalite ve boyut sınırlandırma, önizleme verisi üretme ve indirilecek Blob oluşturma mantığı."
+        },
+        {
+          "path": "tools/resim-format-cevirici/app/app.json",
+          "purpose": "Türkçe başlık ve açıklama ile vitrin yayın bilgileri."
+        },
+        {
+          "path": "tools/resim-format-cevirici/tests/logic.test.mjs",
+          "purpose": "node:test ile dönüştürme seçimi, boyut sınırlandırma, destek geri düşüşü ve WebP dışı çıktı davranışlarının ağsız testleri."
+        }
+      ],
+      "interfaces": "logic.js: detectSupport() -> { webpEncode: boolean, webpDecode: boolean, png: boolean, jpeg: boolean }; chooseOutputType(requested, support) -> 'image/webp'|'image/png'|'image/jpeg'; fitSize(width, height, maxWidth, maxHeight) -> { width: number, height: number }; convertImage(source, options) -> Promise<{ blob: Blob, type: string, width: number, height: number, dataUrl: string }>; options = { format: 'webp'|'png'|'jpeg', quality: number (0..1), maxWidth?: number, maxHeight?: number }. source = { width, height, drawToCanvas(ctx) } veya doğrudan CanvasImageSource; HTML, File nesnesini loadImage(file) ile çözüp bu kaynağı prepareImage(source, options) ile dönüştürür. PNG çıktısında kalite uygulanmaz; JPEG/WebP kalite sürgüsüyle kodlanır. Boyut sınırı varsa en-boy oranı korunarak küçültülür, büyütme yapılmaz.",
+      "tests": [
+        "WebP kodlaması desteklenmediğinde WebP isteği güvenli biçimde PNG'ye düşer ve sonuç türü image/png olur.",
+        "Kalite değerleri 0..1 aralığına sınırlanır; PNG çıktısında kalite değişikliği çıktı türünü değiştirmez.",
+        "Hedef maksimum genişlik/yükseklik verildiğinde en-boy oranı korunur ve sonuç ölçüleri sınırları aşmaz.",
+        "Desteklenen bir biçimde dönüştürme çıktı Blobu, MIME türünü ve önizleme data URL'sini üretir; dönüştürme sırasında ağ isteği yapılmaz."
+      ],
+      "hook": false,
+      "risks": "Safari'de WebP kodlamasının güvenilir biçimde algılanması ve JPEG/PNG fallback davranışı gerçek tarayıcıda doğrulanmalı; Canvas ile büyük görsellerde bellek taşmasına karşı giriş boyut sınırı ve hedef boyut uygulanmalıdır.",
+      "summary": "resim-format-cevirici, görselleri tamamen cihazda tutup WebP/PNG/JPEG arasında dönüştüren, kalite ve hedef boyut ayarlı sunucusuz bir dönüştürücü olacak. Safari gibi WebP kodlaması olmayan tarayıcılarda PNG/JPEG seçenekleri korunacak ve destek durumu açıkça gösterilecek.",
+      "model": "minimaxai/minimax-m3.1-flash"
+    }
   }
 ]

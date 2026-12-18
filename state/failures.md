@@ -1,0 +1,24 @@
+# Hata özeti
+
+## Başarısız yapımlar (build_failed)
+
+Kayıt yok.
+
+## Başarısız hook'lar (hook_failed)
+
+Kayıt yok.
+
+## Çırak → Usta devirleri (apprentice_handoff)
+
+- decision-memory — 1 kez, son: 2026-12-14T14:00:22+00:00
+- failure-digest — 1 kez, son: 2026-12-12T22:38:48+00:00
+- github-pulse-scout — 1 kez, son: 2026-12-16T11:46:56+00:00
+
+## İş sahipliği (pr_opened)
+
+- decision-memory: Usta (Çırak'tan devraldı)
+- failure-digest: Usta (Çırak'tan devraldı)
+- github-pulse-scout: Usta (Çırak'tan devraldı)
+- log-panel: bilinmiyor
+
+Bozuk satır: 0

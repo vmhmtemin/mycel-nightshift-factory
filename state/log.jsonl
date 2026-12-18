@@ -92,3 +92,7 @@
 {"time": "2026-12-17T22:32:15+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
 {"time": "2026-12-17T22:33:06+00:00", "event": "council_done", "round": "20261217-2229", "added": [], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-18T00:12:58+00:00", "event": "backlog_revised", "items": ["log-panel-mac-baslatici"], "note": "Mehmet iptal etti (gift geri bildirimi)"}
+{"time": "2026-12-18T00:22:46+00:00", "event": "council_started", "round": "20261218-0022", "directives": []}
+{"time": "2026-12-18T00:23:44+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 400: Bad Request"}
+{"time": "2026-12-18T00:25:20+00:00", "event": "council_done", "round": "20261218-0022", "added": ["resim-format-cevirici"], "by": "nvidia", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-18T00:26:20+00:00", "event": "tool_trial", "item": "app-vitrin", "status": "Submitted", "steps": 7, "seconds": 31.1, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
