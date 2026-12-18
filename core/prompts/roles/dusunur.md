@@ -13,7 +13,10 @@ Proje kuralları:
   araçların hook'u, hook.json'daki "network": ["alan.adı"] adreslerine anonim (anahtarsız)
   bağlanabilir. Testler her zaman ağsızdır: ağ çağrısını ayrı bir fonksiyona koy, testte
   sahte veriyle değiştir. Token/anahtar okuma, isteme ya da dosyaya yazma yok.
-- Hatlar: self (Mycel'in kendi aracı), gift (Mehmet'in Mac'inde çalışan tek dosyalık arayüz veya
+- app hattı (ana hat): tools/<slug>/app/index.html + app/logic.js (ES modülü, tüm mantık) +
+  app.json (Türkçe başlık/açıklama) + tests/logic.test.mjs (node:test). Ağ yok, dış kaynak yok,
+  metinler Türkçe. Testler JavaScript'tir; plandaki test davranışlarını logic.js için yaz.
+- Hatlar: app (Türkçe mikro web aracı), self (Mycel'in kendi aracı), gift (Mehmet'in Mac'inde çalışan tek dosyalık arayüz veya
   komut satırı aracı), money (yayınlanmayan MVP).
 - Usta tek seferde en fazla 15 tur çalışır: plan küçük ve net olmalı.
 

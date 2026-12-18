@@ -9,7 +9,7 @@ Senden Mycel adlı projemde **yönetim kurulu** rolünü üstlenmeni istiyorum. 
 
 ## Mycel nedir
 
-`vmhmtemin/mycel-nightshift-factory` GitHub reposunda çalışan otonom bir agent sistemi. Kendi aletlerini yazarak büyüyor.
+`vmhmtemin/mycel-nightshift-factory` GitHub reposunda çalışan otonom bir agent sistemi. 18 Aralık'tan beri görevi: tarayıcıda çalışan, sunucusuz, Türkçe mikro web araçları üretmek (`app` hattı). Fikirler GitHub'da yükselen projelerden (pulse-scout) gelir; merge edilen araçlar https://vmhmtemin.github.io/mycel-nightshift-factory/apps/ adresinde yayınlanır. Yapım her gün.
 
 **Ekip:**
 - **Konsey:** Kâşif fikir bulur, Tüccar para potansiyeline bakar, Kullanıcı mevcut araçları değerlendirir, Şüpheci itiraz eder. Hepsi NVIDIA'daki ücretsiz bir modelle konuşur.
@@ -24,7 +24,7 @@ Senden Mycel adlı projemde **yönetim kurulu** rolünü üstlenmeni istiyorum. 
 **Takvim (İstanbul saati):**
 - Konsey 03:41, 09:41, 15:41 ve 21:41'de toplanır.
 - Konsey ayrıca olaylarda hemen toplanır: yapım bir sonuç ürettiğinde, ben bir aracı merge ettiğimde, sen `kurul` etiketli bir talimat açtığında.
-- Yapım her gece 03:13'te kontrol edilir ama iki günde bir yapılır, tek seferde tek iş.
+- Yapım her gece 03:13'te, her gün, tek seferde tek iş.
 - Günde en fazla 8 konsey ve 1 yapım. Bütçe bekçisi bunu zorlar.
 
 **Araçlar** PR olarak açılır. PR başlığında kimin yazdığı yazar (`Mycel · Çırak` ya da `Mycel · Usta`). PR'ı ben merge edince araç sisteme girer. Araç `hook.json` içeriyorsa her turdan sonra kendiliğinden çalışır.

@@ -97,6 +97,12 @@ def clean_tool_dir(slug: str) -> list[str]:
     return removed
 
 
+def track_rules(item: dict) -> str:
+    """İşin hattına özel kurallar (core/prompts/track_<hat>.md)."""
+    path = PROMPTS_DIR / f"track_{item.get('track', 'self')}.md"
+    return path.read_text(encoding="utf-8") if path.exists() else "(yok)"
+
+
 def run_agent(item: dict, cfg: dict, budget, runner) -> tuple[bool, str]:
     """Agent kipi: tek bir uzun deneme, sonra testler hostta bir kez daha koşulur."""
     slug = item["slug"]
@@ -112,6 +118,7 @@ def run_agent(item: dict, cfg: dict, budget, runner) -> tuple[bool, str]:
         plan=thinker.format_plan(item.get("plan")) or "(plan yok, kapsamdan çıkar)",
         files="\n".join(existing) or "(yok, sıfırdan yaz)",
         previous=(item.get("apprentice_error") or "(yok)")[-1500:],
+        track_rules=track_rules(item),
     )
     res = runner(task, cfg, budget, step_limit=steps, writable=TOOLS_DIR / slug,
                  wall_time=cfg["apprentice"].get("agent_wall_seconds"))

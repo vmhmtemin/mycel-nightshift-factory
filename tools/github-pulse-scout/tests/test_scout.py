@@ -19,7 +19,7 @@ def setup(tmp_path, kws=("a", "b")):
     b.write_text(json.dumps([{"title": "repo3 aracı"}]))
     return dict(keywords_path=str(k), out_html=str(tmp_path / "p.html"), out_md=None,
                 state_path=str(tmp_path / "s.json"), today=TODAY, backlog_path=str(b),
-                sleep=lambda s: None)
+                sleep=lambda s: None, ideas_path=tmp_path / "pulse.json")
 
 
 def test_query():
@@ -60,7 +60,7 @@ def test_rate_limit_first(tmp_path):
         calls.append(u)
         raise scout.RateLimited("HTTP 429")
     scout.run_scout(fetch=f, **kw)
-    assert len(calls) == 1
+    assert len(calls) == 2  # bir kez bekleyip yeniden dener, sonra durur
     assert not pathlib.Path(kw["state_path"]).exists()
     assert not pathlib.Path(kw["out_html"]).exists()
 
@@ -72,11 +72,11 @@ def test_rate_limit_after_success(tmp_path):
 
     def f(u):
         n.append(1)
-        if len(n) == 2:
+        if len(n) in (2, 3):
             raise scout.RateLimited("HTTP 403")
         return {"items": [item(1)]}
     scout.run_scout(fetch=f, **kw)
-    assert len(n) == 2
+    assert len(n) == 3
     assert "hız sınırı" in pathlib.Path(kw["out_html"]).read_text()
     assert "HATA" in (tmp_path / "r.md").read_text()
 
@@ -96,3 +96,18 @@ def test_html_escaped():
     h = scout.render_html(rep)
     assert "<script" not in h and "<img" not in h and "&lt;script&gt;" in h
     assert "<link" not in h and "src=" not in h.replace("src=x", "")
+
+
+def test_retry_recovers_and_writes_ideas(tmp_path):
+    kw = setup(tmp_path, ["a"])
+    n = []
+
+    def f(u):
+        n.append(1)
+        if len(n) == 1:
+            raise scout.RateLimited("HTTP 403")
+        return {"items": [dict(item(2), description="çok\n  uzun " + "x" * 300)]}
+    scout.run_scout(fetch=f, **kw)
+    ideas = json.loads((tmp_path / "pulse.json").read_text())
+    assert ideas["repos"][0]["name"] == "o/repo2"
+    assert len(ideas["repos"][0]["description"]) <= 120 and "\n" not in ideas["repos"][0]["description"]

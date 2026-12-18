@@ -4,7 +4,7 @@
     "max_councils_per_day": 8,
     "max_builds_per_day": 1,
     "max_manual_builds_per_day": 3,
-    "build_every_n_days": 2,
+    "build_every_n_days": 1,
     "max_build_attempts_per_item": 3,
     "nvidia_max_requests_per_run": 16,
     "max_agent_requests_per_day": 60
@@ -67,7 +67,8 @@
   "tracks": {
     "self": "Mycel'in kendi işini kolaylaştıran araç",
     "gift": "Mycel'in yazdığı ve agent'ların beğendiği bir araca Mehmet'in Mac'inde kullanacağı arayüz. Fikir serbest ama var olan bir araca dayanır.",
-    "money": "Para kazandırma potansiyeli olan küçük ürün (MVP). Yayın ve para işleri Mehmet'in onayında."
+    "money": "Para kazandırma potansiyeli olan küçük ürün (MVP). Yayın ve para işleri Mehmet'in onayında.",
+    "app": "Türkçe, tek sayfalık, sunucusuz mikro web aracı. Merge edilince vitrinde yayınlanır."
   },
   "duet": {
     "_comment": "Duet (yönetim kurulu) bu etiketle issue açar; konsey talimat olarak okur.",
@@ -103,7 +104,8 @@
   "apprentice": {
     "_comment": "Çırak: işi önce NVIDIA kod modeliyle dener; testler geçmezse Usta (Claude) devralır. mode 'agent': Docker içinde komut çalıştırarak yazar (agent ayarları 'agent' bölümünde); kurulu değilse 'json' kipine düşer.",
     "tracks": [
-      "self"
+      "self",
+      "app"
     ],
     "max_rounds": 4,
     "max_tokens": 8000,
@@ -120,7 +122,7 @@
   "agent": {
     "_comment": "Agent döngüsü (mini-swe-agent): roller komut çalıştırıp çıktıyı görerek çalışır. Docker içinde, internetsiz, depo salt okunur. Model çağrıları budget.max_agent_requests_per_day'den düşer.",
     "enabled": true,
-    "image": "python:3.12-slim",
+    "image": "mycel-agent:latest",
     "deps_dir": "/tmp/mycel-agent-deps",
     "prefer": [
       "nemotron-3.5-super",
@@ -185,5 +187,6 @@
     "github-pulse-scout": [
       "api.github.com"
     ]
-  }
+  },
+  "mission": "Mycel tarayıcıda çalışan, sunucusuz, Türkçe mikro web araçları üreten bir fabrikadır. Fikirler GitHub'da yükselen projelerden (pulse-scout) ve konseyin kendi gözleminden gelir; amaç her yapımda gerçek insanların işine yarayacak, yayınlanabilir bir araç çıkarmaktır. Mycel'in kendi altyapı araçları ancak bu işe doğrudan yardım ettiğinde yapılır."
 }

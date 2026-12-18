@@ -17,7 +17,7 @@
     "why": "Başarısız build'lerin nedenleri günlükte dağınık duruyor. Aynı hatanın tekrarlanıp tekrarlanmadığı görülmüyor.",
     "spec": "Mevcut tools/failure-digest aracını düzelt: built_by değerlerini cirak/usta olarak normalize et ve apprentice_handoff kayıtlarından sahiplik türet; ISO tarihleri doğru biçimde karşılaştır ve 2026-01-9 gibi hatalı biçimleri geçerli sayma; araç için günlük/haftalık otomatik çalışma tetikleyicisi tanımla ve mevcut markdown formatını koru; gerçek state/log.jsonl örneğiyle çalıştır, pytest testleri ekle ve hata durumlarında çökmeden özet üret.",
     "priority": 4,
-    "status": "pending",
+    "status": "done",
     "attempts": 0,
     "source": "seed",
     "track": "self",
@@ -53,7 +53,9 @@
       "risks": "Mevcut araçta kullanılan markdown başlıkları ve log alan adları farklıysa aynı isimler korunmalı; hook yalnızca state/ okumalı ve state/ veya docs/ altına yazmalı, ağ veya token kullanmamalı.",
       "summary": "Başarısız build'leri günlük/haftalık özetleyen failure-digest aracı, built_by değerlerini cirak/usta olarak normalize edecek ve apprentice_handoff kayıtlarından sahiplik türetecek; ISO tarihleri güvenli biçimde karşılaştırıp 2026-01-9 gibi hatalı değerleri geçersiz sayacak.",
       "model": "minimaxai/minimax-m3.1-flash"
-    }
+    },
+    "built_by": "mehmet",
+    "note": "Mehmet'in isteğiyle tamamlandı (18 Ara): sahiplik, tarih karşılaştırması ve hook düzeltildi; çıktı state/failures.md."
   },
   {
     "slug": "weekly-report",
@@ -61,10 +63,12 @@
     "why": "Günlük döngü mailleri tek tek geliyor. Haftalık toplu bir özet, sistemin gidişatını görmeyi kolaylaştırır.",
     "spec": "- tools/weekly-report/report.py: son 7 günün log kayıtlarından düz metin rapor üretir\n- İçerik: kaç döngü, açılan PR'lar, başarısızlar, eklenen fikirler\n- Mail göndermez, sadece metni üretir (stdout)\n- Testler: örnek log'dan rapor içeriği",
     "priority": 3,
-    "status": "pending",
+    "status": "done",
     "attempts": 0,
     "source": "seed",
-    "track": "self"
+    "track": "self",
+    "built_by": "mehmet",
+    "note": "Mehmet'in isteğiyle tamamlandı (18 Ara): her konseyden sonra state/weekly.md."
   },
   {
     "slug": "council-json-repair",
@@ -130,7 +134,8 @@
     },
     "apprentice_error": "Çırak notu: (bitirmeden durdu, son düşüncesi) THOUGHT: Board dosyalarında önerilerin nasıl saklandığını görmek istiyorum; hook ekleyip eklemeye karar vereceğim (araç yalnızca okuyup stdout'a yazmalı).\n\ntools/decision-memory/tests altında test yok.",
     "built_by": "usta",
-    "pr": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/20"
+    "pr": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/20",
+    "note": "18 Ara: konsey artık her onayda bu aracı kullanıyor; reddedilmiş fikre benzeyen öneri backlog'a girmez."
   },
   {
     "slug": "quota-panel",
@@ -139,7 +144,7 @@
     "spec": "failure-digest'in çıktısını ve mevcut self günlüğünü (state/log.jsonl) okuyarak rol bazlı Claude/NVIDIA istek sayısını ve toplamları tek bir metin raporunda gösterir. failure-digest merge edilmemişse veya çıktısı bulunamazsa uyarı verir ve yapıma alınmaz; bu iş failure-digest merge edilmeden başlamaz. Veri bulunmayan sayaçları 0 olarak göstermez, 'veri yok' yazar. Grafik veya arayüz yok, ağ yok, core/config/.github'a dokunmaz. README ve ağsız pytest testleri (eksik veri, dolu veri) içerir.",
     "priority": 2,
     "track": "self",
-    "status": "pending",
+    "status": "done",
     "attempts": 0,
     "source": "council:20261212-2216",
     "plan": {
@@ -172,7 +177,9 @@
     },
     "depends_on": [
       "failure-digest"
-    ]
+    ],
+    "built_by": "mehmet",
+    "note": "Mehmet'in isteğiyle tamamlandı (18 Ara): docs/quota.html."
   },
   {
     "slug": "github-pulse-scout",
@@ -222,7 +229,8 @@
     },
     "apprentice_error": "Çırak notu: (bitirmeden durdu, son düşüncesi) THOUGHT: Araçlar dizini README'sini ve docs panelinin yapısını kontrol edeyim; ayrıca `state/board` içeriğine bakayım.\n\ntools/github-pulse-scout/tests altında test yok.",
     "built_by": "usta",
-    "pr": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/22"
+    "pr": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/22",
+    "note": "18 Ara: hız sınırında bir kez bekleyip yeniden dener; sonuçları state/pulse.json'a yazar, konsey external_trends olarak görür."
   },
   {
     "slug": "log-panel-mac-baslatici",

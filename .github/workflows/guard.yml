@@ -30,6 +30,14 @@ jobs:
             python -m pytest tools -q
           fi
 
+      - name: App tests (JavaScript)
+        run: |
+          for d in tools/*/; do
+            if ls "$d"tests/*.test.mjs >/dev/null 2>&1; then
+              echo "== $d"; (cd "$d" && node --test) || exit 1
+            fi
+          done
+
       - name: Protected paths
         # mycel-bot'un PR'ları çekirdeğe dokunamaz. Senin elle açtığın PR'lar serbest.
         if: startsWith(github.head_ref, 'mycel/')
