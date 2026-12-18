@@ -1,0 +1,1 @@
+{"after": ["council"], "run": ["python", "tools/weekly-report/weekly_report.py"]}

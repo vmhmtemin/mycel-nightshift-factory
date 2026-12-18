@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import subprocess
+from pathlib import Path
 
 from core import claude, sandbox, thinker
 from core.config import PROMPTS_DIR, ROOT, TOOLS_DIR
@@ -10,7 +11,7 @@ from core.config import PROMPTS_DIR, ROOT, TOOLS_DIR
 # Builder'ın kullanabileceği araçlar. Git, ağ ve rastgele komutlar yok.
 ALLOWED_TOOLS = ",".join([
     "Read", "Write", "Edit", "Glob", "Grep",
-    "Bash(python -m pytest:*)", "Bash(python:*)", "Bash(ls:*)",
+    "Bash(python -m pytest:*)", "Bash(python:*)", "Bash(ls:*)", "Bash(node --test:*)",
 ])
 
 
@@ -53,17 +54,43 @@ def run_builder(item: dict, cfg: dict) -> tuple[bool, str]:
 
 
 def run_tests(slug: str) -> tuple[bool, str]:
-    """Aracın kendi testlerini çalıştırır. Test yoksa başarısız sayılır."""
+    """Aracın kendi testlerini çalıştırır: Python (test_*.py) ve/veya JavaScript (*.test.mjs).
+
+    Test yoksa başarısız sayılır. Python testleri ağ bekçisiyle, JavaScript testleri internetsiz
+    Docker kutusunda çalışır (kutu yoksa doğrudan node ile).
+    """
     tests = TOOLS_DIR / slug / "tests"
-    if not tests.exists() or not any(tests.glob("test_*.py")):
-        return False, f"tools/{slug}/tests altında test yok."
+    py = tests.exists() and any(tests.glob("test_*.py"))
+    js = tests.exists() and any(tests.glob("*.test.mjs"))
+    if not (py or js):
+        return False, f"tools/{slug}/tests altında test yok (test_*.py ya da *.test.mjs)."
+    ok, out = True, ""
     with sandbox.protect_state(f"tests:{slug}"):
-        try:
-            proc = subprocess.run(
-                ["python", "-m", "pytest", str(tests), "-q", "-p", "no:cacheprovider"],
-                cwd=ROOT, capture_output=True, text=True, timeout=600,
-                env=sandbox.safe_env(net_allow=[]),  # testler her zaman ağsız
-            )
-        except subprocess.TimeoutExpired:
-            return False, "Testler 10 dakikada bitmedi."
-    return proc.returncode == 0, (proc.stdout + proc.stderr)[-3000:]
+        runs = ([(["python", "-m", "pytest", str(tests), "-q", "-p", "no:cacheprovider"], ROOT)]
+                if py else []) + ([node_test_cmd(slug)] if js else [])
+        for cmd, cwd in runs:
+            try:
+                proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=600,
+                                      env=sandbox.safe_env(net_allow=[]))  # testler her zaman ağsız
+            except (subprocess.TimeoutExpired, FileNotFoundError) as e:
+                return False, f"Testler çalıştırılamadı: {type(e).__name__}"
+            ok = ok and proc.returncode == 0
+            out += (proc.stdout + proc.stderr)[-1500:]
+    return ok, out[-3000:]
+
+
+def node_test_cmd(slug: str) -> tuple[list[str], Path]:
+    """JavaScript testleri: mümkünse internetsiz Docker kutusunda, değilse doğrudan node.
+
+    `node --test` argümansız çalışınca bulunduğu klasörde *.test.mjs dosyalarını kendisi bulur
+    (Node 18 ve 22'de aynı davranış). (komut, çalışma klasörü) döndürür.
+    """
+    import shutil
+    image = "mycel-agent:latest"
+    if shutil.which("docker") and subprocess.run(
+            ["docker", "image", "inspect", image], capture_output=True).returncode == 0:
+        tool = (TOOLS_DIR / slug).resolve()
+        return (["docker", "run", "--rm", "--network", "none", "--memory", "512m",
+                 "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+                 "-v", f"{tool}:/t:ro", "-w", "/t", image, "node", "--test"], ROOT)
+    return ["node", "--test"], TOOLS_DIR / slug

@@ -2,6 +2,8 @@
 
 Autonomous agents that write, test and ship their own tooling — one cycle a night.
 
+**Görev:** Tarayıcıda çalışan, sunucusuz, Türkçe mikro web araçları üreten otonom bir fabrika. Fikirler GitHub'da yükselen projelerden (pulse-scout) gelir; merge edilen araçlar [vitrinde](https://vmhmtemin.github.io/mycel-nightshift-factory/apps/) yayınlanır.
+
 Kendi aletlerini yazarak büyüyen otonom agent sistemi. Agent'lar konsey olarak toplanır, tartışır, karar verir; Düşünür onaylanan işin teknik planını çıkarır; Çırak (NVIDIA) işi önce kendisi dener, başaramazsa Usta (Claude) devralır ve PR açar.
 
 ```
@@ -19,7 +21,8 @@ Kâşif → Tüccar → Kullanıcı → Şüpheci     backlog → Çırak (NVIDI
 
 | Hat | Ne |
 |---|---|
-| `self` | Mycel'in kendi işini kolaylaştıran araç |
+| `app` | **Ana hat.** Türkçe, tek sayfalık, sunucusuz web aracı; merge edilince vitrinde yayınlanır |
+| `self` | Mycel'in kendi işini kolaylaştıran araç (sadece fabrikaya yardım ediyorsa) |
 | `gift` | Agent'ların beğendiği bir araca Mehmet'in Mac'inde kullanacağı arayüz |
 | `money` | Para kazandırma potansiyeli olan MVP. Yayın, hesap ve para işleri insan onayında. |
 

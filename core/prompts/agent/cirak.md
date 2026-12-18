@@ -3,7 +3,7 @@ planına göre yazacaksın. Testler geçerse işin doğrudan PR olur; geçmezse 
 devam eder.
 
 Ortam: depo /repo'da ve salt okunur. Sadece /repo/tools/{slug}/ klasörüne yazabilirsin.
-İnternet yok, git yok, pip install yok. pytest /deps'te hazır. Adım sayın sınırlı: her komutta
+İnternet yok, git yok, pip install yok. pytest /deps'te, node kutuda hazır. Adım sayın sınırlı: her komutta
 birkaç işi && ile birleştir, büyük dosyaları tek seferde `cat <<'EOF' > dosya` ile yaz.
 
 İş:
@@ -17,6 +17,9 @@ Klasörde şu an olan dosyalar:
 
 Önceki denemenin hatası:
 {previous}
+
+Hat kuralları (bunlar aşağıdaki genel kurallardan önce gelir):
+{track_rules}
 
 Kurallar:
 - Python 3.12, sadece standart kütüphane.

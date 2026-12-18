@@ -366,8 +366,10 @@ def test_next_build_respects_interval(tmp_path):
     b = Budget(LIMITS, tmp_path / "bud.json")
     b.state["last_build"] = "2026-12-12"
     now = datetime(2026, 12, 12, 22, 0, tzinfo=timezone.utc)  # İstanbul 13 Aralık 01:00
-    nb = council.next_build(CFG, b, bl, now)
+    cfg2 = {**CFG, "budget": {**CFG["budget"], "build_every_n_days": 2}}
+    nb = council.next_build(cfg2, b, bl, now)
     assert nb["when_istanbul"] == "2026-12-14 03:13"            # bu gece değil, 2 gün sonra
+    assert council.next_build(CFG, b, bl, now)["when_istanbul"] == "2026-12-13 03:13"  # her gün
     assert nb["item"] == "hata-ozeti" and nb["who"].startswith("Çırak")
 
 
@@ -596,3 +598,41 @@ def test_scheduled_duplicate_is_skipped(tmp_path, monkeypatch):
     (tmp_path / f"{recent}.json").unlink()
     (tmp_path / "20200101-0000.json").write_text("{}")
     assert council.event_without_news(CFG) is None
+
+
+
+# --- fabrika: app hattı, JS testleri, karar hafızası ----------------------
+
+def test_app_tests_run_with_node(tmp_path, monkeypatch):
+    import shutil, pytest
+    if not shutil.which("node"):
+        pytest.skip("node yok")
+    from core import builder
+    t = tmp_path / "tools" / "sayac" / "tests"; t.mkdir(parents=True)
+    (t.parent / "app").mkdir()
+    (t.parent / "app" / "logic.js").write_text("export const ikiKat = (n) => n * 2;\n")
+    (t / "logic.test.mjs").write_text(
+        "import test from 'node:test'; import assert from 'node:assert';\n"
+        "import { ikiKat } from '../app/logic.js';\n"
+        "test('iki kat', () => assert.equal(ikiKat(3), 6));\n")
+    monkeypatch.setattr(builder, "TOOLS_DIR", tmp_path / "tools")
+    monkeypatch.setattr(builder, "node_test_cmd", lambda slug: (["node", "--test"], t.parent))
+    ok, out = builder.run_tests("sayac")
+    assert ok, out
+    (t / "logic.test.mjs").write_text(
+        "import test from 'node:test'; import assert from 'node:assert';\n"
+        "test('bozuk', () => assert.equal(1, 2));\n")
+    assert not builder.run_tests("sayac")[0]
+
+
+def test_app_track_rules_reach_apprentice():
+    from core import apprentice
+    assert "logic.js" in apprentice.track_rules({"track": "app"})
+    assert apprentice.track_rules({"track": "uzay"}) == "(yok)"
+
+
+def test_council_blocks_remembered_rejections(monkeypatch):
+    monkeypatch.setattr(council, "remembered_rejection",
+                        lambda a: {"slug": "eski", "reason": "Mehmet iptal etti"} if a["slug"] == "x" else None)
+    assert council.remembered_rejection({"slug": "x"})["slug"] == "eski"
+    assert council.remembered_rejection({"slug": "y"}) is None

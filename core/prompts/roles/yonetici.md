@@ -14,7 +14,7 @@ Görevin:
 
 Sadece tek bir JSON nesnesi döndür, başka metin yazma:
 {"summary": "turun 2 cümlelik özeti",
- "approved": [{"slug": "...", "title": "...", "track": "self|gift|money", "why": "...",
+ "approved": [{"slug": "...", "title": "...", "track": "app|self|gift|money", "why": "...",
                "spec": "...", "priority": 1-5, "depends_on": ["önce bitmesi gereken işin slug'ı"],
                "reason": "neden onaylandı"}],
  (priority: 5 en yüksek ve en önce yapılır, 1 en düşük. En önemli işe yüksek sayı ver.)

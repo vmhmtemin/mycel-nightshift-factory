@@ -75,6 +75,9 @@ jobs:
           git fetch origin main
           git checkout -B main origin/main
 
+      - name: Agent kutusu (Python + Node, internetsiz çalışır)
+        run: docker build -q -t mycel-agent:latest core/agent_image || echo "agent kutusu kurulamadı"
+
       - name: Git identity
         run: |
           git config user.name "mycel-bot"

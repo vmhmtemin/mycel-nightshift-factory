@@ -1,0 +1,1 @@
+{"after": ["council", "build"], "run": ["python", "tools/failure-digest/failure_digest.py"]}

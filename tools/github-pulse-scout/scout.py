@@ -17,7 +17,9 @@ API = "https://api.github.com/search/repositories"
 MAX_KEYWORDS = 5
 PER_KEYWORD = 10
 SLEEP_SECONDS = 6.0
+RETRY_WAIT = 30.0     # hız sınırında bir kez bekleyip yeniden dene
 TIME_BUDGET = 100.0
+IDEAS_PATH = ROOT / "state" / "pulse.json"
 RATE_NOTE = "Anonim GitHub aramasında dakikada 10 istek sınırı vardır; bu 5 kelimeye yeter."
 
 
@@ -146,7 +148,8 @@ def _last_report_date(state_path: Path) -> str | None:
 def run_scout(keywords_path: str, out_html: str, out_md: str | None, state_path: str,
               today: date | None = None, fetch: Callable[[str], dict] = fetch_json,
               backlog_path: str | None = None, sleep: Callable[[float], None] = time.sleep,
-              clock: Callable[[], float] = time.monotonic) -> int:
+              clock: Callable[[], float] = time.monotonic,
+              ideas_path: Path | None = None) -> int:
     """Taramayı yapar; günde bir kez. En az bir kelime başarılıysa rapor yazılır ve tarih kaydedilir."""
     today = today or datetime.now(timezone.utc).date()
     if _last_report_date(Path(state_path)) == today.isoformat():
@@ -169,7 +172,14 @@ def run_scout(keywords_path: str, out_html: str, out_md: str | None, state_path:
             sleep(SLEEP_SECONDS)
         first = False
         try:
-            repos = search_repos(kw, today, fetch, backlog)
+            try:
+                repos = search_repos(kw, today, fetch, backlog)
+            except RateLimited:
+                # Paylaşılan Actions IP'leri anonim limiti doldurmuş olabilir: bir kez bekle.
+                if clock() - start + RETRY_WAIT > TIME_BUDGET:
+                    raise
+                sleep(RETRY_WAIT)
+                repos = search_repos(kw, today, fetch, backlog)
             ok += 1
         except RateLimited as e:
             report["errors"].append(f"{kw}: hız sınırı ({e}); kalan kelimeler atlandı")
@@ -192,7 +202,24 @@ def run_scout(keywords_path: str, out_html: str, out_md: str | None, state_path:
     if out_md:
         Path(out_md).write_text(render_markdown(report), encoding="utf-8")
     Path(state_path).write_text(json.dumps({"last_report": today.isoformat()}), encoding="utf-8")
+    write_ideas(report, ideas_path)
     return 0
+
+
+def write_ideas(report: dict, path: Path | None = None) -> None:
+    """Konseyin okuyacağı kısa, temizlenmiş liste (state/pulse.json).
+
+    Açıklamalar yabancıların yazdığı metindir: kısaltılır, tek satıra indirilir; konsey bunları
+    bilgi olarak okur, talimat olarak değil.
+    """
+    path = path or IDEAS_PATH
+    items = [{"name": r["name"], "url": r["url"], "stars": r["stars"],
+              "language": r.get("language"),
+              "description": " ".join(str(r.get("description") or "").split())[:120]}
+             for r in report["repos"][:25]]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"date": report["date"], "repos": items},
+                               ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:

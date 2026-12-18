@@ -1,10 +1,12 @@
 """Hata özeti: state/log.jsonl'i salt okunur okuyup başarısızlıkları özetler."""
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 BILINMIYOR = "bilinmiyor"
-SAHIP = {"apprentice": "Çırak", "master": "Usta"}
+SAHIP = {"cirak": "Çırak", "usta": "Usta", "apprentice": "Çırak", "master": "Usta"}
+OUT = Path(__file__).resolve().parents[2] / "state" / "failures.md"
 
 
 def _get(rec, *keys):
@@ -16,13 +18,23 @@ def _get(rec, *keys):
     return BILINMIYOR
 
 
+def _parse_ts(value: str):
+    """ISO zamanı güvenle çözümler; bozuk değer (örn. '2026-01-9') None olur."""
+    try:
+        t = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
 def _group(rows):
     """(anahtar, tarih) listesinden {anahtar: [sayı, son tarih]} üretir."""
     out = {}
     for key, ts in rows:
         c = out.setdefault(key, [0, ""])
         c[0] += 1
-        if ts != BILINMIYOR and ts > c[1]:
+        t = _parse_ts(ts)
+        if t is not None and (not c[1] or t > _parse_ts(c[1])):
             c[1] = ts
     return out
 
@@ -75,8 +87,12 @@ def summarize(log_path="state/log.jsonl") -> str:
             hooks.append(((who(r), _get(r, "stage"), _get(r, "reason", "error")), ts(r)))
         elif ev == "apprentice_handoff":
             handoff.append(((who(r),), ts(r)))
+            owner.setdefault(who(r), "Usta (Çırak'tan devraldı)")
         elif ev == "pr_opened":
-            owner[who(r)] = SAHIP.get(r.get("built_by"), BILINMIYOR)
+            name = SAHIP.get(str(r.get("built_by", "")).lower(), BILINMIYOR)
+            if name == "Usta" and owner.get(who(r), "").startswith("Usta ("):
+                continue  # devir bilgisi daha açıklayıcı
+            owner[who(r)] = name
     L = ["# Hata özeti", ""]
     L += _section("Başarısız yapımlar (build_failed)", _group(failed),
                   lambda k: f"{k[0]}: {k[1]}")
@@ -93,5 +109,15 @@ def summarize(log_path="state/log.jsonl") -> str:
     return "\n".join(L) + "\n"
 
 
+def main(argv: list[str]) -> int:
+    """Hook olarak çalışır: raporu state/failures.md'ye yazar (argüman verilirse stdout'a basar)."""
+    root = Path(__file__).resolve().parents[2]
+    if argv:
+        print(summarize(argv[0]), end="")
+        return 0
+    OUT.write_text(summarize(root / "state" / "log.jsonl"), encoding="utf-8")
+    return 0
+
+
 if __name__ == "__main__":
-    print(summarize(sys.argv[1] if len(sys.argv) > 1 else "state/log.jsonl"), end="")
+    sys.exit(main(sys.argv[1:]))
