@@ -121,3 +121,4 @@
 {"time": "2026-12-18T22:37:20+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
 {"time": "2026-12-18T22:39:57+00:00", "event": "council_done", "round": "20261218-2227", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-18T22:40:57+00:00", "event": "tool_trial", "item": "github-pulse-scout", "status": "Submitted", "steps": 14, "seconds": 54.8, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
+{"time": "2026-12-19T05:00:22+00:00", "event": "build_skipped", "reason": "backlog boş"}
