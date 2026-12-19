@@ -1,0 +1,55 @@
+{
+  "round": "20261219-2142",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "time": "2026-12-19T21:42:25+00:00",
+      "text": "Sistem durumunda acil bir tıkanıklık görünmüyor; 'metin-fark-bulucu' sıradaki gece yapımını bekliyor. Günlükteki model çöküşleri ve 429 hataları dış servis kaynaklı olup konsey içinden çözülecek bir durum değil. Bu turda fabrikaya yeni bir yük getirmemek adına ekleyecek yeni bir önerim yok.",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-19T21:46:25+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-19T21:48:59+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-19T21:53:00+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "Bu turda yeni öneri gelmedi; Tüccar, Kullanıcı ve Şüpheci mesajları çözülemedi, Kâşif ise eklenecek yeni bir şey olmadığını bildirdi. 'metin-fark-bulucu' zaten backlog'da pending ve 03:13'teki gece yapımında sırada, bu yüzden yeni onay verilmedi.",
+    "approved": [],
+    "rejected": [],
+    "directive_replies": [],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": []
+  }
+}
