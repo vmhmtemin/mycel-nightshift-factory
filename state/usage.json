@@ -3,14 +3,6 @@
     "log-panel": {
       "runs": [
         {
-          "time": "2026-12-17T06:44:48+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
-        },
-        {
           "time": "2026-12-17T13:51:56+00:00",
           "stage": "council",
           "kind": "hook",
@@ -81,10 +73,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-19T13:03:23+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-19T05:57:49+00:00",
+      "last_ok": "2026-12-19T13:03:23+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -165,6 +165,14 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-19T13:03:23+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
@@ -184,7 +192,7 @@
           "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\n- tools/failure-digest state/log.jsonl ile çalıştırıldı, /"
         ]
       },
-      "last_ok": "2026-12-19T05:57:23+00:00"
+      "last_ok": "2026-12-19T13:03:23+00:00"
     },
     "decision-memory": {
       "runs": [],
@@ -205,14 +213,6 @@
     },
     "github-pulse-scout": {
       "runs": [
-        {
-          "time": "2026-12-17T00:43:07+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.2,
-          "output": "ai agent: hız sınırı (HTTP 403); kalan kelimeler atlandı\n"
-        },
         {
           "time": "2026-12-17T06:44:48+00:00",
           "stage": "council",
@@ -284,10 +284,18 @@
           "ok": true,
           "seconds": 26.3,
           "output": ""
+        },
+        {
+          "time": "2026-12-19T13:03:23+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.1,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-19T05:57:49+00:00",
+      "last_ok": "2026-12-19T13:03:23+00:00",
       "trial": {
         "hash": "e4042e5ea0e49275",
         "time": "2026-12-18T22:40:57+00:00",
@@ -368,10 +376,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-19T13:03:23+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-19T05:57:23+00:00",
+      "last_ok": "2026-12-19T13:03:23+00:00",
       "trial": {
         "hash": "6ab706eda5187819",
         "time": "2026-12-18T00:26:20+00:00",
@@ -447,10 +463,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-19T13:03:23+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-19T05:57:49+00:00",
+      "last_ok": "2026-12-19T13:03:23+00:00",
       "trial": {
         "hash": "efe8d068826051d2",
         "time": "2026-12-18T05:19:01+00:00",
@@ -519,10 +543,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-19T13:03:23+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-19T05:57:49+00:00",
+      "last_ok": "2026-12-19T13:03:23+00:00",
       "trial": {
         "hash": "2969ef5464006d9f",
         "time": "2026-12-18T06:08:28+00:00",
