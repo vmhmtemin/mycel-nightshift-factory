@@ -1,54 +1,75 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "repos": [
-  {
-   "name": "xsser/agx",
-   "url": "https://github.com/xsser/agx",
-   "stars": 740,
-   "language": "Python",
-   "description": "2x your Antigravity & Gemini quota — Bridge Gemini Web Agent (4 Carbon Deep Think) into Antigravity Subagents, Tailscale"
-  },
   {
    "name": "huizhi-ai/AI-IAM",
    "url": "https://github.com/huizhi-ai/AI-IAM",
-   "stars": 450,
+   "stars": 783,
    "language": "Java",
    "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX "
   },
   {
-   "name": "crispens/fanqiecli",
-   "url": "https://github.com/crispens/fanqiecli",
-   "stars": 373,
-   "language": "Shell",
-   "description": "🍅 番茄小说下载器 & 免费在线阅读器 · 单文件 CLI 与 AI Agent Skill | Fanqie Novel Downloader"
+   "name": "xuliang2024/lowb",
+   "url": "https://github.com/xuliang2024/lowb",
+   "stars": 576,
+   "language": "TypeScript",
+   "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价"
   },
   {
    "name": "voyager-so/physika",
    "url": "https://github.com/voyager-so/physika",
-   "stars": 319,
+   "stars": 486,
    "language": "Python",
    "description": "Physics engine for AI agents. Rigid bodies, fracture and destruction for Blender, up to 15x faster and more correct than"
   },
   {
+   "name": "crispens/fanqiecli",
+   "url": "https://github.com/crispens/fanqiecli",
+   "stars": 481,
+   "language": "Shell",
+   "description": "🍅 番茄小说下载器 & 免费在线阅读器 · 单文件 CLI 与 AI Agent Skill | Fanqie Novel Downloader"
+  },
+  {
+   "name": "rustyardorg/rustyard",
+   "url": "https://github.com/rustyardorg/rustyard",
+   "stars": 445,
+   "language": "Rust",
+   "description": "Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an o"
+  },
+  {
+   "name": "Blu3Plus87/godot-4-4",
+   "url": "https://github.com/Blu3Plus87/godot-4-4",
+   "stars": 294,
+   "language": "Rust",
+   "description": "Godot 4 4 is a free open source game engine for 2D and 3D projects, giving developers a scene based editor and node syst"
+  },
+  {
    "name": "soflomart/proof-of-humanity",
    "url": "https://github.com/soflomart/proof-of-humanity",
-   "stars": 245,
+   "stars": 247,
    "language": "TypeScript",
    "description": "Web4 - the human-only layer of the internet. Proof of personhood, Proof-of-Process for content, an Agent Shield against "
   },
   {
-   "name": "amElnagdy/design-hillclimb",
-   "url": "https://github.com/amElnagdy/design-hillclimb",
-   "stars": 226,
-   "language": "JavaScript",
-   "description": "Improve a UI screen in rounds: a council of other AI models scores screenshots, your agent fixes what they find, and a f"
+   "name": "witnesstodark/broken-sky",
+   "url": "https://github.com/witnesstodark/broken-sky",
+   "stars": 233,
+   "language": "C++",
+   "description": "World of Oldcraft: The Broken Sky. An online MMO in Unreal Engine 5.9, built with AI agents. Play it, take it apart, bui"
   },
   {
-   "name": "xuliang2024/lowb",
-   "url": "https://github.com/xuliang2024/lowb",
-   "stars": 194,
-   "language": "TypeScript",
-   "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价"
+   "name": "momozi1996/awesome-gpt-6.3-astra-games",
+   "url": "https://github.com/momozi1996/awesome-gpt-6.3-astra-games",
+   "stars": 217,
+   "language": null,
+   "description": "GPT-6.3 Astra 游戏合集 🎮 154+ 款可直接在浏览器体验的 AI / 实验性 / 独立小游戏，50+ 原始的提示词prompt"
+  },
+  {
+   "name": "zeeekh35k/ai-trading-agent",
+   "url": "https://github.com/zeeekh35k/ai-trading-agent",
+   "stars": 196,
+   "language": "Python",
+   "description": "AI trading agent for US stocks: a stock scanner, stock picker and prediction engine in one CLI. Factor screening across "
   },
   {
    "name": "antonaraujo28/gap",
@@ -100,13 +121,6 @@
    "description": "Araxis Merge; file comparison and merge tool for the Windows desktop; three-way merge, folder sync and byte-level diff. "
   },
   {
-   "name": "witnesstodark/broken-sky",
-   "url": "https://github.com/witnesstodark/broken-sky",
-   "stars": 189,
-   "language": "C++",
-   "description": "World of Oldcraft: The Broken Sky. An online MMO in Unreal Engine 5.9, built with AI agents. Play it, take it apart, bui"
-  },
-  {
    "name": "imad2562/foundry-hiero",
    "url": "https://github.com/imad2562/foundry-hiero",
    "stars": 187,
@@ -128,51 +142,37 @@
    "description": "Polybrush is a 3D modeling and sculpting tool for Unity that lets developers blend textures, blend colors, and sculpt me"
   },
   {
-   "name": "momozi1996/awesome-gpt-6.3-astra-games",
-   "url": "https://github.com/momozi1996/awesome-gpt-6.3-astra-games",
-   "stars": 180,
-   "language": null,
-   "description": "GPT-6.3 Astra 游戏合集 🎮 154+ 款可直接在浏览器体验的 AI / 实验性 / 独立小游戏，50+ 原始的提示词prompt"
+   "name": "ndragun92/gamedev-craft",
+   "url": "https://github.com/ndragun92/gamedev-craft",
+   "stars": 187,
+   "language": "Python",
+   "description": "Practical game development skills and guidelines for AI coding agents. Lessons from building and shipping real games. Co"
   },
   {
-   "name": "Borix-FX-Download/.github",
-   "url": "https://github.com/Borix-FX-Download/.github",
-   "stars": 174,
+   "name": "Boris-FX-Download/.github",
+   "url": "https://github.com/Boris-FX-Download/.github",
+   "stars": 91,
    "language": null,
    "description": "Boris FX is a professional creative software developer known for its tools for video editing, visual effects, motion gra"
   },
   {
-   "name": "web-casa/divemakeup",
-   "url": "https://github.com/web-casa/divemakeup",
-   "stars": 170,
-   "language": "Go",
-   "description": "Open-source, cross-platform Skydive alternative — 100% Go + MyGo Native GPU real-time visual desktop tutor & controllabl"
-  },
-  {
-   "name": "Blu3Plus87/godot-4-4",
-   "url": "https://github.com/Blu3Plus87/godot-4-4",
-   "stars": 123,
+   "name": "Brookurtouch/swiper-js-carousel-builder",
+   "url": "https://github.com/Brookurtouch/swiper-js-carousel-builder",
+   "stars": 88,
    "language": "Rust",
-   "description": "Godot 4 4 is a free open source game engine for 2D and 3D projects, giving developers a scene based editor and node syst"
+   "description": "Swiper JS Carousel Builder is a visual slider and carousel editor powered by Swiper.js that lets users design responsive"
   },
   {
    "name": "anomalyco/thorn",
    "url": "https://github.com/anomalyco/thorn",
-   "stars": 83,
+   "stars": 84,
    "language": "Shell",
    "description": "a package manager and build system with JavaScript recipes, written in Blood"
   },
   {
-   "name": "zackruce/fxckmcp",
-   "url": "https://github.com/zackruce/fxckmcp",
-   "stars": 63,
-   "language": "JavaScript",
-   "description": "Rust-accelerated, zero-npm-dependency local PC MCP server for Claude Web, ChatGPT, Gemini Web & local AI clients — 36 to"
-  },
-  {
    "name": "Yhmx6/YHMX",
    "url": "https://github.com/Yhmx6/YHMX",
-   "stars": 58,
+   "stars": 72,
    "language": "JavaScript",
    "description": "基于Astra6.3生成的鹰角风味个人网站，包括三种地形设计，类终末地的导航栏，灵感手记等等"
   }

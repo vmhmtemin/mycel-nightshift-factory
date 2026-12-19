@@ -122,3 +122,8 @@
 {"time": "2026-12-18T22:39:57+00:00", "event": "council_done", "round": "20261218-2227", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-18T22:40:57+00:00", "event": "tool_trial", "item": "github-pulse-scout", "status": "Submitted", "steps": 14, "seconds": 54.8, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
 {"time": "2026-12-19T05:00:22+00:00", "event": "build_skipped", "reason": "backlog boş"}
+{"time": "2026-12-19T05:45:02+00:00", "event": "council_started", "round": "20261219-0545", "directives": []}
+{"time": "2026-12-19T05:50:21+00:00", "event": "message_unparsed", "role": "tuccar", "raw": ""}
+{"time": "2026-12-19T05:50:56+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
+{"time": "2026-12-19T05:57:23+00:00", "event": "plan_failed", "item": "metin-fark-bulucu"}
+{"time": "2026-12-19T05:57:23+00:00", "event": "council_done", "round": "20261219-0545", "added": ["metin-fark-bulucu"], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}

@@ -321,5 +321,17 @@
     "apprentice_error": "Testler geçti ama Şüpheci incelemesi reddetti: Testler gerçek uygulamayı (logic.js) test etmiyor; yalnızca Python'da yeniden yazılmış bir kopyayı doğruluyor ve planın istediği node:test ES modül testi yok. Dönüştürmenin Blob/MIME/data URL üretimi, kalite sınırlaması (0..1), PNG'de kalitenin uygulanmaması ve dönüştürme sırasında ağ isteği yapılmaması hiç test edilmiyor; yani asıl işlevi kanıtlayan testler eksik.",
     "built_by": "usta",
     "pr": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/25"
+  },
+  {
+    "slug": "metin-fark-bulucu",
+    "title": "Hızlı Metin ve Kod Karşılaştırıcı",
+    "why": "Backlog boş, fabrika duruyor; tarayıcıda çalışan, veriyi sunucuya göndermeyen küçük bir app aracı app-vitrin'i besler.",
+    "spec": "- tools/metin-fark-bulucu/app/ altında tamamen istemci taraflı, sıfır ağ isteği yapan, tek sayfalık Türkçe araç (statik HTML/JS/CSS). app-vitrin bunu docs/apps/ altına yayınlar.\n- Diff mantığı ayrı bir diff.js modülünde: satır bazlı LCS (Myers benzeri) ile ekleme/silme/değişiklik; ardından değişen satır çiftlerinde kelime bazlı vurgulama. Dış kütüphane eklenmez, el yazımı algoritma sade tutulur.\n- Performans sınırı: girdi toplamı çok büyükse (ör. 5000 satırdan fazla) kullanıcıya Türkçe uyarı gösterilir ve karşılaştırma reddedilir; tarayıcıyı kilitlemez.\n- İki panel, panodan yapıştırma, dosya yükleme (.txt/.md/.json/.js/.py vb.), fark özetini panoya kopyalama.\n- Tüm metin textContent ile yazılır (HTML enjeksiyonu yok).\n- README.md: ne yapar, nasıl çalışır, sınırlılıklar (satır sınırı, çok büyük dosyalar, karakter düzeyinde diff yok).\n- tests/test_*.py: ağsız pytest; diff.js mantığına dokunan saf kontroller (dosya yapısı, ağ çağrısı olmaması, diff.js varlığı ve temel sözleşme) ve mümkünse node yoksa atlanan testler.",
+    "priority": 4,
+    "track": "self",
+    "status": "pending",
+    "attempts": 0,
+    "source": "council:20261219-0545",
+    "depends_on": []
   }
 ]

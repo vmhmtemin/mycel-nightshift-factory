@@ -1,0 +1,77 @@
+{
+  "round": "20261219-0545",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "time": "2026-12-19T05:46:21+00:00",
+      "text": "Günlükte fabrikayı kilitleyen operasyonel bir arıza veya tekrarlanan manuel bir iş görünmüyor. Backlog'da yapım bekleyen iş kalmadığı için gece yapımı atlandı. Trendlerde diff ve karşılaştırma ilgisi sürerken, fabrikamızı besleyecek tarayıcı tabanlı pratik bir metin fark bulucu aracı öneriyorum.",
+      "tags": [],
+      "proposals": [
+        {
+          "slug": "metin-fark-bulucu",
+          "title": "Hızlı Metin ve Kod Karşılaştırıcı",
+          "track": "app",
+          "why": "Backlog boşaldığı için yapım durdu. Kullanıcıların veriyi sunucuya aktarmadan tarayıcıda iki metin/kod arasındaki farkları satır ve kelime bazında anında görebileceği hafif ve bağımsız bir Türkçe web aracına ihtiyaç var.",
+          "spec": "- Tamamen tarayıcıda çalışan (Canvas/DOM), iki panelli metin karşılaştırma arayüzü.\n- Satır ve kelime bazında eklenen/silinen/değişen kısımları renkli vurgulama.\n- Panodan yapıştırma, dosya yükleme ve fark özetini panoya kopyalama butonları.\n- docs/apps/metin-fark-bulucu altında sıfır harici bağımlılıkla statik HTML/JS/CSS.",
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-19T05:50:21+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "prime-intellect/intellect-4:free",
+      "provider": "openrouter",
+      "time": "2026-12-19T05:50:56+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "openrouter_supheci",
+      "time": "2026-12-19T05:51:14+00:00",
+      "text": "Kâşif 'metin-fark-bulucu' önerisini ikinci kez sunuyor; önceki turdaki riskler (sıfır bağımlılıkla sağlam diff algoritması, pazar doygunluğu) hâlâ geçerli. PR #25 (resim-format-cevirici) henüz merge edilmediği için backlog boş kalmış; fabrika duruyor. Öneri tek turda bitirilebilir boyuttaysa ve diff kütüphanesi (diff-match-patch ~9KB) vendor edilirse 'merhaba dünya' niteliğinde kabul edilebilir; el yazımı LCS/Myers riskli. Hüküm: koşullu kabul — vendor kütüphane şartı ve README'ye sınırlılık notu eklense priority 3'e düşürülür.",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "Backlog boş; Kâşif ikinci kez metin-fark-bulucu öneriyor, Tüccar ve Kullanıcı mesajları yine çözülemedi. resim-format-cevirici PR'ı hâlâ incelemede olduğundan app hattında tek bir küçük iş onaylandı.",
+    "approved": [
+      {
+        "slug": "metin-fark-bulucu",
+        "title": "Hızlı Metin ve Kod Karşılaştırıcı",
+        "track": "app",
+        "why": "Backlog boş, fabrika duruyor; tarayıcıda çalışan, veriyi sunucuya göndermeyen küçük bir app aracı app-vitrin'i besler.",
+        "spec": "- tools/metin-fark-bulucu/app/ altında tamamen istemci taraflı, sıfır ağ isteği yapan, tek sayfalık Türkçe araç (statik HTML/JS/CSS). app-vitrin bunu docs/apps/ altına yayınlar.\n- Diff mantığı ayrı bir diff.js modülünde: satır bazlı LCS (Myers benzeri) ile ekleme/silme/değişiklik; ardından değişen satır çiftlerinde kelime bazlı vurgulama. Dış kütüphane eklenmez, el yazımı algoritma sade tutulur.\n- Performans sınırı: girdi toplamı çok büyükse (ör. 5000 satırdan fazla) kullanıcıya Türkçe uyarı gösterilir ve karşılaştırma reddedilir; tarayıcıyı kilitlemez.\n- İki panel, panodan yapıştırma, dosya yükleme (.txt/.md/.json/.js/.py vb.), fark özetini panoya kopyalama.\n- Tüm metin textContent ile yazılır (HTML enjeksiyonu yok).\n- README.md: ne yapar, nasıl çalışır, sınırlılıklar (satır sınırı, çok büyük dosyalar, karakter düzeyinde diff yok).\n- tests/test_*.py: ağsız pytest; diff.js mantığına dokunan saf kontroller (dosya yapısı, ağ çağrısı olmaması, diff.js varlığı ve temel sözleşme) ve mümkünse node yoksa atlanan testler.",
+        "priority": 4,
+        "depends_on": [],
+        "reason": "Şüpheci koşullu kabul etti; el yazımı LCS riskini satır sınırı, uyarı ve README sınırlılık notuyla daralttım. Kâşif iki turdur öneriyor, backlog boş."
+      }
+    ],
+    "rejected": [],
+    "directive_replies": [],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": [
+      "metin-fark-bulucu"
+    ]
+  }
+}
