@@ -1,5 +1,6 @@
 {
-  "date": "2026-12-19",
-  "last_build": "2026-12-18",
-  "council": 3
+  "date": "2026-12-20",
+  "last_build": "2026-12-20",
+  "build": 1,
+  "agent_requests": 20
 }
