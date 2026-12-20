@@ -336,5 +336,17 @@
     "apprentice_error": "Testler geçti ama Şüpheci incelemesi reddetti: inceleme yapılamadı",
     "built_by": "usta",
     "pr": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/26"
+  },
+  {
+    "slug": "sql-formatlayici",
+    "title": "Hızlı SQL Biçimlendirici ve Temizleyici",
+    "why": "Backlog boş. Sorguları sunucuya göndermeden tarayıcıda biçimlendiren küçük, bağımsız bir araç.",
+    "spec": "- Kod yalnızca tools/sql-formatlayici/ altına yazılır. Vitrin aracı için sayfa tools/sql-formatlayici/app/ klasöründe durur (index.html, app.js, style.css). docs/ altına doğrudan yazılmaz.\n- Tamamen istemci tarafı, saf JS, sıfır harici bağımlılık ve CDN yok.\n- Özellikler: anahtar kelimeleri büyük/küçük harf yapma, girinti ayarı (2/4 boşluk), tek satıra sıkıştırma (minify) ve temel parantez/tırnak denge denetimi.\n- Kapsam dar tutulur: SELECT/FROM/WHERE/JOIN/GROUP BY/ORDER BY/INSERT/UPDATE/DELETE gibi yaygın ifadeler. Tam SQL ayrıştırıcısı yazılmaz. Tırnak içi metinler ve yorumlar dokunulmadan korunur.\n- Panodan yapıştırma ve tek tıkla kopyalama butonları olur.\n- README.md sınırlılıkları açıkça yazar: lehçe farkları, iç içe karmaşık sorgular ve prosedürel SQL desteklenmez.\n- tests/test_*.py ağsız çalışır. Testler app dosyalarının varlığını, harici URL içermediğini ve JS çekirdek fonksiyonlarının örnek sorgularda beklenen çıktıyı verdiğini denetler. Bunun için node varsa çalıştırılır, yoksa test atlanır (skip).",
+    "priority": 4,
+    "track": "self",
+    "status": "pending",
+    "attempts": 0,
+    "source": "council:20261220-2156",
+    "depends_on": []
   }
 ]
