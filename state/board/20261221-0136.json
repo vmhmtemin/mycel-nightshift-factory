@@ -1,0 +1,55 @@
+{
+  "round": "20261221-0136",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "time": "2026-12-21T01:36:49+00:00",
+      "text": "Önceki turdan bu yana sadece 15 dakika geçti; Mehmet'in merge işlemiyle sistem güncellendi ve 'sql-formatlayici' sonraki yapım için sırada bekliyor. İşleyişte herhangi bir aksama veya elle çözülmesi gereken bir tıkanıklık yok. Bu aşamada yeni bir öneri sunmaya gerek görmüyorum.",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T01:40:50+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T01:44:51+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T01:48:53+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "Önceki turdan 15 dakika geçti ve yeni bir gelişme yok; Kâşif yeni öneri sunmadı, diğer rollerin mesajları çözülemedi. 'sql-formatlayici' backlog'da pending olarak sonraki gece yapımını (22 Aralık 03:13) bekliyor, yeni onay gerekmiyor.",
+    "approved": [],
+    "rejected": [],
+    "directive_replies": [],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": []
+  }
+}

@@ -179,3 +179,11 @@
 {"time": "2026-12-21T01:32:17+00:00", "event": "message_unparsed", "role": "supheci", "raw": ""}
 {"time": "2026-12-21T01:34:20+00:00", "event": "council_done", "round": "20261221-0121", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-21T01:35:28+00:00", "event": "tool_trial", "item": "metin-fark-bulucu", "status": "Submitted", "steps": 8, "seconds": 37.5, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
+{"time": "2026-12-21T01:36:45+00:00", "event": "council_started", "round": "20261221-0136", "directives": []}
+{"time": "2026-12-21T01:40:50+00:00", "event": "message_unparsed", "role": "tuccar", "raw": ""}
+{"time": "2026-12-21T01:40:51+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 429: Too Many Requests"}
+{"time": "2026-12-21T01:44:51+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
+{"time": "2026-12-21T01:44:53+00:00", "event": "provider_failed", "provider": "openrouter_supheci", "reason": "HTTP Error 400: Bad Request"}
+{"time": "2026-12-21T01:48:53+00:00", "event": "message_unparsed", "role": "supheci", "raw": ""}
+{"time": "2026-12-21T01:50:56+00:00", "event": "council_done", "round": "20261221-0136", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-21T01:52:15+00:00", "event": "tool_trial", "item": "resim-format-cevirici", "status": "Submitted", "steps": 7, "seconds": 76.4, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
