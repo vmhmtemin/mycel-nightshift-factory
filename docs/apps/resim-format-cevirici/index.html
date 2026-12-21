@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hızlı Görsel Dönüştürücü</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #0f1115; color: #e7e9ee; }
+header { padding: 24px 20px; border-bottom: 1px solid #2a2f3a; background: #161a22; }
+h1 { margin: 0 0 8px; font-size: 22px; }
+p.sub { margin: 0; color: #9aa3b2; font-size: 14px; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 20px; }
+.drop { border: 2px dashed #3a4152; border-radius: 12px; padding: 40px 20px; text-align: center; margin-bottom: 20px; cursor: pointer; transition: border-color .2s; }
+.drop.dragover { border-color: #5b8cff; background: #1c212c; }
+.drop input { display: none; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+@media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+.card { background: #161a22; border: 1px solid #2a2f3a; border-radius: 12px; padding: 16px; }
+label { display: block; font-size: 13px; color: #9aa3b2; margin-bottom: 6px; }
+select, input[type=range] { width: 100%; background: #0f1115; color: #e7e9ee; border: 1px solid #3a4152; border-radius: 8px; padding: 8px; }
+button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #5b8cff; color: #fff; font-weight: 600; cursor: pointer; margin-top: 8px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.preview { margin-top: 16px; text-align: center; }
+.preview img { max-width: 100%; max-height: 300px; border: 1px solid #2a2f3a; border-radius: 8px; display: none; margin: 0 auto; }
+.info { font-size: 13px; color: #9aa3b2; margin-top: 8px; }
+.warn { background: #3a2a12; border: 1px solid #7a5a1a; color: #f0c47a; border-radius: 8px; padding: 12px; margin-top: 16px; font-size: 13px; display: none; }
+.warn b { color: #ffd98a; }
+.matrix { font-size: 12px; color: #6a7280; margin-top: 12px; border-top: 1px solid #2a2f3a; padding-top: 12px; }
+.matrix table { width: 100%; border-collapse: collapse; }
+.matrix th, .matrix td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #2a2f3a; }
+.matrix .yes { color: #4ade80; }
+.matrix .no { color: #f87171; }
+</style>
+<header>
+  <h1>Hızlı Görsel Dönüştürücü</h1>
+  <p class="sub">WebP, PNG ve JPEG arasında dönüştürün. Dosyalar cihazınızda kalır, sunucuya gönderilmez.</p>
+</header>
+<main>
+  <div class="drop" id="drop" onclick="document.getElementById('file').click()">
+    <p>Görseli buraya sürükleyin veya seçin</p>
+    <input type="file" id="file" accept="image/*">
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <label>Kaynak dosya</label>
+      <div class="info" id="srcInfo">Henüz dosya seçilmedi</div>
+    </div>
+    <div class="card">
+      <label>Hedef format</label>
+      <select id="fmt">
+        <option value="webp">WebP</option>
+        <option value="png">PNG</option>
+        <option value="jpeg">JPEG</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <label>Kalite (0–1)</label>
+      <input type="range" id="qual" min="0" max="1" step="0.01" value="0.92">
+      <div class="info" id="qualVal">%92</div>
+    </div>
+    <div class="card">
+      <label>Maks. genişlik / yükseklik (px, boş bırakılırsa orijinal)</label>
+      <div style="display:flex;gap:8px;">
+        <input type="number" id="maxW" placeholder="Genişlik">
+        <input type="number" id="maxH" placeholder="Yükseklik">
+      </div>
+    </div>
+  </div>
+
+  <button id="convertBtn" disabled>Dönüştür ve İndir</button>
+
+  <div class="preview">
+    <img id="preview" alt="Önizleme">
+    <div class="info" id="outInfo"></div>
+  </div>
+
+  <div class="warn" id="warn">
+    <b>Destek uyarısı:</b> Seçilen format bu tarayıcıda kodlanamıyor, <span id="fallbackFmt"></span> olarak kaydedilecek.
+  </div>
+
+  <div class="matrix">
+    <table>
+      <tr><th>Özellik</th><th>Durum</th></tr>
+      <tr><td>WebP kodlama</td><td class="yes" id="mWebpEnc">–</td></tr>
+      <tr><td>WebP çözme</td><td class="yes" id="mWebpDec">–</td></tr>
+      <tr><td>PNG</td><td class="yes" id="mPng">–</td></tr>
+      <tr><td>JPEG</td><td class="yes" id="mJpeg">–</td></tr>
+    </table>
+  </div>
+</main>
+<script type="module">
+import { detectSupport, loadImage, convertImage } from './logic.js';
+
+const support = detectSupport();
+document.getElementById('mWebpEnc').textContent = support.webpEncode ? 'Evet' : 'Hayır';
+document.getElementById('mWebpEnc').className = support.webpEncode ? 'yes' : 'no';
+document.getElementById('mWebpDec').textContent = support.webpDecode ? 'Evet' : 'Hayır';
+document.getElementById('mWebpDec').className = support.webpDecode ? 'yes' : 'no';
+document.getElementById('mPng').textContent = support.png ? 'Evet' : 'Hayır';
+document.getElementById('mPng').className = support.png ? 'yes' : 'no';
+document.getElementById('mJpeg').textContent = support.jpeg ? 'Evet' : 'Hayır';
+document.getElementById('mJpeg').className = support.jpeg ? 'yes' : 'no';
+
+const drop = document.getElementById('drop');
+const fileInput = document.getElementById('file');
+const fmt = document.getElementById('fmt');
+const qual = document.getElementById('qual');
+const qualVal = document.getElementById('qualVal');
+const maxW = document.getElementById('maxW');
+const maxH = document.getElementById('maxH');
+const convertBtn = document.getElementById('convertBtn');
+const srcInfo = document.getElementById('srcInfo');
+const outInfo = document.getElementById('outInfo');
+const preview = document.getElementById('preview');
+const warn = document.getElementById('warn');
+const fallbackFmt = document.getElementById('fallbackFmt');
+
+let currentFile = null;
+
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('dragover'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('dragover'); }));
+drop.addEventListener('drop', e => {
+  const f = e.dataTransfer.files[0];
+  if (f && f.type.startsWith('image/')) handleFile(f);
+});
+
+fileInput.addEventListener('change', e => {
+  if (e.target.files[0]) handleFile(e.target.files[0]);
+});
+
+function handleFile(f) {
+  currentFile = f;
+  srcInfo.textContent = f.name + '  ·  ' + (f.size / 1024).toFixed(1) + ' KB';
+  preview.style.display = 'none';
+  outInfo.textContent = '';
+  convertBtn.disabled = false;
+  warn.style.display = 'none';
+}
+
+qual.addEventListener('input', () => { qualVal.textContent = Math.round(qual.value * 100) + '%'; });
+
+convertBtn.addEventListener('click', async () => {
+  if (!currentFile) return;
+  convertBtn.disabled = true;
+  convertBtn.textContent = 'İşleniyor…';
+  try {
+    const img = await loadImage(currentFile);
+    const options = {
+      format: fmt.value,
+      quality: parseFloat(qual.value),
+      maxWidth: maxW.value ? parseInt(maxW.value, 10) : undefined,
+      maxHeight: maxH.value ? parseInt(maxH.value, 10) : undefined,
+    };
+    const result = await convertImage(img, options);
+    if (fmt.value === 'webp' && result.type !== 'image/webp') {
+      warn.style.display = 'block';
+      fallbackFmt.textContent = result.type === 'image/png' ? 'PNG' : 'JPEG';
+    } else {
+      warn.style.display = 'none';
+    }
+    preview.src = result.dataUrl;
+    preview.style.display = 'block';
+    outInfo.textContent = result.width + ' × ' + result.height + '  ·  ' + (result.blob.size / 1024).toFixed(1) + ' KB  ·  ' + result.type;
+    const url = URL.createObjectURL(result.blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = currentFile.name.replace(/\.[^/.]+$/, '') + '.' + { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[result.type];
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    alert('Hata: ' + err.message);
+  } finally {
+    convertBtn.disabled = false;
+    convertBtn.textContent = 'Dönüştür ve İndir';
+  }
+});
+</script>
+</html>

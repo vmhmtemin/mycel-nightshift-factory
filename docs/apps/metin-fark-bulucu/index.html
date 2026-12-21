@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hızlı Metin ve Kod Karşılaştırıcı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 Hızlı Metin ve Kod Karşılaştırıcı</h1>
+      <p class="subtitle">İstemci taraflı, sıfır ağ isteği, Türkçe araç</p>
+    </header>
+
+    <div class="toolbar">
+      <button id="btnPasteA">Panelden Yapıştır A</button>
+      <button id="btnPasteB">Panelden Yapıştır B</button>
+      <button id="btnLoadA">Dosya Yükle A</button>
+      <button id="btnLoadB">Dosya Yükle B</button>
+      <button id="btnCompare">Karşılaştır</button>
+      <button id="btnCopy">Fark Özetini Kopyala</button>
+      <input type="file" id="fileInputA" accept=".txt,.md,.json,.js,.py,.html,.css,.xml,.csv,.log" style="display:none">
+      <input type="file" id="fileInputB" accept=".txt,.md,.json,.js,.py,.html,.css,.xml,.csv,.log" style="display:none">
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <label for="textareaA">Metin A (Eski)</label>
+        <textarea id="textareaA" placeholder="İlk metni buraya yapıştırın..."></textarea>
+      </div>
+      <div class="panel">
+        <label for="textareaB">Metin B (Yeni)</label>
+        <textarea id="textareaB" placeholder="İkinci metni buraya yapıştırın..."></textarea>
+      </div>
+    </div>
+
+    <div id="warning" class="warning hidden">
+      ⚠️ Girdi çok büyük (5000 satırdan fazla). Karşılaştırma reddedildi.
+    </div>
+
+    <div class="result">
+      <h3>Fark Sonucu</h3>
+      <div id="diffOutput" class="diff-output"></div>
+    </div>
+
+    <div class="summary">
+      <h3>Özet</h3>
+      <div id="diffSummary"></div>
+    </div>
+  </div>
+
+  <script src="diff.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

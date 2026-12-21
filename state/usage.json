@@ -3,14 +3,6 @@
     "log-panel": {
       "runs": [
         {
-          "time": "2026-12-18T06:07:30+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
-        },
-        {
           "time": "2026-12-18T13:25:33+00:00",
           "stage": "council",
           "kind": "hook",
@@ -81,10 +73,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-21T01:34:47+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-20T22:15:16+00:00",
+      "last_ok": "2026-12-21T01:34:47+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -110,14 +110,6 @@
     },
     "failure-digest": {
       "runs": [
-        {
-          "time": "2026-12-18T06:07:30+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": ""
-        },
         {
           "time": "2026-12-18T13:25:33+00:00",
           "stage": "council",
@@ -189,6 +181,14 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-21T01:34:20+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
@@ -208,7 +208,7 @@
           "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\n- tools/failure-digest state/log.jsonl ile çalıştırıldı, /"
         ]
       },
-      "last_ok": "2026-12-20T22:15:16+00:00"
+      "last_ok": "2026-12-21T01:34:20+00:00"
     },
     "decision-memory": {
       "runs": [],
@@ -229,14 +229,6 @@
     },
     "github-pulse-scout": {
       "runs": [
-        {
-          "time": "2026-12-18T05:18:18+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": ""
-        },
         {
           "time": "2026-12-18T06:07:30+00:00",
           "stage": "council",
@@ -308,10 +300,18 @@
           "ok": true,
           "seconds": 0.1,
           "output": ""
+        },
+        {
+          "time": "2026-12-21T01:34:47+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 26.5,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-20T22:15:16+00:00",
+      "last_ok": "2026-12-21T01:34:47+00:00",
       "trial": {
         "hash": "e4042e5ea0e49275",
         "time": "2026-12-18T22:40:57+00:00",
@@ -337,14 +337,6 @@
     },
     "app-vitrin": {
       "runs": [
-        {
-          "time": "2026-12-18T06:07:30+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": ""
-        },
         {
           "time": "2026-12-18T13:25:33+00:00",
           "stage": "council",
@@ -416,10 +408,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-21T01:34:20+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-20T22:15:16+00:00",
+      "last_ok": "2026-12-21T01:34:20+00:00",
       "trial": {
         "hash": "6ab706eda5187819",
         "time": "2026-12-18T00:26:20+00:00",
@@ -440,14 +440,6 @@
     },
     "quota-panel": {
       "runs": [
-        {
-          "time": "2026-12-18T06:07:30+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": ""
-        },
         {
           "time": "2026-12-18T13:25:33+00:00",
           "stage": "council",
@@ -519,10 +511,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-21T01:34:47+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-20T22:15:16+00:00",
+      "last_ok": "2026-12-21T01:34:47+00:00",
       "trial": {
         "hash": "efe8d068826051d2",
         "time": "2026-12-18T05:19:01+00:00",
@@ -544,14 +544,6 @@
     },
     "weekly-report": {
       "runs": [
-        {
-          "time": "2026-12-18T05:18:18+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": ""
-        },
         {
           "time": "2026-12-18T06:07:30+00:00",
           "stage": "council",
@@ -623,10 +615,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-21T01:34:47+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-20T22:15:16+00:00",
+      "last_ok": "2026-12-21T01:34:47+00:00",
       "trial": {
         "hash": "2969ef5464006d9f",
         "time": "2026-12-18T06:08:28+00:00",
@@ -641,6 +641,28 @@
           "cat /repo/tools/weekly-report/tests/test_weekly_report.py && echo \"===\" && python /repo/tools/weekly-report/weekly_repor",
           "python -m pytest -q /repo/tools/weekly-report && echo \"===\" && python -c \"\nfrom pathlib import Path\nfrom datetime import",
           "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\n- tools/weekly-report/weekly_report.py çalıştırıldı --stdo"
+        ]
+      }
+    },
+    "metin-fark-bulucu": {
+      "runs": [],
+      "fail_streak": 0,
+      "trial": {
+        "hash": "4aab9bb13b624d8b",
+        "time": "2026-12-21T01:35:28+00:00",
+        "status": "Submitted",
+        "steps": 8,
+        "seconds": 37.5,
+        "note": "ÇALIŞIYOR\npytest 12 test geçti. Gerçek JSON dosyalarıyla diff çalıştı.\nBoş girdi, boş-dolu karşılaştırması ve olmayan dosya hatası düzgün ele alındı.\nsplitLines dışa aktarılmıyor (testlerde doğrudan erişilemiyor).",
+        "commands": [
+          "ls -la /repo/ && echo \"---\" && ls -la /repo/tools/metin-fark-bulucu/ && echo \"---\" && cat /repo/tools/metin-fark-bulucu/",
+          "cat /repo/tools/metin-fark-bulucu/app/diff.js && echo \"===\" && cat /repo/tools/metin-fark-bulucu/app/app.js && echo \"===",
+          "which node && echo \"---\" && ls -la /repo/state/ && echo \"---\" && find /repo/state -type f | head -20",
+          "python -m pytest -q /repo/tools/metin-fark-bulucu 2>&1 | tail -30",
+          "cp /repo/state/budget.json /tmp/file1.json && cp /repo/state/usage.json /tmp/file2.json && node -e \"const Diff=require('",
+          "node -e \"const Diff=require('/repo/tools/metin-fark-bulucu/app/diff.js'); const fs=require('fs'); const a=fs.readFileSyn",
+          "node -e \"const Diff=require('/repo/tools/metin-fark-bulucu/app/diff.js'); const fs=require('fs'); console.log('--- Boş g",
+          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\npytest 12 test geçti. Gerçek JSON dosyalarıyla diff çalışt"
         ]
       }
     }

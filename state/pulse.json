@@ -1,40 +1,40 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "repos": [
   {
    "name": "Bndrwe/bob",
    "url": "https://github.com/Bndrwe/bob",
-   "stars": 1497,
+   "stars": 2399,
    "language": "Python",
-   "description": "3D modeling, lighting and path tracing for AI agents. One 1.08 MB file, no dependencies."
+   "description": "3D modeling, lighting and path tracing for AI agents. One 1.15 MB file, no dependencies. v1.0.1: fast, leak-free boolean"
   },
   {
    "name": "huizhi-ai/AI-IAM",
    "url": "https://github.com/huizhi-ai/AI-IAM",
-   "stars": 840,
+   "stars": 876,
    "language": "Java",
    "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX "
   },
   {
    "name": "xuliang2024/lowb",
    "url": "https://github.com/xuliang2024/lowb",
-   "stars": 752,
+   "stars": 854,
    "language": "TypeScript",
    "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价"
   },
   {
-   "name": "rustyardorg/rustyard",
-   "url": "https://github.com/rustyardorg/rustyard",
-   "stars": 703,
-   "language": "Rust",
-   "description": "Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an o"
-  },
-  {
    "name": "voyager-so/physika",
    "url": "https://github.com/voyager-so/physika",
-   "stars": 536,
-   "language": "Python",
+   "stars": 577,
+   "language": "C++",
    "description": "Physics engine for AI agents. Rigid bodies, fracture and destruction for Blender, up to 15x faster and more correct than"
+  },
+  {
+   "name": "bharinosha/stock-research",
+   "url": "https://github.com/bharinosha/stock-research",
+   "stars": 396,
+   "language": "Python",
+   "description": "stock research — open-source AI agent skills for stock analysis, options research and financial research."
   },
   {
    "name": "Blu3Plus87/godot-4-4",
@@ -44,32 +44,25 @@
    "description": "Godot 4 4 is a free open source game engine for 2D and 3D projects, giving developers a scene based editor and node syst"
   },
   {
-   "name": "soflomart/proof-of-humanity",
-   "url": "https://github.com/soflomart/proof-of-humanity",
-   "stars": 247,
-   "language": "TypeScript",
-   "description": "Web4 - the human-only layer of the internet. Proof of personhood, Proof-of-Process for content, an Agent Shield against "
-  },
-  {
-   "name": "witnesstodark/broken-sky",
-   "url": "https://github.com/witnesstodark/broken-sky",
-   "stars": 243,
-   "language": "C++",
-   "description": "World of Oldcraft: The Broken Sky. An online MMO in Unreal Engine 5.9, built with AI agents. Play it, take it apart, bui"
-  },
-  {
    "name": "ndragun92/gamedev-craft",
    "url": "https://github.com/ndragun92/gamedev-craft",
-   "stars": 236,
+   "stars": 266,
    "language": "Python",
    "description": "Practical game development skills and guidelines for AI coding agents. Lessons from building and shipping real games. Co"
   },
   {
-   "name": "bharinosha/stock-research",
-   "url": "https://github.com/bharinosha/stock-research",
-   "stars": 206,
-   "language": "Python",
-   "description": "stock research — open-source AI agent skills for stock analysis, options research and financial research."
+   "name": "witnesstodark/broken-sky",
+   "url": "https://github.com/witnesstodark/broken-sky",
+   "stars": 258,
+   "language": "C++",
+   "description": "World of Oldcraft: The Broken Sky. An online MMO in Unreal Engine 5.9, built with AI agents. Play it, take it apart, bui"
+  },
+  {
+   "name": "gmidave/ai-motion-studio",
+   "url": "https://github.com/gmidave/ai-motion-studio",
+   "stars": 242,
+   "language": "Shell",
+   "description": "All-in-one AI motion graphics & 3D studio toolkit — 38 open-source video, 3D, CAD, voice & audio tools wired for coding "
   },
   {
    "name": "zeeekh35k/stock-signals",
@@ -79,32 +72,32 @@
    "description": "stock signals — swing-trade signal automation for US stocks: webhooks, dashboards and AI agents."
   },
   {
-   "name": "merge-online/sql-prompt-11",
-   "url": "https://github.com/merge-online/sql-prompt-11",
-   "stars": 192,
+   "name": "ftooling/fcode",
+   "url": "https://github.com/ftooling/fcode",
+   "stars": 195,
    "language": "Rust",
-   "description": "Red Gate's Sql Prompt 11 brings its T-SQL code completion and formatting tools to Windows developers, adding a suggestio"
+   "description": "Native Rust coding-agent harness — CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm"
   },
   {
-   "name": "Redbuildstone21/razorsql-10",
-   "url": "https://github.com/Redbuildstone21/razorsql-10",
-   "stars": 191,
-   "language": "Rust",
-   "description": "RazorSQL is a database query and administration tool that lets developers browse, edit, and run SQL across dozens of dat"
-  },
-  {
-   "name": "Vargascharles87/jetbrains-fleet-1-30",
-   "url": "https://github.com/Vargascharles87/jetbrains-fleet-1-30",
-   "stars": 187,
-   "language": "Rust",
-   "description": "For developers switching editors, JetBrains Fleet 1.30 is the lightweight IDE that opens projects instantly and adds lan"
+   "name": "renosoptikads-ops/Node-App-Attest",
+   "url": "https://github.com/renosoptikads-ops/Node-App-Attest",
+   "stars": 105,
+   "language": "JavaScript",
+   "description": "A JavaScript implementation of the App Attest protocol, which checks whether clients connecting to your server are valid"
   },
   {
    "name": "Brookurtouch/swiper-js-carousel-builder",
    "url": "https://github.com/Brookurtouch/swiper-js-carousel-builder",
-   "stars": 98,
+   "stars": 97,
    "language": "Rust",
    "description": "Swiper JS Carousel Builder is a visual slider and carousel editor powered by Swiper.js that lets users design responsive"
+  },
+  {
+   "name": "anomalyco/thorn",
+   "url": "https://github.com/anomalyco/thorn",
+   "stars": 93,
+   "language": "Shell",
+   "description": "a package manager and build system with JavaScript recipes, written in Blood"
   },
   {
    "name": "Boris-FX-Download/.github",
@@ -114,67 +107,74 @@
    "description": "Boris FX is a professional creative software developer known for its tools for video editing, visual effects, motion gra"
   },
   {
-   "name": "anomalyco/thorn",
-   "url": "https://github.com/anomalyco/thorn",
-   "stars": 89,
-   "language": "Shell",
-   "description": "a package manager and build system with JavaScript recipes, written in Blood"
-  },
-  {
    "name": "Yhmx6/YHMX",
    "url": "https://github.com/Yhmx6/YHMX",
-   "stars": 84,
+   "stars": 89,
    "language": "JavaScript",
    "description": "基于Astra6.3生成的鹰角风味个人网站，包括三种地形设计，类终末地的导航栏，灵感手记等等"
   },
   {
-   "name": "NHTanvir/awesome-ai-dev-tools",
-   "url": "https://github.com/NHTanvir/awesome-ai-dev-tools",
-   "stars": 84,
-   "language": "Python",
-   "description": "awesome-ai-dev-tools is a curated, CI-checked list of AI developer tools with direct links, licenses and freshness data"
-  },
-  {
-   "name": "renosoptikads-ops/Node-App-Attest",
-   "url": "https://github.com/renosoptikads-ops/Node-App-Attest",
-   "stars": 71,
+   "name": "zhu-j-faceonlive/Chotu-TTS",
+   "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS",
+   "stars": 85,
    "language": "JavaScript",
-   "description": "A JavaScript implementation of the App Attest protocol, which checks whether clients connecting to your server are valid"
-  },
-  {
-   "name": "dsa393/footprint-node-client",
-   "url": "https://github.com/dsa393/footprint-node-client",
-   "stars": 66,
-   "language": "JavaScript",
-   "description": "footprint-node-client. Part of a checklist that includes passwords, old accounts and photos. FaceOnLive face recognition"
-  },
-  {
-   "name": "RoguexTrucker/tools-directory-react-component",
-   "url": "https://github.com/RoguexTrucker/tools-directory-react-component",
-   "stars": 65,
-   "language": "JavaScript",
-   "description": "Handy tools in your browser. You run a site for people collecting handy web tools and want a face search or detector rig"
-  },
-  {
-   "name": "igitcode20/avatar-check-node-server",
-   "url": "https://github.com/igitcode20/avatar-check-node-server",
-   "stars": 65,
-   "language": "JavaScript",
-   "description": "Profile Picture Checker. A single-purpose page: check a profile picture and see where it appears. FaceOnLive face recogn"
+   "description": "One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single CPU core, offline, in Python or in the bro"
   },
   {
    "name": "rafayfaisal99-ux/old-photos-node-client",
    "url": "https://github.com/rafayfaisal99-ux/old-photos-node-client",
-   "stars": 65,
+   "stars": 70,
    "language": "JavaScript",
    "description": "old-photos-node-client. Help for working out who is in an unlabelled family photo. This repo is a Node.js API client for"
   },
   {
-   "name": "MrinalSeth07/seller-photo-node-client",
-   "url": "https://github.com/MrinalSeth07/seller-photo-node-client",
-   "stars": 65,
+   "name": "igitcode20/avatar-check-node-server",
+   "url": "https://github.com/igitcode20/avatar-check-node-server",
+   "stars": 70,
    "language": "JavaScript",
-   "description": "seller-photo-node-client. Profile photos on classifieds are often stolen. A quick check takes a minute. FaceOnLive face "
+   "description": "Profile Picture Checker. A single-purpose page: check a profile picture and see where it appears. FaceOnLive face recogn"
+  },
+  {
+   "name": "Fynn069/family-safety-node-client",
+   "url": "https://github.com/Fynn069/family-safety-node-client",
+   "stars": 69,
+   "language": "JavaScript",
+   "description": "Parents' Online Safety Corner: Node.js API client. Teens get friend requests from people with attractive photos. Show th"
+  },
+  {
+   "name": "marcosodone/scam-awareness-node-server",
+   "url": "https://github.com/marcosodone/scam-awareness-node-server",
+   "stars": 69,
+   "language": "JavaScript",
+   "description": "scam-awareness-node-server. Scammers borrow photos of real people. A quick reverse face search is one of the cheapest ch"
+  },
+  {
+   "name": "dedsfe/reviewer-node-client",
+   "url": "https://github.com/dedsfe/reviewer-node-client",
+   "stars": 69,
+   "language": "JavaScript",
+   "description": "reviewer-node-client. Training notes for reviewers dealing with reused profile photos. FaceOnLive face recognition and l"
+  },
+  {
+   "name": "brxk3n09/tools-directory-laravel",
+   "url": "https://github.com/brxk3n09/tools-directory-laravel",
+   "stars": 67,
+   "language": "PHP",
+   "description": "tools-directory-laravel (Laravel package). You run a site for people collecting handy web tools and want a face search o"
+  },
+  {
+   "name": "FNGames/tools-directory-wp-shortcodes",
+   "url": "https://github.com/FNGames/tools-directory-wp-shortcodes",
+   "stars": 66,
+   "language": "PHP",
+   "description": "Browser Tools Directory: WordPress plugin. Notes while building a WordPress plugin for people collecting handy web tools"
+  },
+  {
+   "name": "Naton1/printer",
+   "url": "https://github.com/Naton1/printer",
+   "stars": 63,
+   "language": "Python",
+   "description": "Self-hosted runtime for long-lived, autonomous LLM trading agents, each with its own memory, risk limits, and position b"
   }
  ]
 }

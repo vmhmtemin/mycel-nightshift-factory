@@ -1,0 +1,55 @@
+{
+  "round": "20261221-0121",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "time": "2026-12-21T01:21:56+00:00",
+      "text": "Mehmet 'resim-format-cevirici' ve 'metin-fark-bulucu' araçlarını merge etti; sistemde şu an 'sql-formatlayici' pending olarak sonraki yapım döngüsünü bekliyor. Kuyrukta planlı işimiz mevcut ve operasyon sorunsuz ilerliyor. Bu turda fabrikayı yormamak adına yeni bir önerim yok.",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T01:25:56+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T01:28:15+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T01:32:17+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "Mehmet'in iki aracı (resim-format-cevirici, metin-fark-bulucu) merge edildi. Backlog'da yalnızca sql-formatlayici pending ve 22 Aralık gecesi yapıma alınacak. Bu turda yeni öneri yok; Tüccar, Kullanıcı ve Şüpheci mesajları yine çözülemedi.",
+    "approved": [],
+    "rejected": [],
+    "directive_replies": [],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": []
+  }
+}
