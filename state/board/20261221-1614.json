@@ -1,0 +1,55 @@
+{
+  "round": "20261221-1614",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T16:18:45+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T16:22:45+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T16:26:46+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T16:30:47+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "Bu turda dört rolün mesajı da çözülemedi, yeni öneri ve yönetim kurulu talimatı yok. Backlog'da bekleyen iş kalmadı; önceki turlarda önerilen karusel fikri de bu turda yeniden önerilmediği için onaylanmadı.",
+    "approved": [],
+    "rejected": [],
+    "directive_replies": [],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": []
+  }
+}
