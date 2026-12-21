@@ -192,3 +192,11 @@
 {"time": "2026-12-21T05:32:55+00:00", "event": "apprentice_agent", "item": "sql-formatlayici", "status": "Submitted", "steps": 13, "seconds": 230.5, "tests_ok": true, "files": 5, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
 {"time": "2026-12-21T05:36:55+00:00", "event": "apprentice_handoff", "item": "sql-formatlayici", "reason": "Testler geçti ama Şüpheci incelemesi reddetti: inceleme yapılamadı"}
 {"time": "2026-12-21T05:38:58+00:00", "event": "pr_opened", "item": "sql-formatlayici", "url": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/27", "built_by": "usta"}
+{"time": "2026-12-21T05:40:14+00:00", "event": "council_started", "round": "20261221-0540", "directives": []}
+{"time": "2026-12-21T05:40:32+00:00", "event": "provider_failed", "provider": "gemini", "reason": "HTTP Error 503: Service Unavailable"}
+{"time": "2026-12-21T05:44:33+00:00", "event": "message_unparsed", "role": "kasif", "raw": ""}
+{"time": "2026-12-21T05:48:33+00:00", "event": "message_unparsed", "role": "tuccar", "raw": ""}
+{"time": "2026-12-21T05:49:12+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
+{"time": "2026-12-21T05:49:12+00:00", "event": "provider_failed", "provider": "openrouter_supheci", "reason": "HTTP Error 400: Bad Request"}
+{"time": "2026-12-21T05:53:13+00:00", "event": "message_unparsed", "role": "supheci", "raw": ""}
+{"time": "2026-12-21T05:55:16+00:00", "event": "council_done", "round": "20261221-0540", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
