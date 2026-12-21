@@ -15,6 +15,7 @@ Kayıt yok.
 - github-pulse-scout — 1 kez, son: 2026-12-16T11:46:56+00:00
 - metin-fark-bulucu — 1 kez, son: 2026-12-20T05:01:46+00:00
 - resim-format-cevirici — 1 kez, son: 2026-12-18T05:13:23+00:00
+- sql-formatlayici — 1 kez, son: 2026-12-21T05:36:55+00:00
 
 ## İş sahipliği (pr_opened)
 
@@ -24,5 +25,6 @@ Kayıt yok.
 - log-panel: bilinmiyor
 - metin-fark-bulucu: Usta (Çırak'tan devraldı)
 - resim-format-cevirici: Usta (Çırak'tan devraldı)
+- sql-formatlayici: Usta (Çırak'tan devraldı)
 
 Bozuk satır: 0

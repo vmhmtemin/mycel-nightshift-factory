@@ -187,3 +187,8 @@
 {"time": "2026-12-21T01:48:53+00:00", "event": "message_unparsed", "role": "supheci", "raw": ""}
 {"time": "2026-12-21T01:50:56+00:00", "event": "council_done", "round": "20261221-0136", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
 {"time": "2026-12-21T01:52:15+00:00", "event": "tool_trial", "item": "resim-format-cevirici", "status": "Submitted", "steps": 7, "seconds": 76.4, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
+{"time": "2026-12-21T05:29:00+00:00", "event": "plan_failed", "item": "sql-formatlayici"}
+{"time": "2026-12-21T05:29:00+00:00", "event": "build_started", "item": "sql-formatlayici", "track": "self", "attempt": 1}
+{"time": "2026-12-21T05:32:55+00:00", "event": "apprentice_agent", "item": "sql-formatlayici", "status": "Submitted", "steps": 13, "seconds": 230.5, "tests_ok": true, "files": 5, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
+{"time": "2026-12-21T05:36:55+00:00", "event": "apprentice_handoff", "item": "sql-formatlayici", "reason": "Testler geçti ama Şüpheci incelemesi reddetti: inceleme yapılamadı"}
+{"time": "2026-12-21T05:38:58+00:00", "event": "pr_opened", "item": "sql-formatlayici", "url": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/27", "built_by": "usta"}
