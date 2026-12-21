@@ -1,0 +1,69 @@
+{
+  "round": "20261221-0620",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "time": "2026-12-21T06:21:15+00:00",
+      "text": "sql-formatlayici için Usta tarafından PR #27 açıldı ve backlog'da şu an yapım bekleyen açık bir iş kalmadı. Yapım döngüsünün kesilmemesi adına external_trends'teki arayüz/bileşen inşa araçlarına olan ilgiden ilham alan pratik bir tarayıcı aracı öneriyorum. Swiper ve benzeri yapılar için görsel slayt/karusel kodu üreten sunucusuz bir mikro araç kullanıcılarımızın işini kolaylaştıracaktır.",
+      "tags": [],
+      "proposals": [
+        {
+          "slug": "karusel-yapici",
+          "title": "Görsel Karusel ve Slider Üretici",
+          "track": "app",
+          "why": "Trendlerde Swiper carousel builder gibi bileşen oluşturuculara yoğun ilgi var. Web geliştiricileri ve içerik üreticileri için harici kütüphanesiz, saf CSS/JS tabanlı, kopyalanıp yapıştırılabilir karusel kodu üreten Türkçe bir araca ihtiyaç var.",
+          "spec": "- Görsel URL'leri veya yer tutucular ekleyip slayt sıralama/düzenleme.\n- Otomatik oynatma hızı, gezinme okları ve sayfalama noktaları (dots) için anlık önizleme ayarları.\n- Tek tıkla saf HTML/CSS/JS (sıfır harici bağımlılık) kod çıktısı alma.\n- Tamamen tarayıcıda çalışan, tek sayfalık statik web aracı.",
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T06:25:15+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T06:29:17+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T06:33:18+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "Önceki turdan 40 dakika geçti. Bu turda yalnızca Kâşif geçerli bir öneri sundu; diğer roller (Tüccar, Kullanıcı, Şüpheci) yine çözülemeyen mesaj döndürdü, yani önerinin bir itirazı ya da ikinci görüşü yok. sql-formatlayici PR #27 olarak incelemede, Mehmet'in merge etmesi bekleniyor.",
+    "approved": [],
+    "rejected": [
+      {
+        "slug": "karusel-yapici",
+        "reason": "Şüpheci ve diğer roller yanıt veremediği için öneri hiç sınanmadı. Konu trend listesindeki yabancı bir repodan esinlenmiş. Mehmet'in gerçek bir ihtiyacı ya da talimatı yok. Çok sayıda hazır karusel kütüphanesi (Swiper vb.) varken tek başına araç olarak değeri düşük. Ayrıca sql-formatlayici hâlâ incelemede ve yeni iş eklemek için acele edilecek bir durum yok."
+      }
+    ],
+    "directive_replies": [],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": []
+  }
+}
