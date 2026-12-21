@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Biçimlendirici</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>SQL Biçimlendirici ve Temizleyici</h1>
+    <div class="toolbar">
+      <label>Biçim:</label>
+      <select id="formatSelect">
+        <option value="pretty">Güzel Biçim (Pretty)</option>
+        <option value="minify">Sıkıştır (Minify)</option>
+      </select>
+      <label>Girinti:</label>
+      <select id="indentSelect">
+        <option value="2">2 boşluk</option>
+        <option value="4">4 boşluk</option>
+      </select>
+      <label>Kelimeler:</label>
+      <select id="caseSelect">
+        <option value="upper">BÜYÜK HARF</option>
+        <option value="lower">küçük harf</option>
+        <option value="preserve">Aynen Kalsın</option>
+      </select>
+    </div>
+    <div class="panels">
+      <div class="panel">
+        <h3>Girdi SQL</h3>
+        <textarea id="inputSql" placeholder="SQL sorgunuzu buraya yapıştırın..."></textarea>
+        <div class="button-row">
+          <button id="pasteBtn">Panodan Yapıştır</button>
+          <button id="formatBtn" class="primary">Biçimlendir</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Çıktı</h3>
+        <textarea id="outputSql" readonly></textarea>
+        <div class="button-row">
+          <button id="copyBtn">Kopyala</button>
+          <button id="clearBtn">Temizle</button>
+        </div>
+        <div id="balanceMsg" class="balance-msg"></div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
