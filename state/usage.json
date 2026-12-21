@@ -3,14 +3,6 @@
     "log-panel": {
       "runs": [
         {
-          "time": "2026-12-19T21:55:03+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
-        },
-        {
           "time": "2026-12-20T05:02:55+00:00",
           "stage": "build",
           "kind": "hook",
@@ -81,10 +73,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
+        },
+        {
+          "time": "2026-12-21T09:16:56+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": "yazıldı: /home/runner/work/mycel-nightshift-factory/mycel-nightshift-factory/docs/index.html\n"
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-21T06:35:24+00:00",
+      "last_ok": "2026-12-21T09:16:56+00:00",
       "trial": {
         "hash": "475d1c6fcc85591c",
         "time": "2026-12-14T08:24:46+00:00",
@@ -110,14 +110,6 @@
     },
     "failure-digest": {
       "runs": [
-        {
-          "time": "2026-12-19T21:55:03+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": ""
-        },
         {
           "time": "2026-12-20T05:02:55+00:00",
           "stage": "build",
@@ -189,6 +181,14 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-21T09:16:56+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
@@ -208,7 +208,7 @@
           "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\n- tools/failure-digest state/log.jsonl ile çalıştırıldı, /"
         ]
       },
-      "last_ok": "2026-12-21T06:35:23+00:00"
+      "last_ok": "2026-12-21T09:16:56+00:00"
     },
     "decision-memory": {
       "runs": [],
@@ -229,14 +229,6 @@
     },
     "github-pulse-scout": {
       "runs": [
-        {
-          "time": "2026-12-19T05:57:49+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 26.3,
-          "output": ""
-        },
         {
           "time": "2026-12-19T13:03:23+00:00",
           "stage": "council",
@@ -308,10 +300,18 @@
           "ok": true,
           "seconds": 0.1,
           "output": ""
+        },
+        {
+          "time": "2026-12-21T09:16:56+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-21T06:35:24+00:00",
+      "last_ok": "2026-12-21T09:16:56+00:00",
       "trial": {
         "hash": "e4042e5ea0e49275",
         "time": "2026-12-18T22:40:57+00:00",
@@ -337,14 +337,6 @@
     },
     "app-vitrin": {
       "runs": [
-        {
-          "time": "2026-12-19T21:55:03+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": ""
-        },
         {
           "time": "2026-12-20T05:02:55+00:00",
           "stage": "build",
@@ -416,10 +408,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-21T09:16:56+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-21T06:35:23+00:00",
+      "last_ok": "2026-12-21T09:16:56+00:00",
       "trial": {
         "hash": "6ab706eda5187819",
         "time": "2026-12-18T00:26:20+00:00",
@@ -440,14 +440,6 @@
     },
     "quota-panel": {
       "runs": [
-        {
-          "time": "2026-12-19T21:55:03+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": ""
-        },
         {
           "time": "2026-12-20T05:02:56+00:00",
           "stage": "build",
@@ -519,10 +511,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-21T09:16:56+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-21T06:35:24+00:00",
+      "last_ok": "2026-12-21T09:16:56+00:00",
       "trial": {
         "hash": "efe8d068826051d2",
         "time": "2026-12-18T05:19:01+00:00",
@@ -544,14 +544,6 @@
     },
     "weekly-report": {
       "runs": [
-        {
-          "time": "2026-12-19T05:57:49+00:00",
-          "stage": "council",
-          "kind": "hook",
-          "ok": true,
-          "seconds": 0.0,
-          "output": ""
-        },
         {
           "time": "2026-12-19T13:03:23+00:00",
           "stage": "council",
@@ -623,10 +615,18 @@
           "ok": true,
           "seconds": 0.0,
           "output": ""
+        },
+        {
+          "time": "2026-12-21T09:16:56+00:00",
+          "stage": "council",
+          "kind": "hook",
+          "ok": true,
+          "seconds": 0.0,
+          "output": ""
         }
       ],
       "fail_streak": 0,
-      "last_ok": "2026-12-21T06:35:24+00:00",
+      "last_ok": "2026-12-21T09:16:56+00:00",
       "trial": {
         "hash": "2969ef5464006d9f",
         "time": "2026-12-18T06:08:28+00:00",
@@ -684,6 +684,28 @@
           "cd /repo && python -m pytest -q tools/resim-format-cevirici 2>&1",
           "cd /repo && node -e \"\nimport { detectSupport, chooseOutputType, fitSize, clampQuality, convertImage } from './tools/resi",
           "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\npytest ile 2 test geçti (logic.test.mjs node:testleri).\nEd"
+        ]
+      }
+    },
+    "sql-formatlayici": {
+      "runs": [],
+      "fail_streak": 0,
+      "trial": {
+        "hash": "8f2ce68cdef1112f",
+        "time": "2026-12-21T09:17:53+00:00",
+        "status": "Submitted",
+        "steps": 8,
+        "seconds": 54.7,
+        "note": "ÇALIŞIYOR\n- tools/sql-formatlayici README okundu, app.js incelendi, pytest ile 12 test geçti.\n- Gerçek SQL sorguları (SELECT, INSERT, UPDATE), minify, checkBalance ve kenar durumları (boş girdi, boşluk, yorum, kapanmayan tırnak) /tmp'ye yazılarak test edildi.\n- Tüm işlevler beklendiği gibi çalışıyor; hata yok.",
+        "commands": [
+          "ls -la /repo && ls -la /repo/tools/sql-formatlayici && cat /repo/tools/sql-formatlayici/README.md",
+          "ls -la /repo/tools/sql-formatlayici/app && cat /repo/tools/sql-formatlayici/app/app.js",
+          "ls -la /repo/tools/sql-formatlayici/tests && python -m pytest -q /repo/tools/sql-formatlayici/tests 2>&1 | head -50",
+          "ls -laR /repo/state && find /repo/state -name \"*.sql\" -o -name \"*.SQL\" 2>/dev/null",
+          "cat /repo/tools/sql-formatlayici/tests/test_sql_formatlayici.py",
+          "cat <<'EOF' > /tmp/test_sql_format.sh\n#!/bin/bash\nAPP=\"/repo/tools/sql-formatlayici/app/app.js\"\nOUT=\"/tmp/sql_format_out",
+          "cat <<'EOF' > /tmp/test_sql_format.sh\n#!/bin/bash\nAPP=\"/repo/tools/sql-formatlayici/app/app.js\"\nOUT=\"/tmp/sql_format_out",
+          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && echo \"ÇALIŞIYOR\n- tools/sql-formatlayici README okundu, app.js incelendi, "
         ]
       }
     }

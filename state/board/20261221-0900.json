@@ -1,0 +1,60 @@
+{
+  "round": "20261221-0900",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T09:04:36+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T09:08:36+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T09:10:51+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-21T09:14:52+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "Bu turda dört rolün mesajı da çözülemedi; yeni bir gelişme ve geçerli öneri yok. sql-formatlayici merge edildi, backlog'da bekleyen iş kalmadı ve bu turda yeni iş onaylanmadı.",
+    "approved": [],
+    "rejected": [
+      {
+        "slug": "karusel-yapici",
+        "reason": "Önceki turdaki öneri bu turda çözülebilir bir mesajla savunulmadı ve Şüpheci incelemesi yapılamadı; denetlenmemiş bir işi onaylamak yerine bekletiyoruz."
+      }
+    ],
+    "directive_replies": [],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": []
+  }
+}

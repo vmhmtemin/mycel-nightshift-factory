@@ -207,3 +207,14 @@
 {"time": "2026-12-21T06:29:18+00:00", "event": "provider_failed", "provider": "openrouter_supheci", "reason": "HTTP Error 400: Bad Request"}
 {"time": "2026-12-21T06:33:18+00:00", "event": "message_unparsed", "role": "supheci", "raw": ""}
 {"time": "2026-12-21T06:35:23+00:00", "event": "council_done", "round": "20261221-0620", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-21T09:00:11+00:00", "event": "reviews_synced", "changes": ["sql-formatlayici=done"]}
+{"time": "2026-12-21T09:00:12+00:00", "event": "council_started", "round": "20261221-0900", "directives": []}
+{"time": "2026-12-21T09:00:35+00:00", "event": "provider_failed", "provider": "gemini", "reason": "HTTP Error 503: Service Unavailable"}
+{"time": "2026-12-21T09:04:36+00:00", "event": "message_unparsed", "role": "kasif", "raw": ""}
+{"time": "2026-12-21T09:08:36+00:00", "event": "message_unparsed", "role": "tuccar", "raw": ""}
+{"time": "2026-12-21T09:08:51+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 429: Too Many Requests"}
+{"time": "2026-12-21T09:10:51+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
+{"time": "2026-12-21T09:10:52+00:00", "event": "provider_failed", "provider": "openrouter_supheci", "reason": "HTTP Error 400: Bad Request"}
+{"time": "2026-12-21T09:14:52+00:00", "event": "message_unparsed", "role": "supheci", "raw": ""}
+{"time": "2026-12-21T09:16:55+00:00", "event": "council_done", "round": "20261221-0900", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-21T09:17:53+00:00", "event": "tool_trial", "item": "sql-formatlayici", "status": "Submitted", "steps": 8, "seconds": 54.7, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
