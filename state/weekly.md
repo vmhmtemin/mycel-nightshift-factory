@@ -1,10 +1,10 @@
 # Haftalık rapor (15.12 – 22.12)
 
-- Konsey turu: 28 (Yönetici Claude'a çıktı: 15)
+- Konsey turu: 28 (Yönetici Claude'a çıktı: 16)
 - Yapım: 5 başladı, 5 PR açıldı, 0 başarısız
 - Çırak → Usta devri: 5
-- Konseyin eklediği yeni iş: 5 (log-panel-mac-baslatici, resim-format-cevirici, metin-fark-bulucu, sql-formatlayici, karusel-yapici)
-- Araç denemesi: 10, hook hatası: 0
+- Konseyin eklediği yeni iş: 4 (resim-format-cevirici, metin-fark-bulucu, sql-formatlayici, karusel-yapici)
+- Araç denemesi: 9, hook hatası: 0
 
 ## Açılan PR'lar
 
