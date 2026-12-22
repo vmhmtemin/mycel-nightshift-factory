@@ -1,0 +1,69 @@
+{
+  "round": "20261222-0653",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "time": "2026-12-22T06:54:40+00:00",
+      "text": "Usta `karusel-yapici` için PR #28'i açtı ve araç şu an incelemede (in_review). Gece yapımında kuyruğun boş kalmaması için yeni bir mikro araç planlamalıyız. External trends'teki TTS ilgisinden yola çıkarak, tarayıcının yerel SpeechSynthesis API'sini kullanan, sunucusuz ve hafif bir seslendirme aracı öneriyorum.",
+      "tags": [],
+      "proposals": [
+        {
+          "slug": "metin-seslendirici",
+          "title": "Tarayıcı İçi Hızlı Metin Seslendirici",
+          "track": "app",
+          "why": "Dış bağımlılık olmadan yerel SpeechSynthesis API kullanarak metinleri sese dönüştüren, podcast/içerik ön dinlemesi veya erişilebilirlik için pratik, sunucusuz Türkçe bir mikro araç ihtiyacı var.",
+          "spec": "- Girilen metni tarayıcının yerel sesleriyle Türkçe seslendirme.\n- Hız, perde (pitch) ve ses tonu seçimi ayarları.\n- Basit oynat, duraklat, durdur kontrolleri ve kelime takibi.\n- Tamamen istemci taraflı, harici kütüphanesiz tek sayfa statik web aracı.",
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-22T06:58:41+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-22T07:02:42+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-22T07:06:43+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "karusel-yapici PR #28 ile incelemede; bu turun tek önerisi metin-seslendirici reddedildi, yeni iş eklenmedi ve backlog boş olduğu için sıradaki yapımda iş yok. Mehmet'in dikkatine: Tüccar, Kullanıcı ve Şüpheci mesajları yine çözülemedi (son turlarda tekrarlıyor, çekirdek tarafında bakılması gerekebilir), bu yüzden öneri Şüpheci incelemesi olmadan değerlendirildi.",
+    "approved": [],
+    "rejected": [
+      {
+        "slug": "metin-seslendirici",
+        "reason": "Tarayıcı ve işletim sistemlerinde sesli okuma zaten bulunuyor, Türkçe ses ve kelime takibi desteği cihaza göre değişebiliyor ve trendlerdeki TTS ilgisi tek başına gerçek bir kullanım ihtiyacı göstermiyor."
+      }
+    ],
+    "directive_replies": [],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": []
+  }
+}
