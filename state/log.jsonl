@@ -233,3 +233,8 @@
 {"time": "2026-12-22T01:10:05+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
 {"time": "2026-12-22T01:16:23+00:00", "event": "plan_failed", "item": "karusel-yapici"}
 {"time": "2026-12-22T01:16:23+00:00", "event": "council_done", "round": "20261222-0100", "added": ["karusel-yapici"], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-22T06:42:06+00:00", "event": "plan_failed", "item": "karusel-yapici"}
+{"time": "2026-12-22T06:42:06+00:00", "event": "build_started", "item": "karusel-yapici", "track": "self", "attempt": 1}
+{"time": "2026-12-22T06:45:56+00:00", "event": "apprentice_agent", "item": "karusel-yapici", "status": "Submitted", "steps": 14, "seconds": 225.7, "tests_ok": true, "files": 6, "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"}
+{"time": "2026-12-22T06:49:57+00:00", "event": "apprentice_handoff", "item": "karusel-yapici", "reason": "Testler geçti ama Şüpheci incelemesi reddetti: inceleme yapılamadı"}
+{"time": "2026-12-22T06:52:04+00:00", "event": "pr_opened", "item": "karusel-yapici", "url": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/28", "built_by": "usta"}

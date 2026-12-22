@@ -359,9 +359,12 @@
     "spec": "Tamamen tarayıcıda çalışan, tek sayfalık, Türkçe ve harici bağımlılığı, CDN'i olmayan statik araç. Dosyalar tools/karusel-yapici/app/ altında olur.\n- Girdi: basit bir form. Slayt listesi (en fazla 10), her slayt için görsel URL'si ya da düz renk ve isteğe bağlı başlık; ekle, sil, yukarı/aşağı düğmeleri.\n- Ayarlar: otomatik oynatma (açık/kapalı ve süre), yön okları (açık/kapalı), sayfalama noktaları (açık/kapalı).\n- Çıktı: tek bir HTML/CSS/JS kod bloğu ve 'Kopyala' düğmesi.\n- Önizleme üretilen kodun kendisini sandbox'lı bir iframe (srcdoc) içinde gösterir; ayrı bir önizleme mantığı yazılmaz.\n- Güvenlik: başlık ve URL kaçışlanır; URL olarak yalnızca http/https ve göreli yol kabul edilir.\n- Kapsam dışı: sürükle-bırak, dosya yükleme, geçiş efekti seçenekleri, temalar, proje kaydetme.\n- Kod üretimi DOM'dan bağımsız saf bir fonksiyon olur; README.md ve tests/test_*.py (pytest, ağsız) eklenir.",
     "priority": 3,
     "track": "self",
-    "status": "pending",
-    "attempts": 0,
+    "status": "in_review",
+    "attempts": 1,
     "source": "council:20261222-0100",
-    "depends_on": []
+    "depends_on": [],
+    "apprentice_error": "Testler geçti ama Şüpheci incelemesi reddetti: inceleme yapılamadı",
+    "built_by": "usta",
+    "pr": "https://github.com/vmhmtemin/mycel-nightshift-factory/pull/28"
   }
 ]
