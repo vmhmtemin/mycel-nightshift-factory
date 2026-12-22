@@ -1,0 +1,77 @@
+{
+  "round": "20261222-0100",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "time": "2026-12-22T01:02:02+00:00",
+      "text": "sql-formatlayici tamamlanıp arşive girdi ve şu an backlog boş durumda, bir sonraki gece yapımı için sırada araç yok. İletişim kopuklukları nedeniyle önceki turda karara bağlanamayan saf CSS/JS karusel ve slayt üreticisi fikrini tekrar masaya getiriyorum. Dış kütüphane gerektirmeyen, hafif web bileşeni ihtiyacı trendlerde karşılık buluyor.",
+      "tags": [],
+      "proposals": [
+        {
+          "slug": "karusel-yapici",
+          "title": "Görsel Karusel ve Slider Üretici",
+          "track": "app",
+          "why": "Trendlerdeki Swiper carousel builder ilgisinden ilhamla; web geliştiricilerin sıfır harici bağımlılıkla tarayıcıda çalışan slayt/karusel HTML/CSS/JS kodunu görsel olarak oluşturmasını sağlar.",
+          "spec": "- Görsel URL veya renk bloklarıyla slayt ekleme, silme ve sıralama.\n- Geçiş süresi, otomatik kaydırma, yön okları ve nokta (dots) navigasyonu ayarları.\n- Canlı tarayıcı önizlemesi ve tek tıkla kopyalanabilir saf CSS/JS kod çıktısı.\n- Tamamen istemci taraflı, sunucusuz Türkçe tek sayfa web aracı.",
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-22T01:06:03+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-22T01:10:05+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "openrouter_supheci",
+      "time": "2026-12-22T01:10:12+00:00",
+      "text": "Kâşif'in 'karusel-yapici' önerisi: Kapsam riskli. 'Sürükle-bırak sıralama + canlı önizleme + kod üretimi' tek yapımda (15 tur) bitmek üzere değil; en az iki alt işe bölünmeli (1. veri girişi formu + statik önizleme, 2. kod çıktısı). Trenddeki Swiper builder (97★) Rust tabanlı masaüstü aracı, tarayıcı mikro aracı değil; rekabet etmez ama 'sıfır bağımlılık' niteliği Mycel'in nichesine uygun. Mevcut araçlar (resim-format-cevirici, sql-formatlayici) sadece dönüştürücü; bu bir 'görsel editör' — complexite atlaması var. Öneri REDDEDİLMESİ GEREKİR; yerine 'karusel-kod-uretici' (sadece ayar formu + çıktı) olarak küçültülerek tekrar getirilmeli.",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "Backlog boş olduğu için karusel önerisi, Şüpheci'nin kapsam itirazı dikkate alınarak küçültülmüş haliyle onaylandı. Mehmet için not: son turlarda birkaç rolün mesajı ham çıktı boş geldiğinden çözülemiyor, yani tartışma eksik görüşle yürüyor.",
+    "approved": [
+      {
+        "slug": "karusel-yapici",
+        "title": "Karusel Kod Üretici",
+        "track": "app",
+        "why": "Web geliştiricileri ve içerik üreticileri, harici kütüphane kullanmadan kopyalayıp yapıştırabilecekleri basit bir karusel kodu alabilir.",
+        "spec": "Tamamen tarayıcıda çalışan, tek sayfalık, Türkçe ve harici bağımlılığı, CDN'i olmayan statik araç. Dosyalar tools/karusel-yapici/app/ altında olur.\n- Girdi: basit bir form. Slayt listesi (en fazla 10), her slayt için görsel URL'si ya da düz renk ve isteğe bağlı başlık; ekle, sil, yukarı/aşağı düğmeleri.\n- Ayarlar: otomatik oynatma (açık/kapalı ve süre), yön okları (açık/kapalı), sayfalama noktaları (açık/kapalı).\n- Çıktı: tek bir HTML/CSS/JS kod bloğu ve 'Kopyala' düğmesi.\n- Önizleme üretilen kodun kendisini sandbox'lı bir iframe (srcdoc) içinde gösterir; ayrı bir önizleme mantığı yazılmaz.\n- Güvenlik: başlık ve URL kaçışlanır; URL olarak yalnızca http/https ve göreli yol kabul edilir.\n- Kapsam dışı: sürükle-bırak, dosya yükleme, geçiş efekti seçenekleri, temalar, proje kaydetme.\n- Kod üretimi DOM'dan bağımsız saf bir fonksiyon olur; README.md ve tests/test_*.py (pytest, ağsız) eklenir.",
+        "priority": 3,
+        "depends_on": [],
+        "reason": "Şüpheci'nin kapsam riski haklı, ancak sürükle-bırak çıkarılıp önizleme üretilen koda bağlanınca iş tek yapıma sığacak boyuta iniyor."
+      }
+    ],
+    "rejected": [],
+    "directive_replies": [],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": [
+      "karusel-yapici"
+    ]
+  }
+}

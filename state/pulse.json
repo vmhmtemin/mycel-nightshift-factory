@@ -1,89 +1,103 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "repos": [
   {
    "name": "Bndrwe/bob",
    "url": "https://github.com/Bndrwe/bob",
-   "stars": 2399,
+   "stars": 2821,
    "language": "Python",
-   "description": "3D modeling, lighting and path tracing for AI agents. One 1.15 MB file, no dependencies. v1.0.1: fast, leak-free boolean"
-  },
-  {
-   "name": "huizhi-ai/AI-IAM",
-   "url": "https://github.com/huizhi-ai/AI-IAM",
-   "stars": 876,
-   "language": "Java",
-   "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX "
+   "description": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One"
   },
   {
    "name": "xuliang2024/lowb",
    "url": "https://github.com/xuliang2024/lowb",
-   "stars": 854,
+   "stars": 877,
    "language": "TypeScript",
    "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价"
   },
   {
+   "name": "huizhi-ai/AI-IAM",
+   "url": "https://github.com/huizhi-ai/AI-IAM",
+   "stars": 828,
+   "language": "Java",
+   "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX "
+  },
+  {
    "name": "voyager-so/physika",
    "url": "https://github.com/voyager-so/physika",
-   "stars": 577,
+   "stars": 610,
    "language": "C++",
    "description": "Physics engine for AI agents. Rigid bodies, fracture and destruction for Blender, up to 15x faster and more correct than"
   },
   {
-   "name": "bharinosha/stock-research",
-   "url": "https://github.com/bharinosha/stock-research",
-   "stars": 396,
-   "language": "Python",
-   "description": "stock research — open-source AI agent skills for stock analysis, options research and financial research."
+   "name": "openai/jillclimb",
+   "url": "https://github.com/openai/jillclimb",
+   "stars": 455,
+   "language": "Rust",
+   "description": "Experimental JavaScript engine written in 100% safe Rust without external dependencies. Supports versioned state snapsho"
   },
   {
-   "name": "Blu3Plus87/godot-4-4",
-   "url": "https://github.com/Blu3Plus87/godot-4-4",
-   "stars": 390,
-   "language": "Rust",
-   "description": "Godot 4 4 is a free open source game engine for 2D and 3D projects, giving developers a scene based editor and node syst"
+   "name": "gmidave/ai-motion-studio",
+   "url": "https://github.com/gmidave/ai-motion-studio",
+   "stars": 392,
+   "language": "Shell",
+   "description": "All-in-one AI motion graphics & 3D studio toolkit — 38 open-source video, 3D, CAD, voice & audio tools wired for coding "
   },
   {
    "name": "ndragun92/gamedev-craft",
    "url": "https://github.com/ndragun92/gamedev-craft",
-   "stars": 266,
+   "stars": 296,
    "language": "Python",
    "description": "Practical game development skills and guidelines for AI coding agents. Lessons from building and shipping real games. Co"
   },
   {
    "name": "witnesstodark/broken-sky",
    "url": "https://github.com/witnesstodark/broken-sky",
-   "stars": 258,
+   "stars": 284,
    "language": "C++",
    "description": "World of Oldcraft: The Broken Sky. An online MMO in Unreal Engine 5.9, built with AI agents. Play it, take it apart, bui"
   },
   {
-   "name": "gmidave/ai-motion-studio",
-   "url": "https://github.com/gmidave/ai-motion-studio",
-   "stars": 242,
-   "language": "Shell",
-   "description": "All-in-one AI motion graphics & 3D studio toolkit — 38 open-source video, 3D, CAD, voice & audio tools wired for coding "
-  },
-  {
-   "name": "zeeekh35k/stock-signals",
-   "url": "https://github.com/zeeekh35k/stock-signals",
-   "stars": 202,
-   "language": "HTML",
-   "description": "stock signals — swing-trade signal automation for US stocks: webhooks, dashboards and AI agents."
+   "name": "yaojingang/AIChat",
+   "url": "https://github.com/yaojingang/AIChat",
+   "stars": 208,
+   "language": "TypeScript",
+   "description": "AIChat — 开源企业级多站点 AI Agent 智能客服、营销留资与人机协同系统（浮窗挂件 + 独立对话页 + Hybrid RAG + FAQ 门户 + CLI 零停机热发布），可通过 www.liekan.com 在线体验"
   },
   {
    "name": "ftooling/fcode",
    "url": "https://github.com/ftooling/fcode",
-   "stars": 195,
+   "stars": 204,
    "language": "Rust",
-   "description": "Native Rust coding-agent harness — CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm"
+   "description": "Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm"
   },
   {
-   "name": "renosoptikads-ops/Node-App-Attest",
-   "url": "https://github.com/renosoptikads-ops/Node-App-Attest",
-   "stars": 105,
+   "name": "cayden970207/pixel-barista",
+   "url": "https://github.com/cayden970207/pixel-barista",
+   "stars": 202,
+   "language": null,
+   "description": "☕ Pixel Barista — Curated compilation of independent studio-grade pixel-art game AI Agent skills, shaders & indie tools "
+  },
+  {
+   "name": "zhu-j-faceonlive/Chotu-TTS",
+   "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS",
+   "stars": 193,
    "language": "JavaScript",
-   "description": "A JavaScript implementation of the App Attest protocol, which checks whether clients connecting to your server are valid"
+   "description": "One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single CPU core, offline, in Python or in the bro"
+  },
+  {
+   "name": "zhu-j-faceonlive/diffusers.js",
+   "url": "https://github.com/zhu-j-faceonlive/diffusers.js",
+   "stars": 142,
+   "language": "TypeScript",
+   "description": "Diffusers.js: AI image, video and music generation in the browser with WebGPU. Integration guides, runnable examples and"
+  },
+  {
+   "name": "zhu-j-faceonlive/Vidu-S3",
+   "url": "https://github.com/zhu-j-faceonlive/Vidu-S3",
+   "stars": 108,
+   "language": "Python",
+   "description": "Vidu S3 Avatar: turn one photo and a voice clip into a lip-synced talking video. Integration guides (Python, JavaScript,"
   },
   {
    "name": "Brookurtouch/swiper-js-carousel-builder",
@@ -93,88 +107,74 @@
    "description": "Swiper JS Carousel Builder is a visual slider and carousel editor powered by Swiper.js that lets users design responsive"
   },
   {
-   "name": "anomalyco/thorn",
-   "url": "https://github.com/anomalyco/thorn",
-   "stars": 93,
-   "language": "Shell",
-   "description": "a package manager and build system with JavaScript recipes, written in Blood"
-  },
-  {
-   "name": "Boris-FX-Download/.github",
-   "url": "https://github.com/Boris-FX-Download/.github",
-   "stars": 91,
-   "language": null,
-   "description": "Boris FX is a professional creative software developer known for its tools for video editing, visual effects, motion gra"
-  },
-  {
-   "name": "Yhmx6/YHMX",
-   "url": "https://github.com/Yhmx6/YHMX",
-   "stars": 89,
-   "language": "JavaScript",
-   "description": "基于Astra6.3生成的鹰角风味个人网站，包括三种地形设计，类终末地的导航栏，灵感手记等等"
-  },
-  {
-   "name": "zhu-j-faceonlive/Chotu-TTS",
-   "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS",
-   "stars": 85,
-   "language": "JavaScript",
-   "description": "One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single CPU core, offline, in Python or in the bro"
-  },
-  {
-   "name": "rafayfaisal99-ux/old-photos-node-client",
-   "url": "https://github.com/rafayfaisal99-ux/old-photos-node-client",
-   "stars": 70,
-   "language": "JavaScript",
-   "description": "old-photos-node-client. Help for working out who is in an unlabelled family photo. This repo is a Node.js API client for"
-  },
-  {
-   "name": "igitcode20/avatar-check-node-server",
-   "url": "https://github.com/igitcode20/avatar-check-node-server",
-   "stars": 70,
-   "language": "JavaScript",
-   "description": "Profile Picture Checker. A single-purpose page: check a profile picture and see where it appears. FaceOnLive face recogn"
-  },
-  {
-   "name": "Fynn069/family-safety-node-client",
-   "url": "https://github.com/Fynn069/family-safety-node-client",
-   "stars": 69,
-   "language": "JavaScript",
-   "description": "Parents' Online Safety Corner: Node.js API client. Teens get friend requests from people with attractive photos. Show th"
-  },
-  {
-   "name": "marcosodone/scam-awareness-node-server",
-   "url": "https://github.com/marcosodone/scam-awareness-node-server",
-   "stars": 69,
-   "language": "JavaScript",
-   "description": "scam-awareness-node-server. Scammers borrow photos of real people. A quick reverse face search is one of the cheapest ch"
-  },
-  {
-   "name": "dedsfe/reviewer-node-client",
-   "url": "https://github.com/dedsfe/reviewer-node-client",
-   "stars": 69,
-   "language": "JavaScript",
-   "description": "reviewer-node-client. Training notes for reviewers dealing with reused profile photos. FaceOnLive face recognition and l"
-  },
-  {
-   "name": "brxk3n09/tools-directory-laravel",
-   "url": "https://github.com/brxk3n09/tools-directory-laravel",
-   "stars": 67,
-   "language": "PHP",
-   "description": "tools-directory-laravel (Laravel package). You run a site for people collecting handy web tools and want a face search o"
-  },
-  {
-   "name": "FNGames/tools-directory-wp-shortcodes",
-   "url": "https://github.com/FNGames/tools-directory-wp-shortcodes",
-   "stars": 66,
-   "language": "PHP",
-   "description": "Browser Tools Directory: WordPress plugin. Notes while building a WordPress plugin for people collecting handy web tools"
-  },
-  {
    "name": "Naton1/printer",
    "url": "https://github.com/Naton1/printer",
-   "stars": 63,
+   "stars": 81,
    "language": "Python",
    "description": "Self-hosted runtime for long-lived, autonomous LLM trading agents, each with its own memory, risk limits, and position b"
+  },
+  {
+   "name": "CrownDolphin/profile-link-page-builder",
+   "url": "https://github.com/CrownDolphin/profile-link-page-builder",
+   "stars": 62,
+   "language": "Rust",
+   "description": "Profile Link Page Builder is a lightweight web tool that aggregates social profiles, portfolios, stores, and custom URLs"
+  },
+  {
+   "name": "UsefulSoftwareCo/executor-browse",
+   "url": "https://github.com/UsefulSoftwareCo/executor-browse",
+   "stars": 51,
+   "language": "Rust",
+   "description": "A Chromium browser, Chrome extension, and CLI that sync tabs, bookmarks, and signed-in sessions between your devices."
+  },
+  {
+   "name": "petergpt/salmon-run",
+   "url": "https://github.com/petergpt/salmon-run",
+   "stars": 44,
+   "language": "JavaScript",
+   "description": "You’re a salmon fillet. Swim a WebGPU river, dive under fallen trees and leap through the rapids. Made by GPT-6.3 Astra."
+  },
+  {
+   "name": "divinetradesmanbound/apachebench-http-load-testing-tool",
+   "url": "https://github.com/divinetradesmanbound/apachebench-http-load-testing-tool",
+   "stars": 41,
+   "language": "Python",
+   "description": "ApacheBench HTTP Load Testing Tool is a command-line benchmarking utility that sends concurrent HTTP requests to a web s"
+  },
+  {
+   "name": "GlowStorekeeper57/m5stack-tab5-multitool-firmware",
+   "url": "https://github.com/GlowStorekeeper57/m5stack-tab5-multitool-firmware",
+   "stars": 40,
+   "language": "Python",
+   "description": "M5Stack Tab5 Multitool Firmware is an all-in-one firmware package for the M5Stack Tab5 handheld device that combines har"
+  },
+  {
+   "name": "yangyanlei-jiang/BranchTrace",
+   "url": "https://github.com/yangyanlei-jiang/BranchTrace",
+   "stars": 38,
+   "language": "JavaScript",
+   "description": "从接口沿调用链审查 Git 分支变更。Local macOS diff viewer with PHP/Laravel, JavaScript, TypeScript and Vue plugins. MITNC-1.0."
+  },
+  {
+   "name": "imagine-art/CreativeWorkshop-for-Agents",
+   "url": "https://github.com/imagine-art/CreativeWorkshop-for-Agents",
+   "stars": 37,
+   "language": "Python",
+   "description": "Every graphics & creative tool on Earth in one free, offline AI toolbox for Claude, designers & developers. Photo, video"
+  },
+  {
+   "name": "ksa402/brave-shields-full-engine",
+   "url": "https://github.com/ksa402/brave-shields-full-engine",
+   "stars": 36,
+   "language": "JavaScript",
+   "description": "Brave Shields as a browser extension, on Brave's real adblock-rust engine. For Chrome, Edge and other Chromium browsers,"
+  },
+  {
+   "name": "ContractorDawn/codsoft-java-desktop-apps",
+   "url": "https://github.com/ContractorDawn/codsoft-java-desktop-apps",
+   "stars": 36,
+   "language": "Rust",
+   "description": "CodSoft Java Desktop Apps is a collection of Java GUI applications featuring tools like a grade calculator, ATM interfac"
   }
  ]
 }
