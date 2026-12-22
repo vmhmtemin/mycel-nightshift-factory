@@ -1,0 +1,55 @@
+{
+  "round": "20261222-2334",
+  "messages": [
+    {
+      "role": "kasif",
+      "name": "Kâşif",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-22T23:41:12+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "tuccar",
+      "name": "Tüccar",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-22T23:45:12+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "kullanici",
+      "name": "Kullanıcı",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "provider": "nvidia",
+      "time": "2026-12-22T23:49:13+00:00",
+      "text": "(Mesaj çözülemedi)",
+      "tags": [],
+      "proposals": []
+    },
+    {
+      "role": "supheci",
+      "name": "Şüpheci",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "openrouter_supheci",
+      "time": "2026-12-22T23:49:19+00:00",
+      "text": "Bu turda Kâşif, Tüccar ve Kullanıcı mesajları çözülemediği için yeni öneri yok; değerlendirecek bir şey yok. Karusel-yapici zaten PR #28'de in_review, metin-seslendirici önceki turda küçültülmesi önerilmişti. Backlog boş, kuyrukta bekleyen yok. Ekleyecek yeni bir şeyim yok.",
+      "tags": [],
+      "proposals": []
+    }
+  ],
+  "decision": {
+    "summary": "Bu turda yeni öneri ve yönetim kurulu talimatı yok, bu yüzden onay ya da ret yok; karusel-yapici PR #28 ile Mehmet'in incelemesini bekliyor. Mehmet'e not: Kâşif, Tüccar ve Kullanıcı mesajları yine çözülemedi (son günlerde sık tekrarlıyor, logdaki ham yanıtlar boş), sağlayıcı ya da çekirdekteki yanıt işleme tarafına bakmakta fayda var.",
+    "approved": [],
+    "rejected": [],
+    "directive_replies": [],
+    "escalate": false,
+    "by": "claude",
+    "model": "claude-sonnet",
+    "added": []
+  }
+}

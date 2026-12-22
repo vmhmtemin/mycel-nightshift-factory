@@ -252,3 +252,10 @@
 {"time": "2026-12-22T14:48:14+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 429: Too Many Requests"}
 {"time": "2026-12-22T14:52:15+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
 {"time": "2026-12-22T14:54:44+00:00", "event": "council_done", "round": "20261222-1438", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-22T23:34:24+00:00", "event": "council_started", "round": "20261222-2334", "directives": []}
+{"time": "2026-12-22T23:37:11+00:00", "event": "provider_failed", "provider": "gemini", "reason": "The read operation timed out"}
+{"time": "2026-12-22T23:41:12+00:00", "event": "message_unparsed", "role": "kasif", "raw": ""}
+{"time": "2026-12-22T23:45:12+00:00", "event": "message_unparsed", "role": "tuccar", "raw": ""}
+{"time": "2026-12-22T23:45:13+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 429: Too Many Requests"}
+{"time": "2026-12-22T23:49:13+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
+{"time": "2026-12-22T23:51:25+00:00", "event": "council_done", "round": "20261222-2334", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
