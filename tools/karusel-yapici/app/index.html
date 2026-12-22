@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karusel Kod Üretici</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Karusel Kod Üretici</h1>
+  <p>Harici kütüphane olmadan, tek bloklu karusel kodu üretin.</p>
+</header>
+
+<main class="layout">
+  <section class="panel">
+    <h2>1. Slaytlar</h2>
+    <div id="slides"></div>
+    <button type="button" id="add-slide">+ Slayt Ekle</button>
+    <p class="hint">En fazla 10 slayt.</p>
+  </section>
+
+  <section class="panel" id="settings">
+    <h2>2. Ayarlar</h2>
+    <label><input type="checkbox" id="autoplay"> Otomatik oynatma</label>
+    <label>Süre (saniye) <input type="number" id="seconds" value="5" min="1" max="60"></label>
+    <label><input type="checkbox" id="arrows" checked> Yön okları</label>
+    <label><input type="checkbox" id="dots" checked> Sayfalama noktaları</label>
+  </section>
+
+  <section class="panel wide">
+    <h2>3. Önizleme</h2>
+    <iframe id="preview" title="Karusel önizlemesi" sandbox="allow-scripts"></iframe>
+  </section>
+
+  <section class="panel wide">
+    <h2>4. Kod</h2>
+    <p id="status" role="status"></p>
+    <textarea id="code" rows="16" readonly spellcheck="false" aria-label="Üretilen kod"></textarea>
+    <button type="button" id="copy">Kopyala</button>
+    <span id="copy-message" role="status"></span>
+  </section>
+</main>
+
+<template id="slide-template">
+  <fieldset class="slide-item">
+    <legend></legend>
+    <label>Tür
+      <select class="slide-type">
+        <option value="image">Görsel</option>
+        <option value="color">Düz renk</option>
+      </select>
+    </label>
+    <label class="url-field">Görsel URL'si <input type="text" class="slide-url" placeholder="https://ornek.com/resim.jpg"></label>
+    <label class="color-field" hidden>Renk <input type="color" class="slide-color" value="#336699"></label>
+    <label>Başlık (isteğe bağlı) <input type="text" class="slide-title"></label>
+    <button type="button" class="up">↑ Yukarı</button>
+    <button type="button" class="down">↓ Aşağı</button>
+    <button type="button" class="delete">Sil</button>
+  </fieldset>
+</template>
+
+<script src="generator.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
