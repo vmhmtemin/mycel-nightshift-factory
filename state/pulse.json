@@ -1,103 +1,103 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "repos": [
   {
    "name": "Bndrwe/bob",
    "url": "https://github.com/Bndrwe/bob",
-   "stars": 2821,
+   "stars": 3200,
    "language": "Python",
-   "description": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One"
-  },
-  {
-   "name": "xuliang2024/lowb",
-   "url": "https://github.com/xuliang2024/lowb",
-   "stars": 877,
-   "language": "TypeScript",
-   "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价"
-  },
-  {
-   "name": "huizhi-ai/AI-IAM",
-   "url": "https://github.com/huizhi-ai/AI-IAM",
-   "stars": 828,
-   "language": "Java",
-   "description": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX "
-  },
-  {
-   "name": "voyager-so/physika",
-   "url": "https://github.com/voyager-so/physika",
-   "stars": 610,
-   "language": "C++",
-   "description": "Physics engine for AI agents. Rigid bodies, fracture and destruction for Blender, up to 15x faster and more correct than"
-  },
-  {
-   "name": "openai/jillclimb",
-   "url": "https://github.com/openai/jillclimb",
-   "stars": 455,
-   "language": "Rust",
-   "description": "Experimental JavaScript engine written in 100% safe Rust without external dependencies. Supports versioned state snapsho"
+   "description": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies."
   },
   {
    "name": "gmidave/ai-motion-studio",
    "url": "https://github.com/gmidave/ai-motion-studio",
-   "stars": 392,
+   "stars": 460,
    "language": "Shell",
    "description": "All-in-one AI motion graphics & 3D studio toolkit — 38 open-source video, 3D, CAD, voice & audio tools wired for coding "
   },
   {
-   "name": "ndragun92/gamedev-craft",
-   "url": "https://github.com/ndragun92/gamedev-craft",
-   "stars": 296,
+   "name": "PycKamil/skyfall",
+   "url": "https://github.com/PycKamil/skyfall",
+   "stars": 429,
+   "language": "Swift",
+   "description": "A local-first macOS computer-use agent powered by Gemma and Apple Core AI. It understands your screen and proposes actio"
+  },
+  {
+   "name": "biomklfasery/decepticon",
+   "url": "https://github.com/biomklfasery/decepticon",
+   "stars": 395,
    "language": "Python",
-   "description": "Practical game development skills and guidelines for AI coding agents. Lessons from building and shipping real games. Co"
-  },
-  {
-   "name": "witnesstodark/broken-sky",
-   "url": "https://github.com/witnesstodark/broken-sky",
-   "stars": 284,
-   "language": "C++",
-   "description": "World of Oldcraft: The Broken Sky. An online MMO in Unreal Engine 5.9, built with AI agents. Play it, take it apart, bui"
-  },
-  {
-   "name": "yaojingang/AIChat",
-   "url": "https://github.com/yaojingang/AIChat",
-   "stars": 208,
-   "language": "TypeScript",
-   "description": "AIChat — 开源企业级多站点 AI Agent 智能客服、营销留资与人机协同系统（浮窗挂件 + 独立对话页 + Hybrid RAG + FAQ 门户 + CLI 零停机热发布），可通过 www.liekan.com 在线体验"
+   "description": "decepticon: an autonomous AI red-team agent that orchestrates the full pentest workflow with LangGraph — planning, recon"
   },
   {
    "name": "ftooling/fcode",
    "url": "https://github.com/ftooling/fcode",
-   "stars": 204,
+   "stars": 349,
    "language": "Rust",
    "description": "Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm"
   },
   {
-   "name": "cayden970207/pixel-barista",
-   "url": "https://github.com/cayden970207/pixel-barista",
-   "stars": 202,
-   "language": null,
-   "description": "☕ Pixel Barista — Curated compilation of independent studio-grade pixel-art game AI Agent skills, shaders & indie tools "
-  },
-  {
    "name": "zhu-j-faceonlive/Chotu-TTS",
    "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS",
-   "stars": 193,
+   "stars": 327,
    "language": "JavaScript",
    "description": "One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single CPU core, offline, in Python or in the bro"
   },
   {
+   "name": "ndragun92/gamedev-craft",
+   "url": "https://github.com/ndragun92/gamedev-craft",
+   "stars": 307,
+   "language": "Python",
+   "description": "Practical game development skills and guidelines for AI coding agents. Lessons from building and shipping real games. Co"
+  },
+  {
+   "name": "thom-heinrich/piratecontextprotocol",
+   "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+   "stars": 252,
+   "language": "Python",
+   "description": "A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protoc"
+  },
+  {
+   "name": "chen9965/skillblock",
+   "url": "https://github.com/chen9965/skillblock",
+   "stars": 250,
+   "language": "JavaScript",
+   "description": "Use your own AI agent to find and remove hidden ads, forced endorsements and referral links in third-party skills. Get f"
+  },
+  {
+   "name": "yaojingang/AIChat",
+   "url": "https://github.com/yaojingang/AIChat",
+   "stars": 249,
+   "language": "TypeScript",
+   "description": "AIChat — 开源企业级多站点 AI Agent 智能客服、营销留资与人机协同系统（浮窗挂件 + 独立对话页 + Hybrid RAG + FAQ 门户 + CLI 零停机热发布），可通过 www.liekan.com 在线体验"
+  },
+  {
    "name": "zhu-j-faceonlive/diffusers.js",
    "url": "https://github.com/zhu-j-faceonlive/diffusers.js",
-   "stars": 142,
+   "stars": 235,
    "language": "TypeScript",
    "description": "Diffusers.js: AI image, video and music generation in the browser with WebGPU. Integration guides, runnable examples and"
   },
   {
+   "name": "casoukmilert/ponytail",
+   "url": "https://github.com/casoukmilert/ponytail",
+   "stars": 219,
+   "language": "Python",
+   "description": "ponytail is an agent prompt and drop-in JavaScript skill that makes your AI agent think like the laziest senior dev in t"
+  },
+  {
    "name": "zhu-j-faceonlive/Vidu-S3",
    "url": "https://github.com/zhu-j-faceonlive/Vidu-S3",
-   "stars": 108,
+   "stars": 180,
    "language": "Python",
    "description": "Vidu S3 Avatar: turn one photo and a voice clip into a lip-synced talking video. Integration guides (Python, JavaScript,"
+  },
+  {
+   "name": "Mnilax/poketide",
+   "url": "https://github.com/Mnilax/poketide",
+   "stars": 135,
+   "language": "JavaScript",
+   "description": "PokéTide — open-source browser auto-battler in vanilla JavaScript. 1000+ creatures, 30-minute runs, Mega Evolution, co-o"
   },
   {
    "name": "Brookurtouch/swiper-js-carousel-builder",
@@ -109,9 +109,16 @@
   {
    "name": "Naton1/printer",
    "url": "https://github.com/Naton1/printer",
-   "stars": 81,
+   "stars": 90,
    "language": "Python",
    "description": "Self-hosted runtime for long-lived, autonomous LLM trading agents, each with its own memory, risk limits, and position b"
+  },
+  {
+   "name": "jeanxcrj/good-rag",
+   "url": "https://github.com/jeanxcrj/good-rag",
+   "stars": 64,
+   "language": "JavaScript",
+   "description": "Good Rag is a typesetting tool for print and web."
   },
   {
    "name": "CrownDolphin/profile-link-page-builder",
@@ -121,46 +128,46 @@
    "description": "Profile Link Page Builder is a lightweight web tool that aggregates social profiles, portfolios, stores, and custom URLs"
   },
   {
+   "name": "goemon-labs/pixel-grove",
+   "url": "https://github.com/goemon-labs/pixel-grove",
+   "stars": 53,
+   "language": "JavaScript",
+   "description": "Zero images. 20,000 animated pixel art sprites in pure JavaScript (4,000 subjects x 5 styles, 12fps, CC0)."
+  },
+  {
    "name": "UsefulSoftwareCo/executor-browse",
    "url": "https://github.com/UsefulSoftwareCo/executor-browse",
-   "stars": 51,
+   "stars": 52,
    "language": "Rust",
    "description": "A Chromium browser, Chrome extension, and CLI that sync tabs, bookmarks, and signed-in sessions between your devices."
   },
   {
-   "name": "petergpt/salmon-run",
-   "url": "https://github.com/petergpt/salmon-run",
-   "stars": 44,
-   "language": "JavaScript",
-   "description": "You’re a salmon fillet. Swim a WebGPU river, dive under fallen trees and leap through the rapids. Made by GPT-6.3 Astra."
-  },
-  {
-   "name": "divinetradesmanbound/apachebench-http-load-testing-tool",
-   "url": "https://github.com/divinetradesmanbound/apachebench-http-load-testing-tool",
-   "stars": 41,
-   "language": "Python",
-   "description": "ApacheBench HTTP Load Testing Tool is a command-line benchmarking utility that sends concurrent HTTP requests to a web s"
-  },
-  {
    "name": "GlowStorekeeper57/m5stack-tab5-multitool-firmware",
    "url": "https://github.com/GlowStorekeeper57/m5stack-tab5-multitool-firmware",
-   "stars": 40,
+   "stars": 48,
    "language": "Python",
    "description": "M5Stack Tab5 Multitool Firmware is an all-in-one firmware package for the M5Stack Tab5 handheld device that combines har"
   },
   {
-   "name": "yangyanlei-jiang/BranchTrace",
-   "url": "https://github.com/yangyanlei-jiang/BranchTrace",
-   "stars": 38,
+   "name": "petergpt/salmon-run",
+   "url": "https://github.com/petergpt/salmon-run",
+   "stars": 47,
    "language": "JavaScript",
-   "description": "从接口沿调用链审查 Git 分支变更。Local macOS diff viewer with PHP/Laravel, JavaScript, TypeScript and Vue plugins. MITNC-1.0."
+   "description": "You’re a salmon fillet. Swim a WebGPU river, dive under fallen trees and leap through the rapids. Made by GPT-6.3 Astra."
   },
   {
    "name": "imagine-art/CreativeWorkshop-for-Agents",
    "url": "https://github.com/imagine-art/CreativeWorkshop-for-Agents",
-   "stars": 37,
+   "stars": 47,
    "language": "Python",
    "description": "Every graphics & creative tool on Earth in one free, offline AI toolbox for Claude, designers & developers. Photo, video"
+  },
+  {
+   "name": "jimed-rand/welib-bypass",
+   "url": "https://github.com/jimed-rand/welib-bypass",
+   "stars": 39,
+   "language": "JavaScript",
+   "description": "A browser extension for Chromium and Firefox that grabs book files from WeLib read mode and gets around the 5 books per "
   },
   {
    "name": "ksa402/brave-shields-full-engine",
@@ -168,13 +175,6 @@
    "stars": 36,
    "language": "JavaScript",
    "description": "Brave Shields as a browser extension, on Brave's real adblock-rust engine. For Chrome, Edge and other Chromium browsers,"
-  },
-  {
-   "name": "ContractorDawn/codsoft-java-desktop-apps",
-   "url": "https://github.com/ContractorDawn/codsoft-java-desktop-apps",
-   "stars": 36,
-   "language": "Rust",
-   "description": "CodSoft Java Desktop Apps is a collection of Java GUI applications featuring tools like a grade calculator, ATM interfac"
   }
  ]
 }

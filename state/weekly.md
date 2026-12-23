@@ -1,6 +1,6 @@
-# Haftalık rapor (15.12 – 22.12)
+# Haftalık rapor (16.12 – 23.12)
 
-- Konsey turu: 29 (Yönetici Claude'a çıktı: 17)
+- Konsey turu: 29 (Yönetici Claude'a çıktı: 18)
 - Yapım: 5 başladı, 5 PR açıldı, 0 başarısız
 - Çırak → Usta devri: 5
 - Konseyin eklediği yeni iş: 4 (resim-format-cevirici, metin-fark-bulucu, sql-formatlayici, karusel-yapici)
