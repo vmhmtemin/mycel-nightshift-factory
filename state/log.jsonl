@@ -259,3 +259,4 @@
 {"time": "2026-12-22T23:45:13+00:00", "event": "provider_failed", "provider": "openrouter", "reason": "HTTP Error 429: Too Many Requests"}
 {"time": "2026-12-22T23:49:13+00:00", "event": "message_unparsed", "role": "kullanici", "raw": ""}
 {"time": "2026-12-22T23:51:25+00:00", "event": "council_done", "round": "20261222-2334", "added": [], "by": "claude", "model": "minimaxai/minimax-m3.1-flash"}
+{"time": "2026-12-23T05:52:34+00:00", "event": "build_skipped", "reason": "backlog boş"}
