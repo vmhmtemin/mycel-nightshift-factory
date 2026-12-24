@@ -98,7 +98,15 @@ class ChatClient:
             self.json_mode = False
             body.pop("response_format")
             data = self._request("/chat/completions", body)
-        return data["choices"][0]["message"]["content"] or ""
+        msg = data["choices"][0]["message"]
+        content = msg.get("content") or ""
+        if not content.strip():
+            # Düşünen modeller bazen bütün token'ları düşünmeye harcayıp cevabı boş bırakıyor;
+            # o zaman düşünce metninde JSON var mı diye ona bak, yoksa boşluğu kayda geçir.
+            content = msg.get("reasoning_content") or msg.get("reasoning") or ""
+            log.write("empty_content", provider=self.name, model=self._model,
+                      finish=data["choices"][0].get("finish_reason"), had_reasoning=bool(content))
+        return content
 
 
 # Eski ad: çekirdeğin geri kalanı ve testler NVIDIA istemcisini bu adla kullanıyor.

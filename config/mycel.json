@@ -22,13 +22,13 @@
     "base_url": "https://integrate.api.nvidia.com/v1",
     "model": "auto",
     "prefer": [
-      "glm-5-3-flash",
-      "minimax-m3.1-flash",
       "nemotron-3.5-super",
-      "kimi-k3.1"
+      "kimi-k3.1",
+      "minimax-m3.1-flash"
     ],
     "temperature": 0.5,
-    "max_tokens": 3000
+    "max_tokens": 3000,
+    "_model_note": "24 Ara: minimax-m3.1-flash konseyde 20-24 Ara arası her turda boş cevap döndü (düşünme token'ları cevaba yer bırakmıyordu). nemotron-3.5-super agent'ta 4/4 başarılı, öne alındı."
   },
   "council": {
     "_comment": "Sırayla konuşurlar; her biri öncekileri görür. Son sözü Yönetici söyler.",
@@ -41,9 +41,7 @@
     "role_providers": {
       "_comment": "Rol -> providers'daki sağlayıcı. Listede olmayan rol NVIDIA kullanır.",
       "kasif": "gemini",
-      "tuccar": "groq",
-      "kullanici": "openrouter",
-      "supheci": "openrouter_supheci"
+      "tuccar": "groq"
     },
     "max_new_items_per_council": 2,
     "context_messages": 30,
@@ -62,7 +60,8 @@
       "supheci": 0.3,
       "yonetici": 0.3,
       "dusunur": 0.3
-    }
+    },
+    "_role_providers_note": "24 Ara: OpenRouter rolleri kaldırıldı (ücretsiz günlük 50 istek doluyor: 429; Şüpheci'nin modelleri kalkmış: 400/404). Kullanıcı ve Şüpheci NVIDIA'da; sesleri sıcaklıkla ayrışıyor."
   },
   "tracks": {
     "self": "Mycel'in kendi işini kolaylaştıran araç",
