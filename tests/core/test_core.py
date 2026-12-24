@@ -493,8 +493,7 @@ def test_openrouter_roles_share_free_daily_limit():
     providers = CFG["providers"]
     used = {r: p for r, p in CFG["council"]["role_providers"].items()
             if not r.startswith("_") and providers.get(p, {}).get("key_env") == "OPENROUTER_API_KEY"}
-    assert set(used) == {"kullanici", "supheci"}
-    assert providers[used["kullanici"]]["prefer"][0] != providers[used["supheci"]]["prefer"][0]   # farklı modeller
+    # 24 Ara: OpenRouter rolleri kaldırıldı; geri eklenirse ücretsiz günlük sınırı aşmamalı.
     per_day = sum(providers[p]["max_requests_per_run"] for p in used.values()) * CFG["budget"]["max_councils_per_day"]
     assert per_day <= 50                                        # ücretsiz anahtar: günde 50 istek
 
@@ -636,3 +635,13 @@ def test_council_blocks_remembered_rejections(monkeypatch):
                         lambda a: {"slug": "eski", "reason": "Mehmet iptal etti"} if a["slug"] == "x" else None)
     assert council.remembered_rejection({"slug": "x"})["slug"] == "eski"
     assert council.remembered_rejection({"slug": "y"}) is None
+
+
+def test_empty_content_falls_back_to_reasoning(monkeypatch):
+    from core import llm
+    c = llm.ChatClient({"base_url": "x", "model": "m", "temperature": 0.1}, Budget(LIMITS, None) if False else None, name="test")
+    c.key, c._model, c.json_mode = "k", "m", False
+    monkeypatch.setattr(c, "_request", lambda path, body=None: {"choices": [
+        {"finish_reason": "length", "message": {"content": None, "reasoning_content": 'düşündüm {"text": "x"}'}}]})
+    assert "text" in c.chat("s", "u")
+    assert log.tail(1)[0]["event"] == "empty_content"
